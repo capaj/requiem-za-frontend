@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Requiem za frontend · Brno</title>
+  <!-- styles -->
+</head>
+<body>
+  <div id="player">
+    <header class="mast">
+      <div class="station"><span class="radio-symbol" aria-hidden="true"></span>Místní rozhlas</div>
+      <span class="mast-place">Brno</span>
+      <nav class="tools" aria-label="Nástroje prezentace">
+        <button data-action="overview" aria-label="Kapitoly (O)" title="Kapitoly (O)"></button>
+        <button data-action="notes" aria-label="Okno řečníka (N)" title="Okno řečníka (N)"></button>
+        <button data-action="sound" aria-label="Zapnout zvuk (M)" title="Zapnout zvuk (M)" aria-pressed="false"></button>
+        <button data-action="full" aria-label="Celá obrazovka (F)" title="Celá obrazovka (F)"></button>
+      </nav>
+    </header>
+    <main tabindex="-1" id="stage" aria-label="Snímek">
+      <div id="visual" aria-hidden="true"><div class="sun"></div><div class="dots"></div><img id="poster" alt="" hidden><div id="viewport"></div></div>
+      <div id="copy"></div>
+      <div id="clock" hidden></div>
+    </main>
+    <footer class="foot">
+      <div class="chapter-info"><span id="chapter-number"></span><span id="chapter-name"></span></div>
+      <nav class="track" aria-label="Přejít na kapitolu"></nav>
+      <div class="transport"><span id="count"></span>
+        <button data-action="prev" aria-label="Předchozí krok (←)" title="Předchozí krok (←)"></button>
+        <button data-action="next" aria-label="Další krok (→)" title="Další krok (→)"></button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="overview"><div class="overview-head"><h2>Kapitoly</h2><button data-action="close" aria-label="Zavřít" title="Zavřít (Esc)"></button></div><div id="chapters"></div><p class="keys">← → &nbsp; listování &nbsp; · &nbsp; N &nbsp; řečník &nbsp; · &nbsp; F &nbsp; celá obrazovka</p></dialog>
+  <p id="toast" role="status"></p>
+  <noscript>Prezentace potřebuje zapnutý JavaScript.</noscript>
+  <!-- player -->
+  <!-- licenses -->
+</body>
+</html>

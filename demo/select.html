@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kam v Brně?</title>
+<style>
+*{box-sizing:border-box}html{background:#f4f0e4;color:#193d30;font:17px/1.45 system-ui,sans-serif}body{margin:0}main{max-width:480px;margin:auto;padding:clamp(18px,7vh,64px) 24px}h1{font:normal 46px/.98 Georgia,serif;letter-spacing:-2.5px;margin:0 0 20px}label{display:block;font-weight:650;margin-bottom:6px}input{border:1.5px solid #305d48;background:#fffef6;color:#16392c;font:inherit;border-radius:7px;padding:10px 40px 10px 12px;width:100%;min-height:46px}input:focus-visible{outline:3px solid #ad663b;outline-offset:2px}.field{position:relative}.field::after{content:"⌄";position:absolute;right:14px;top:7px;font-size:22px;pointer-events:none}#menu{position:fixed;z-index:10;border:1px solid #305d48;background:#fffef6;border-radius:7px;box-shadow:0 6px 14px #1a342720;overflow:auto;overscroll-behavior:contain}#menu[hidden]{display:none}[role=option],.empty{padding:9px 12px;min-height:44px}[role=option]{cursor:pointer}[role=option].active{background:#204634;color:#fffef6}[role=option][aria-selected=true]::after{content:"✓";float:right}.empty{color:#525e50;font-size:16px}#hint{font-size:14px;color:#576252;margin:.7em 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}svg{pointer-events:none}
+</style>
+</head>
+<body>
+<main><h1>Kam v Brně?</h1><label for="place">Cíl cesty</label><div class="field"><input id="place" role="combobox" aria-expanded="false" aria-controls="places" aria-autocomplete="list" aria-describedby="hint" aria-haspopup="listbox" autocomplete="off" placeholder="Vyberte místo v Brně"></div><p id="hint">Začněte psát nebo vyberte místo šipkami.</p></main>
+<div id="menu" hidden><div id="places" role="listbox" aria-label="Místa v Brně"></div><div id="empty" class="empty" hidden>Tady žádná zastávka není. Zkuste kratší název.</div></div>
+<div id="status" class="sr" role="status" aria-live="polite"></div>
+<script>
+const choices=['Brno hlavní nádraží','Česká','Líšeň, Jírova','Lužánky','Mendlovo náměstí','Moravské náměstí','Špilberk','Výstaviště'];
+const input=document.querySelector('#place'), menu=document.querySelector('#menu'), list=document.querySelector('#places'), empty=document.querySelector('#empty'), status=document.querySelector('#status');
+let selected='', options=[], active=-1;
+function plain(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('cs').trim()}
+function position(){
+ if(menu.hidden)return;
+ const rect=input.getBoundingClientRect(), viewport=window.visualViewport;
+ const bottom=viewport ? viewport.offsetTop+viewport.height : innerHeight, top=viewport ? viewport.offsetTop : 0;
+ const below=bottom-rect.bottom-9, above=rect.top-top-9;
+ const flip=below<104&&above>below;
+ menu.style.width=rect.width+'px';
+ menu.style.left=rect.left+'px';
+ menu.style.maxHeight=Math.max(44,Math.min(232,flip?above:below))+'px';
+ menu.style.top=(flip?rect.top-menu.offsetHeight-4:rect.bottom+4)+'px';
+}
+function highlight(index){
+ active=index; Array.from(list.children).forEach((item,i)=>item.classList.toggle('active',i===active));
+ const item=list.children[active];
+ if(item){input.setAttribute('aria-activedescendant',item.id);item.scrollIntoView({block:'nearest'})}
+ else input.removeAttribute('aria-activedescendant');
+}
+function open(query=''){
+ options=choices.filter(value=>plain(value).includes(plain(query)));
+ list.replaceChildren(...options.map((value,i)=>{
+  const item=document.createElement('div');item.id='place-option-'+i;item.setAttribute('role','option');
+  item.setAttribute('aria-selected',String(value===selected));item.textContent=value;return item;
+ }));
+ menu.hidden=false;empty.hidden=options.length>0;
+ input.setAttribute('aria-expanded','true');highlight(-1);position();
+ status.textContent=options.length?'Počet možností: '+options.length:empty.textContent;
+}
+function close(){menu.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;input.value=selected}
+function choose(index){if(index<0||index>=options.length)return;selected=options[index];close();status.textContent='Vybráno: '+selected}
+input.addEventListener('click',()=>{if(menu.hidden){open();input.select()}});
+input.addEventListener('input',()=>open(input.value));
+input.addEventListener('keydown',event=>{
+ if(event.isComposing)return;
+ const key=event.key;
+ if(key==='ArrowDown'||key==='ArrowUp'){
+  event.preventDefault();if(menu.hidden)open();
+  if(options.length)highlight(key==='ArrowDown'?Math.min(options.length-1,active+1):(active<0?options.length-1:Math.max(0,active-1)));
+ }else if(key==='Enter'){
+  event.preventDefault();if(menu.hidden)open();else if(active>=0)choose(active);else if(options.length===1)choose(0);
+ }else if(key==='Escape'&&!menu.hidden){event.preventDefault();close()}
+ else if(!menu.hidden&&active>=0&&(key==='Home'||key==='End')){
+  event.preventDefault();highlight(key==='Home'?0:options.length-1);
+ }else if(key==='Tab')close();
+});
+list.addEventListener('mousedown',e=>e.preventDefault());
+list.addEventListener('click',event=>{
+ const item=event.target.closest('[role=option]');if(!item)return;
+ choose(Array.from(list.children).indexOf(item));input.focus({preventScroll:true});
+});
+document.addEventListener('pointerdown',e=>{if(!menu.hidden&&e.target!==input&&!menu.contains(e.target))close()});
+document.addEventListener('focusin',e=>{if(!menu.hidden&&e.target!==input&&!menu.contains(e.target))close()});
+window.addEventListener('resize',position);document.addEventListener('scroll',position,true);
+if(window.visualViewport){visualViewport.addEventListener('resize',position);visualViewport.addEventListener('scroll',position)}
+</script>
+</body>
+</html>

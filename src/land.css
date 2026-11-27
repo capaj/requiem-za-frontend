@@ -1,0 +1,141 @@
+/* The production address is typeset twice in exactly the same position. */
+.land-opening,
+.land-place,
+.land-question,
+.land-hope {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.052em;
+}
+.land-opening {
+  width: 43%;
+  font-size: clamp(60px, 8.8vw, 176px);
+  line-height: .89;
+}
+.land-opening em { color: var(--red); white-space: nowrap }
+.land-address {
+  width: 40%;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+.land-dateline {
+  width: fit-content;
+  padding-bottom: .55em;
+  border-bottom: 1.5px solid var(--red);
+  font: 400 clamp(16px, 1.75vw, 33px)/1.15 var(--mono);
+  letter-spacing: -.045em;
+}
+.land-subject {
+  margin: 1.3em 0 .5em;
+  font: 500 clamp(17px, 1.75vw, 33px)/1.1 var(--sans);
+}
+.land-place {
+  min-height: 1.9em;
+  font-size: clamp(70px, 8.3vw, 154px);
+  line-height: .88;
+}
+.land-place > * { display: block; width: fit-content }
+.land-place del {
+  position: relative;
+  color: var(--muted);
+  text-decoration: none;
+}
+.land-place del::after {
+  content: '';
+  position: absolute;
+  top: 56%;
+  left: -.03em;
+  right: -.04em;
+  height: .033em;
+  transform: rotate(-7deg);
+  background: var(--red);
+}
+.land-place em { color: var(--red) }
+
+#player[data-kind=field] #visual,
+#player[data-kind=factory] #visual { inset: 0 -1.1% 0 38%; }
+
+.land-question,
+.land-hope {
+  margin-inline: auto;
+  text-align: center;
+  line-height: .94;
+  font-size: clamp(63px, 10.5vw, 192px);
+}
+.land-question em { color: var(--red) }
+.land-hope { font-size: clamp(60px, 11vw, 220px); }
+.land-hope em { color: var(--green) }
+
+/* The shutter cuts between these identical plates. No text announces who left. */
+#player:is([data-kind=portrait20], [data-kind=portrait3]) {
+  --paper: #302f29;
+  --ink: #f4eedf;
+  --rule: #646158;
+  --muted: #beb9ab;
+  --red: #e9aa85;
+  color: var(--ink);
+}
+#player:is([data-kind=portrait20], [data-kind=portrait3]) :is(.tools button, .transport button) {
+  color: var(--ink);
+}
+#player:is([data-kind=portrait20], [data-kind=portrait3]) .tools button:hover {
+  background: #47453e;
+}
+#player:is([data-kind=portrait20], [data-kind=portrait3]) .transport button[data-action=next] {
+  color: var(--paper);
+}
+#player:is([data-kind=portrait20], [data-kind=portrait3]) #visual { inset: 0 -1%; }
+#player:is([data-kind=portrait20], [data-kind=portrait3]) #copy { margin: 0; }
+#player[data-kind=horse] #visual { inset: 2.5% 16%; }
+.land-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #player:is([data-kind=field], [data-kind=factory]) #visual { inset: 37% -3% 3%; }
+  .land-opening, .land-address { margin-top: 5vh; width: 100%; }
+  .land-opening { font-size: clamp(70px, 15vw, 144px) }
+  .land-address { display: block }
+  .land-dateline { font-size: clamp(17px, 3.5vw, 29px) }
+  .land-subject { margin: .95em 0 .36em; font-size: clamp(16px, 3vw, 25px) }
+  .land-place {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: .25em;
+    font-size: clamp(62px, 15vw, 128px);
+  }
+  .land-question { font-size: clamp(50px, 13vw, 108px) }
+  .land-hope { font-size: clamp(51px, 14vw, 114px) }
+  #player[data-kind=horse] #visual { inset: 9% 3% }
+  #player:is([data-kind=portrait20], [data-kind=portrait3]) #visual { inset: 0 -4% }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .land-opening { font-size: min(9.2vw, 22vh) }
+  .land-address { width: 42% }
+  .land-dateline { font-size: clamp(13px, 3.5vh, 18px) }
+  .land-subject { margin: .7em 0 .25em; font-size: clamp(14px, 4.1vh, 22px) }
+  .land-place { font-size: min(9.1vw, 19vh) }
+  .land-question, .land-hope { font-size: min(10.4vw, 23vh) }
+}
+
+@media (max-aspect-ratio: 3/5) {
+  #player:is([data-kind=field], [data-kind=factory]) #visual { inset: 27% -3% 10%; }
+}
+#visual[data-subject^=portrait]{display:grid;place-items:center}
+#visual[data-subject^=portrait] #poster{
+  position:relative;inset:auto;object-fit:contain;width:auto;height:auto;max-width:96%;max-height:95%;
+  min-height:0;min-width:0;border:clamp(5px,.65vw,13px) solid #eee6d6;box-shadow:0 6px 20px #0b0b083d
+}
+#player[data-kind=monday] #visual{inset:0 -1.1% 0 43%}
+.land-question{width:45%;text-align:left;margin:0;font-size:clamp(60px,7.65vw,156px)}
+@media(max-aspect-ratio:1/1){
+  #player[data-kind=monday] #visual{inset:35% -3% 3%}
+  .land-question{width:100%;margin-top:5vh;font-size:clamp(53px,12vw,115px)}
+}

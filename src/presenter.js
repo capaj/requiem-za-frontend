@@ -1,0 +1,193 @@
+const presenterPage = `<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requiem za frontend · Poznámky řečníka</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f3efdf; background: #17251f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { display: grid; grid-template-rows: auto minmax(0,1fr) auto; height: 100vh; height: 100dvh; max-width: 72rem; margin: auto; }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; padding: 1.05rem clamp(1rem, 4vw, 3rem); }
+    header { border-bottom: 1px solid #47554c; }
+    header strong { font-weight: 600; }
+    .clock { margin-inline-start: auto; display: flex; align-items: center; gap: .5rem; }
+    time, #index { font: 600 1rem ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .clock button { font-size: .83rem; padding: .45rem .65rem; }
+    section { padding: clamp(1.4rem, 4vw, 3rem); overflow-y: auto; scrollbar-color: #728278 #17251f; }
+    #chapter, .next-caption { color: #b2c3b6; font-size: .85rem; }
+    h1 { font: normal clamp(2rem, 5.5vw, 4.5rem)/1.07 Georgia, serif; margin: .55rem 0 1.35rem; }
+    #notes { line-height: 1.52; font-size: clamp(1.05rem, 2.3vw, 1.5rem); white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; margin: 0; }
+    footer { border-top: 1px solid #47554c; align-items: end; }
+    .selection { min-width: 0; flex: 1 1 13rem; }
+    .selection label { display: block; color: #b2c3b6; font-size: .8rem; margin-bottom: .3rem; }
+    button, select { font: inherit; color: inherit; background: #243a2e; border: 1px solid #6f8172; border-radius: .35rem; padding: .55rem .85rem; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .4; cursor: default; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #d5e984; outline-offset: 2px; }
+    select { width: 100%; }
+    nav { display: flex; gap: .35rem; }
+    #next { background: #dce9a7; color: #17251f; }
+    .upcoming { margin-top: 1.7rem; padding-top: 1rem; border-top: 1px solid #47554c; }
+    #next-label { margin-inline-start: .5rem; }
+    @media(max-width: 420px) { .clock { margin-inline-start: 0; } header, footer { gap: .5rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong>Poznámky řečníka</strong>
+      <span id="index"></span>
+      <div class="clock">
+        <time id="clock" aria-label="Stopky">00:00</time>
+        <button id="timer" type="button">Spustit</button>
+        <button id="reset" type="button">Vynulovat</button>
+      </div>
+    </header>
+    <section id="reading" aria-labelledby="current">
+      <div id="chapter"></div>
+      <h1 id="current"></h1>
+      <p id="notes"></p>
+      <div class="upcoming"><span class="next-caption">Dále</span><strong id="next-label"></strong></div>
+    </section>
+    <footer>
+      <div class="selection">
+        <label for="chooser">Přejít na obraz</label>
+        <select id="chooser"></select>
+      </div>
+      <nav aria-label="Ovládání prezentace">
+        <button id="prev" type="button">← Zpět</button>
+        <button id="next" type="button">Dál →</button>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>`;
+
+export function createPresenter({ beats, chapters, go, getIndex, notify }) {
+  let popup = null;
+  let elements = null;
+  let displayed = -1;
+  let elapsed = 0;
+  let startedAt = null;
+  let timerTouched = false;
+  const openingCue = beats.findIndex(beat => beat.kind === 'black');
+
+  function updateClock() {
+    if (!elements) return;
+    const milliseconds = elapsed + (startedAt === null ? 0 : performance.now() - startedAt);
+    const seconds = Math.floor(milliseconds / 1000);
+    const minutes = Math.floor(seconds / 60);
+    elements.clock.textContent = [minutes, seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+    elements.timer.textContent = startedAt === null ? 'Spustit' : 'Pozastavit';
+  }
+
+  function sync() {
+    const index = getIndex();
+    if (index >= openingCue && !timerTouched) {
+      startedAt = performance.now();
+      timerTouched = true;
+    }
+    if (!popup || popup.closed || !elements || displayed === index) return;
+    const beat = beats[index];
+    displayed = index;
+    elements.index.textContent = `${index + 1} / ${beats.length}`;
+    elements.chapter.textContent = `${beat.chapter}. ${chapters[beat.chapter - 1]}`;
+    elements.current.textContent = beat.label;
+    elements.notes.textContent = beat.note;
+    elements['next-label'].textContent = beats[index + 1]?.label ?? 'Konec hlášení';
+    elements.chooser.value = String(index);
+    elements.prev.disabled = index === 0;
+    elements.next.disabled = index === beats.length - 1;
+    elements.reading.scrollTop = 0;
+    updateClock();
+  }
+
+  function open() {
+    if (popup && !popup.closed && elements) {
+      popup.focus();
+      sync();
+      return;
+    }
+    popup = window.open('about:blank', '_blank', 'popup,width=910,height=760,resizable=yes,scrollbars=yes');
+    if (!popup) {
+      notify('Povol v prohlížeči otevření okna s poznámkami a zkus to znovu.');
+      return;
+    }
+    const doc = popup.document;
+    doc.open();
+    doc.write(presenterPage);
+    doc.close();
+    elements = Object.fromEntries(Array.from(doc.querySelectorAll('[id]'), el => [el.id, el]));
+    displayed = -1;
+
+    const groups = chapters.map((title, index) => {
+      const group = doc.createElement('optgroup');
+      group.label = `${index + 1}. ${title}`;
+      elements.chooser.append(group);
+      return group;
+    });
+    for (const [index, beat] of beats.entries()) {
+      const option = doc.createElement('option');
+      option.value = String(index);
+      option.textContent = `${index + 1}. ${beat.label}`;
+      groups[beat.chapter - 1].append(option);
+    }
+    const jump = index => {
+      go(Math.max(0, Math.min(beats.length - 1, index)));
+      sync();
+    };
+    elements.prev.addEventListener('click', () => jump(getIndex() - 1));
+    elements.next.addEventListener('click', () => jump(getIndex() + 1));
+    elements.chooser.addEventListener('change', () => {
+      jump(Number(elements.chooser.value));
+      elements.chooser.blur();
+    });
+    elements.timer.addEventListener('click', () => {
+      timerTouched = true;
+      if (startedAt === null) {
+        startedAt = performance.now();
+      } else {
+        elapsed += performance.now() - startedAt;
+        startedAt = null;
+      }
+      updateClock();
+    });
+    elements.reset.addEventListener('click', () => {
+      timerTouched = true;
+      elapsed = 0;
+      if (startedAt !== null) startedAt = performance.now();
+      updateClock();
+    });
+    doc.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('select')) return;
+      if (event.key === ' ' && event.target.closest?.('button')) return;
+      const current = getIndex();
+      const targets = {
+        ArrowLeft: current - 1, PageUp: current - 1,
+        ArrowRight: current + 1, PageDown: current + 1, ' ': current + 1,
+        Home: 0, End: beats.length - 1,
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      if (!event.repeat) jump(targets[event.key]);
+    });
+    const child = popup;
+    const closeWithDeck = () => { if (!child.closed) child.close(); };
+    window.addEventListener('pagehide', closeWithDeck, { once: true });
+    child.addEventListener('pagehide', () => {
+      window.removeEventListener('pagehide', closeWithDeck);
+      if (popup === child) {
+        popup = null;
+        elements = null;
+        displayed = -1;
+      }
+    }, { once: true });
+    child.setInterval(updateClock, 250);
+    sync();
+    child.focus();
+  }
+
+  return { open, sync };
+}
