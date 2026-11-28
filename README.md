@@ -8,7 +8,7 @@ Otevři `index.html` v prohlížeči. Celý večer včetně Three.js, videa, fon
 | --- | --- |
 | →, mezerník, Page Down | Další obraz nebo další odhalení |
 | ←, Page Up | Předchozí krok |
-| N | Samostatné okno řečníka s replikami a stopkami |
+| N | Samostatné okno řečníka s replikami, stopkami a náskokem či skluzem vůči plánu |
 | F | Celá obrazovka |
 | M | Zapnout nebo vypnout znělku, cinknutí a spoušť |
 | O | Přehled kapitol |

@@ -34,7 +34,8 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Dětství strávil v tabulkách a v průhledném GIFu jeden krát jeden pixel.“
 - „V šesti potkal Internet Explorer 6. Vydrželi spolu třináct let. Nebyl to zdravý vztah.“
 - „V patnácti objevil dolar. Nejdřív v Sassu, potom v sazbě.“ *(obraz: `$primary`, pak `$120/h`)*
-- „V pubertě chodil s Backbonem, Angularem a Emberem. S každým to bylo navždy.“
+- „V pubertě chodil s Backbonem, Angularem a Emberem. S každým to bylo navždy.“ *(Klik. Všechna tři srdce puknou.)*
+- *(Další klik, čtvrtá karta obklopená srdíčky.)* „Nakonec našel pravou lásku v Reactu.“
 - „V osmnácti začal psát HTML do JavaScriptu. Rodiče to nepochopili.“
 - „Ve dvaceti mu někdo smazal jedenáct řádků a spadla půlka internetu.“
 - „Přibral.“ *(obraz: node_modules)*

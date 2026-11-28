@@ -24,12 +24,31 @@
 .hx-dollar code span{font:italic .73em/1 var(--serif);letter-spacing:-.04em;color:var(--muted);margin-left:.15em}
 .hx-loves{width:min(88%,120vh);margin:auto;display:flex;align-items:center;justify-content:center}
 .hx-invitation{position:relative;flex:1;padding:7% 1%;background:#faf5e6;text-align:center;outline:1px solid #b7ad91;outline-offset:-.45em;border:1px solid #cdc4ad;box-shadow:2px 6px 9px #4e4a3215;color:#353a2e}
-.hx-invitation:first-child{transform:rotate(-10deg) translateY(8%)}.hx-invitation:nth-child(2){transform:translateY(-7%);background:#eee6d0}
-.hx-invitation:last-child{transform:rotate(9deg) translateY(8%);background:#f9f1dc}
-.hx-invitation strong,.hx-invitation small,.hx-invitation>span{display:block}
+.hx-trio>.hx-invitation:first-child{transform:rotate(-10deg) translateY(8%)}.hx-trio>.hx-invitation:nth-child(2){transform:translateY(-7%);background:#eee6d0}
+.hx-trio>.hx-invitation:last-child{transform:rotate(9deg) translateY(8%);background:#f9f1dc}
+.hx-invitation strong,.hx-invitation small{display:block}
 .hx-invitation small{font:italic min(2.6vw,4.4vh)/1 var(--serif)}.hx-invitation small i{color:#977352}
 .hx-invitation strong{font:italic min(5.1vw,8.6vh)/1.3 var(--serif);letter-spacing:-.045em}
-.hx-invitation>span{font:400 min(3.2vw,5.5vh)/1 var(--serif);color:#926447}
+.hx-trio{display:flex;align-items:center;width:100%}
+.hx-heart{display:block;width:1em;height:1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hx-invitation>.hx-heart{margin:0 auto;color:#926447;font-size:min(3.5vw,6vh)}
+.hx-heart-left,.hx-heart-right{transform-origin:32px 24px}
+.hx-heart-left{transform:translate(-5px,3px) rotate(-12deg)}
+.hx-heart-right{transform:translate(6px,6px) rotate(14deg)}
+.hx-loves--react{width:min(92%,151vh);justify-content:space-between;gap:8%}
+.hx-loves--react .hx-trio{width:54%;flex-shrink:0;color:#777064}
+.hx-loves--react .hx-trio .hx-invitation{color:inherit;box-shadow:1px 3px 7px #4e4a3215}
+.hx-loves--react .hx-trio strong{font-size:min(3.2vw,5.3vh)}
+.hx-loves--react .hx-trio small{font-size:min(1.8vw,3vh)}
+.hx-loves--react .hx-trio .hx-heart{font-size:min(2.7vw,4.3vh)}
+.hx-true-love{position:relative;width:30%;margin-right:5%;transform:rotate(3deg)}
+.hx-true-love .hx-invitation{padding:18% 4%;background:#fff7e8;border-color:#aa7c5d;outline:3px double #bd9875;box-shadow:3px 8px 15px #58402122}
+.hx-true-love .hx-invitation strong{font-size:min(7.5vw,12vh);color:#983e2a}
+.hx-true-love .hx-invitation>.hx-heart{fill:#ab4f3d;color:#ab4f3d}
+.hx-heart-halo{position:absolute;inset:0;pointer-events:none;color:#ae503a}
+.hx-heart-halo span{position:absolute;transform:translate(-50%,-50%) rotate(var(--tilt));font-size:calc(min(3.3vw,5.8vh) * var(--size))}
+.hx-heart-halo span:nth-child(3n) .hx-heart{fill:currentColor}
+.hx-heart-halo span:nth-child(3n+2){color:#a37c54}
 .hx-jsx{position:relative;width:max-content;max-width:95%;margin:auto;border-bottom:2px solid var(--green);background:#ece9db;padding:2.3% 3.7%;margin-top:2em}
 .hx-jsx:after{content:"";position:absolute;right:0;top:0;width:1.3em;aspect-ratio:1;background:linear-gradient(45deg,#c9c6b7 0 49%,var(--paper) 50%)}
 .hx-filetab{position:absolute;bottom:100%;left:0;padding:.33em .9em;background:var(--green);color:#f5f2e9;font:clamp(14px,2vw,30px) var(--mono)}
@@ -71,11 +90,24 @@
   .hx-parcels{font-size:9vw;display:block}.hx-server code{font-size:10vw}.hx-server i{font-size:6.2vw}
   .hx-wreath i{font-size:6vw}.hx-wreath strong{font-size:14vw}.hx-wreath span{margin-top:.25em}
   .hx-estate{width:min(75vw,58vh)}.hx-estate-name{font-size:11vw}
-  .hx-loves{width:96%}.hx-invitation strong{font-size:6.6vw}.hx-invitation small{font-size:4.1vw}.hx-invitation>span{font-size:6vw}
+  .hx-loves{width:96%}.hx-invitation strong{font-size:6.6vw}.hx-invitation small{font-size:4.1vw}.hx-invitation>.hx-heart{font-size:6vw}
+  .hx-loves--react{flex-direction:column;gap:min(11vw,7vh)}
+  .hx-loves--react .hx-trio{width:86%}
+  .hx-loves--react .hx-trio strong{font-size:min(6.2vw,5vh)}
+  .hx-loves--react .hx-trio small{font-size:min(3.5vw,3vh)}
+  .hx-loves--react .hx-trio .hx-heart{font-size:min(5.2vw,4vh)}
+  .hx-true-love{width:min(52vw,27vh);margin:0}
+  .hx-true-love .hx-invitation strong{font-size:min(12vw,8vh)}
+  .hx-heart-halo span{font-size:calc(min(6vw,4.5vh) * var(--size))}
 }
 @media (prefers-reduced-motion:no-preference){
-  .hx-invitation{animation:invitation-arrives .4s cubic-bezier(.2,.7,.2,1) both}
-  .hx-invitation:nth-child(2){animation-delay:.22s}
-  .hx-invitation:nth-child(3){animation-delay:.44s}
+  .hx-loves--together .hx-invitation{animation:invitation-arrives .4s cubic-bezier(.2,.7,.2,1) both}
+  .hx-loves--together .hx-invitation:nth-child(2){animation-delay:.22s}
+  .hx-loves--together .hx-invitation:nth-child(3){animation-delay:.44s}
+  .hx-loves--broken :is(.hx-heart-left,.hx-heart-right){animation:hx-split .72s cubic-bezier(.22,.75,.28,1) both}
+  @keyframes hx-split{0%{transform:none}25%{transform:scale(1.08)}}
+  .hx-true-love{animation:invitation-arrives .55s cubic-bezier(.2,.7,.2,1) both}
+  .hx-heart-halo .hx-heart{animation:hx-bloom .48s calc(.17s + var(--delay)) cubic-bezier(.15,.8,.3,1.22) both}
+  @keyframes hx-bloom{from{opacity:0;transform:scale(.22)}to{opacity:1;transform:scale(1)}}
   @keyframes invitation-arrives{from{opacity:0;translate:0 1.2rem;rotate:2deg}to{opacity:1;translate:0 0;rotate:0deg}}
 }

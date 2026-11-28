@@ -12,7 +12,13 @@ const presenterPage = `<!doctype html>
     header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; padding: 1.05rem clamp(1rem, 4vw, 3rem); }
     header { border-bottom: 1px solid #47554c; }
     header strong { font-weight: 600; }
-    .clock { margin-inline-start: auto; display: flex; align-items: center; gap: .5rem; }
+    .clock { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+    .pace { display: grid; gap: .08rem; padding-inline-start: .75rem; border-inline-start: 1px solid #617366; font-variant-numeric: tabular-nums; }
+    #schedule { font-size: .93rem; font-weight: 650; white-space: nowrap; }
+    #plan { color: #b2c3b6; font-size: .76rem; }
+    .pace[data-pace="ahead"] #schedule { color: #cae4ac; }
+    .pace[data-pace="late"] #schedule { color: #ffb298; }
+    .sr-only { position: absolute; block-size: 1px; inline-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     time, #index { font: 600 1rem ui-monospace, monospace; font-variant-numeric: tabular-nums; }
     .clock button { font-size: .83rem; padding: .45rem .65rem; }
     section { padding: clamp(1.4rem, 4vw, 3rem); overflow-y: auto; scrollbar-color: #728278 #17251f; }
@@ -31,6 +37,7 @@ const presenterPage = `<!doctype html>
     #next { background: #dce9a7; color: #17251f; }
     .upcoming { margin-top: 1.7rem; padding-top: 1rem; border-top: 1px solid #47554c; }
     #next-label { margin-inline-start: .5rem; }
+    @media(max-width: 670px) { .clock { margin-inline-start: 0; flex-basis: 100%; } }
     @media(max-width: 420px) { .clock { margin-inline-start: 0; } header, footer { gap: .5rem; } }
   </style>
 </head>
@@ -41,6 +48,11 @@ const presenterPage = `<!doctype html>
       <span id="index"></span>
       <div class="clock">
         <time id="clock" aria-label="Stopky">00:00</time>
+        <div class="pace" id="pace" title="Odchylka při příchodu na obraz vůči jeho plánovanému začátku. Po vyčerpání času pro tento obraz se náskok zmenšuje nebo skluz roste.">
+          <span id="schedule" role="timer" aria-live="off">Před začátkem</span>
+          <span id="plan"></span>
+        </div>
+        <span class="sr-only" id="pace-change" role="status"></span>
         <button id="timer" type="button">Spustit</button>
         <button id="reset" type="button">Vynulovat</button>
       </div>
@@ -65,6 +77,28 @@ const presenterPage = `<!doctype html>
 </body>
 </html>`;
 
+function timeLabel(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return String(minutes).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+function plannedSlots(beats) {
+  const slots = beats.map(({ note }) => {
+    const match = /^\s*(\d+):([0-5]\d)(?:\s*[–—-]\s*(\d+):([0-5]\d))?(?=[.\s]|$)/.exec(note);
+    if (!match) return null;
+    const seconds = (minutes, part) => Number(minutes) * 60 + Number(part);
+    return { start: seconds(match[1], match[2]), end: match[3] ? seconds(match[3], match[4]) : null };
+  });
+  let nextStart = null;
+  for (let i = slots.length - 1; i >= 0; i--) {
+    const slot = slots[i];
+    if (!slot) continue;
+    slot.end ??= nextStart;
+    nextStart = slot.start;
+  }
+  return slots;
+}
+
 export function createPresenter({ beats, chapters, go, getIndex, notify }) {
   let popup = null;
   let elements = null;
@@ -72,22 +106,46 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
   let elapsed = 0;
   let startedAt = null;
   let timerTouched = false;
-  const openingCue = beats.findIndex(beat => beat.kind === 'black');
+  const slots = plannedSlots(beats);
+  const openingCue = slots.findIndex(Boolean);
+  let timingIndex = -1;
+  let entrySecond = 0;
+
+  function elapsedSeconds() {
+    const milliseconds = elapsed + (startedAt === null ? 0 : performance.now() - startedAt);
+    return Math.floor(milliseconds / 1000);
+  }
 
   function updateClock() {
     if (!elements) return;
-    const milliseconds = elapsed + (startedAt === null ? 0 : performance.now() - startedAt);
-    const seconds = Math.floor(milliseconds / 1000);
-    const minutes = Math.floor(seconds / 60);
-    elements.clock.textContent = [minutes, seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+    const now = elapsedSeconds();
+    elements.clock.textContent = timeLabel(now);
     elements.timer.textContent = startedAt === null ? 'Spustit' : 'Pozastavit';
+    const slot = slots[timingIndex];
+    const arrival = slot ? entrySecond - slot.start : 0;
+    // Keep the arrival delta through the planned duration. Every extra second
+    // spent on this beat then eats a second of lead or adds a second of delay.
+    const drift = slot?.end != null ? Math.max(arrival, now - slot.end) : arrival;
+    const state = !slot ? 'ready' : drift < 0 ? 'ahead' : drift > 0 ? 'late' : 'on-time';
+    const descriptions = { ready: 'Před začátkem', ahead: 'Napřed o', late: 'Pozadu o', 'on-time': 'Podle plánu' };
+    const label = drift ? descriptions[state] + ' ' + timeLabel(Math.abs(drift)) : descriptions[state];
+    if (elements.schedule.textContent !== label) elements.schedule.textContent = label;
+    if (state !== elements.pace.dataset.pace) {
+      elements.pace.dataset.pace = state;
+      elements['pace-change'].textContent = label;
+    }
   }
 
   function sync() {
     const index = getIndex();
-    if (index >= openingCue && !timerTouched) {
+    if (openingCue >= 0 && index >= openingCue && !timerTouched) {
       startedAt = performance.now();
       timerTouched = true;
+    }
+    // Capture the cue in the deck window even when no notes popup is open.
+    if (timingIndex !== index) {
+      timingIndex = index;
+      entrySecond = elapsedSeconds();
     }
     if (!popup || popup.closed || !elements || displayed === index) return;
     const beat = beats[index];
@@ -96,6 +154,9 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
     elements.chapter.textContent = `${beat.chapter}. ${chapters[beat.chapter - 1]}`;
     elements.current.textContent = beat.label;
     elements.notes.textContent = beat.note;
+    const slot = slots[index];
+    elements.plan.textContent = slot ? 'Plán ' + timeLabel(slot.start) +
+      (slot.end === null ? '' : '–' + timeLabel(slot.end)) : '';
     elements['next-label'].textContent = beats[index + 1]?.label ?? 'Konec hlášení';
     elements.chooser.value = String(index);
     elements.prev.disabled = index === 0;
@@ -155,9 +216,15 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
       updateClock();
     });
     elements.reset.addEventListener('click', () => {
-      timerTouched = true;
       elapsed = 0;
-      if (startedAt !== null) startedAt = performance.now();
+      entrySecond = 0;
+      if (!slots[timingIndex]) {
+        // A reset on the title or agenda prepares a fresh performance.
+        timerTouched = false;
+        startedAt = null;
+      } else if (startedAt !== null) {
+        startedAt = performance.now();
+      }
       updateClock();
     });
     doc.addEventListener('keydown', event => {
