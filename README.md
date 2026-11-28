@@ -1,6 +1,6 @@
 # Requiem za frontend
 
-Česká přednáška pro brněnský sraz frontendistů. Plán osmi kapitol je 16:45, se smíchem a pauzami přibližně 18 minut.
+Česká přednáška pro brněnský sraz frontendistů. Plán osmi kapitol je 17:35, se smíchem a pauzami přibližně 19 minut.
 
 Otevři `index.html` v prohlížeči. Celý večer včetně Three.js, videa, fontů a znělky se vejde do toho jediného souboru. Jde ho zkopírovat na přednáškový notebook a otevřít bez připojení. Při vypnuté 3D akceleraci přehrávač použije statické záběry stejných scén.
 
@@ -17,6 +17,8 @@ Otevři `index.html` v prohlížeči. Celý večer včetně Three.js, videa, fon
 Na dotykové obrazovce listuj klepnutím nebo tahem do strany. Pro vystoupení přesuň hlavní okno na projektor a okno řečníka si nech na notebooku. Zvuk začíná vypnutý. Zapni ho na titulním obrazu, pokud má zaznít rozhlasová znělka. Všechny střihy řídí řečník. Poslední obraz vydrží svítit i po konci.
 
 Záznam ukázky zachycuje skutečný běh z přípravy přednášky. Od zobrazení zadání do uložení vlastního selectu uplynulo 41,8 sekundy. Původní [nahrávka](demo/zaznam.webm) a [výsledný select](demo/select.html) jsou přiložené pro zkoušku. Při čtení faktury lze poslední střih podržet. Po kliknutí se objeví výsledek a záznam ovládání šipkami. Faktura je modelová a částku předplatného si řečník může doplnit podle svého výpisu.
+
+V závěru skriptovaný MCP klient hledá vchod na sraz. Slidy čtou [výřez ze záznamu SDK](demo/mcp-session.json) z lokálního běhu s `@posthog/mcp` 1.8.2 a `collectFeedback: true`. První volání vrací adresu, následuje hlášení chybějícího vchodu a opakované volání po doplnění pole `entrance_note`. Na pódiu ukázka funguje offline.
 
 ## Úpravy
 

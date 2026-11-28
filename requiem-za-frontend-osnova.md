@@ -1,6 +1,6 @@
 # Requiem za frontend — časovaná osnova (v2)
 
-Plánovaný čas 16:45, se smíchem a tichem kolem 18 minut.
+Plánovaný čas 17:35, se smíchem a tichem kolem 19 minut.
 V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 
 ## Verze u piva
@@ -11,7 +11,8 @@ V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 4. Kurz na traktoristu udělalo dvacet lidí. Traktory byly tři.
 5. Stavět mě nikdy nebavilo víc a z mého řemesla se zároveň stává koníček. Obojí je pravda.
 6. Jana připne k pozvánce, kudy se jde do sálu. Jednou odpoví a trefí všichni. Když si pak v tomtéž vlákně píšou dva agenti, klíče má pořád Jana.
-7. Všem, kdo slibují nové profese, věřím. Jen se ptám, kam mám v pondělí přijít. Místo bude upřesněno.
+7. Příště jde pro návod rovnou agent. Web hlásí nulu. PostHog MCP Analytics ukáže, že nástroj našel správnou adresu, jenže agent potřeboval vědět, kde je zvonek. Přidám to do odpovědi. Na webu pořád nula. Na srazu možná o člověka víc.
+8. Všem, kdo slibují nové profese, věřím. Jen se ptám, kam mám v pondělí přijít. Místo bude upřesněno.
 
 ## Osnova
 
@@ -137,7 +138,7 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „[V sobotu jsem si ručně napsal animaci v CSS. Čtyři hodiny, bez agenta, nejhezčí odpoledne za půl roku.] Vyfakturovat by to nešlo. Mám koníčka.“
 - „Agent napíše select za sto sekund. Poznat, že je špatně, trvá pořád deset let.“
 
-### 8 · 13:55–16:45 · Místo bude upřesněno
+### 8 · 13:55–17:35 · Místo bude upřesněno
 
 **13:55 · Kudy dovnitř?** Pod pozvánkou na sraz píše Tomáš „Stojím u hlavního vchodu. Je zamčeno.“ Jana odpoví „Zezadu přes dvůr. Jdu ti otevřít.“ Její odpověď je připnutá.
 
@@ -150,12 +151,23 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Představte si, že má Dead Internet Theory pravdu. Že za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
 - „Dva aktivní uživatelé. Odpověď do minuty.“ *(Pauza.)* „Kterej z nich má klíče?“
 
-**15:00 · Sázím na vás.**
+**15:00 · PostHog MCP Analytics · Sessions.** Vlevo nula zobrazení pozvánky. Vpravo výřez skutečných událostí SDK z lokální ukázky. Skriptovaný klient šel rovnou přes MCP. V argumentu `context` uvedl, že hledá vchod. `get_meetup` vrátil adresu.
 
-- „Já bych hned začal dělat tlačítko, který Janě zavibruje v kapse. S agentem ho můžu mít ještě dneska. A kdyby mi Jana řekla, že vzadu už mají zvonek, můžu ten kód s klidným srdcem smazat. A do pozvánky napsat, kde je zvonek.“
+- „Příště Tomáš pošle pro návod svýho agenta. Ten se přes MCP zeptá rovnou našeho serveru. Pozvánku vůbec neotevře. Podle webový analytiky byl v Brně klidnej večer.“
+- „PostHog má teď pro takový návštěvy MCP Analytics. Přidám jejich SDK na server a v Sessions vidím, co se dělo. Agent píše, že hledá vchod. Za milisekundu dostal správnou adresu. Tu už Tomáš měl.“
+
+**15:32 · Missing capabilities.** Nula zůstává na stejném místě. Vedle ní je hlášení a pod ním výsledek opakovaného volání po úpravě serveru.
+
+- „Zapnul jsem sběr zpětný vazby. Agent tím dostal nástroj send_feedback. Přes něj poslal tuhle otázku. V PostHogu ji najdu pod Missing capabilities.“ *(Počkej, až si přečtou otázku.)*
+- „Když k nám lidi začnou posílat agenty, potřebujeme ladit UX i pro ně. Tady stačilo přidat k adrese jednu větu od Jany. Stejný dotaz, a teď už může agent Tomášovi říct, kterej zvonek zmáčknout.“ *(Ukaž na nulu.)* „Na webu mi návštěva nepřibyla. Na srazu možná jo.“
+
+**16:05 · Sázím na vás.**
+
+- „Můj první nápad by byl udělat tlačítko, který Janě zavibruje v kapse. Push notifikace. Fallback pro Safari. Jana tomu říká zvonek.“
+- „Baví mě, že za večer můžu zlepšit pozvánku lidem i odpověď jejich agentům. A pak se jít podívat ke dveřím, jestli lidi trefili.“
 - „Zbývá ta otázka na pondělí. Oráč mohl ukázat na fabriku. Tu naši předem nepostavil nikdo. Ale tady sedí lidi, kteří patnáct let stavěli věci, kterým musel rozumět člověk. Jestli tu adresu někdo najde, sázím spíš na vás než na autory webinářů.“
 
-**15:53 · Kam mám v pondělí přijít?** Select z dema. V 16:05 ho rozbal. „Načítám…“ Pět vteřin ticha.
+**16:45 · Kam mám v pondělí přijít?** Select z dema. V 16:55 ho rozbal. „Načítám…“ Pět vteřin ticha.
 
 - „Empty state jsme odbývali vždycky. Na tomhle bych si dal záležet.“
 - *(hlasatel, potichu dechovka)* „Kar se koná hned teď u baru. Leží tam kondolenční kniha; kdo zná adresu na pondělí, ať ji tam napíše. Nástup v pondělí v sedm. Místo bude upřesněno. Konec hlášení.“
@@ -192,7 +204,7 @@ Poslední dva jsou první na škrt. Koníček nese tezi (frontend nezmizí, jen 
 
 ## Na 15 minut
 
-Pro patnáctiminutový slot přeskoč bloky 3 a 5, při rozbalování selectu vynech výčet položek a větu o nádraží. V osobním bloku si vyber jednu vzpomínku. Získáš zhruba tři minuty i s rezervou na smích.
+Pro patnáctiminutový slot přeskoč bloky 3 a 5, při rozbalování selectu vynech výčet položek a větu o nádraží. V osobním bloku si vyber jednu vzpomínku. Dvojici s PostHogem můžeš stáhnout na dvacet vteřin. „Správná adresa za milisekundu. Tu už Tomáš měl.“ Klik. „Doplnili jsme, kde je zvonek. Na webu mi návštěva nepřibyla. Na srazu možná jo.“
 
 ## Zdroje
 
@@ -204,3 +216,5 @@ Pro patnáctiminutový slot přeskoč bloky 3 a 5, při rozbalování selectu vy
 - https://bzenec.cz/wp-content/uploads/2024/08/HLASENI-27082024.pdf
 - https://thelastboringslide.com/
 - Původ teorie a rozhovor s autorem příspěvku z fóra Agora Road popisuje Kaitlyn Tiffany. [The Atlantic, 31. srpna 2021](https://www.theatlantic.com/technology/archive/2021/08/dead-internet-theory-wrong-but-feels-true/619937/)
+- PostHog popisuje událost `$mcp_tool_call`, zobrazení volání v Sessions a hlášení `missing_capability` přes volitelný nástroj `send_feedback`. [Přehled MCP Analytics](https://posthog.com/docs/mcp-analytics) · [Sessions](https://posthog.com/docs/mcp-analytics/surfaces/web-app) · [Missing capabilities](https://posthog.com/docs/mcp-analytics/missing-capability)
+- Příklad z praxe pro diskusi po přednášce. Podle PostHogu v listopadu 2026 přes MCP probíhala skoro polovina toho, co lidé v jeho produktu vytvořili nebo změnili. [PostHog, 17. listopadu 2026](https://posthog.com/blog/accidentally-launched-new-ui)

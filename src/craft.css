@@ -118,3 +118,51 @@
 }
 
 .recorded-clock{position:absolute;top:1.59091%;left:83.75%;width:14.25%;height:11.81818%;background-repeat:no-repeat}
+
+.mcp-cut {
+  display: grid;
+  grid-template-columns: 1fr 2.35fr;
+  align-items: center;
+  gap: 1em;
+  width: min(41em, 100%);
+  margin: auto;
+  font-size: clamp(15px, min(2.05vw, 3.9vh), 43px);
+}
+.mcp-visits { text-align: center; }
+.mcp-visits > span {
+  display: block;
+  color: var(--red);
+  font: 400 8.8em/.8 var(--serif);
+}
+.mcp-visits figcaption { margin-top: .85em; font: 500 .84em/1.25 var(--sans); }
+.mcp-ledger {
+  padding: 1.15em 1.4em 1.25em;
+  border: 1px solid var(--rule);
+  background: #fbf9f1;
+  box-shadow: .1em .24em .65em #4c432d12;
+}
+.mcp-ledger header { padding-bottom: .75em; border-bottom: 1px solid var(--rule); }
+.mcp-ledger header p, .mcp-view code {
+  color: var(--muted);
+  font: 400 .66em/1.4 var(--mono);
+}
+.mcp-ledger h2 { margin-top: .12em; font-size: 2.1em; }
+.mcp-view, .mcp-result p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em .5em; }
+.mcp-view { justify-content: space-between; margin-top: .9em; }
+.mcp-view h3 { margin: 0; color: var(--green); font: 500 .93em/1.25 var(--sans); }
+.mcp-ledger blockquote { min-height: 2.12em; margin: .35em 0 .6em; font: 400 1.58em/1.06 var(--serif); }
+.mcp-result { padding: .6em .8em; border-left: .12em solid var(--green); background: #e7ecdf; }
+.mcp-result p { color: var(--green); font: 500 .74em/1.25 var(--sans); }
+.mcp-result code, .mcp-result p span { font: 400 1em/1.25 var(--mono); }
+.mcp-result p span { margin-left: auto; white-space: nowrap; }
+.mcp-result > div { margin-top: .26em; font: 500 1.03em/1.22 var(--sans); }
+@media (max-aspect-ratio: 1/1) {
+  .mcp-cut { grid-template-columns: 1fr; gap: .9em; width: min(30em, 100%); font-size: clamp(17px, 3.6vw, 30px); }
+  .mcp-visits { display: flex; align-items: baseline; justify-content: center; gap: .6em; }
+  .mcp-visits > span { font-size: 3.7em; }
+  .mcp-visits figcaption { margin: 0; }
+  .mcp-ledger { padding: 1em; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .mcp-cut { font-size: min(2.15vw, 4vh); }
+}

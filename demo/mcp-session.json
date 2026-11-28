@@ -1,0 +1,48 @@
+{
+  "sdk": "@posthog/mcp@1.8.2",
+  "client": "stage-demo",
+  "events": [
+    {
+      "event": "$mcp_tool_call",
+      "properties": {
+        "$session_id": "ses_19c3850d19fb9d7844cdf8894e394e7c",
+        "$mcp_tool_name": "get_meetup",
+        "$mcp_intent": "Zjistit, kterým vchodem se návštěvník dostane na sraz.",
+        "$mcp_is_error": false,
+        "$mcp_duration_ms": 1,
+        "$mcp_response": {
+          "structuredContent": {
+            "address": "Dvorní 3, Brno"
+          }
+        }
+      }
+    },
+    {
+      "event": "$mcp_feedback",
+      "properties": {
+        "$session_id": "ses_19c3850d19fb9d7844cdf8894e394e7c",
+        "$mcp_intent": "U kterého vchodu má návštěvník zazvonit?",
+        "$mcp_is_error": false,
+        "$mcp_duration_ms": 0,
+        "$mcp_feedback_type": "missing_capability",
+        "$mcp_feedback_summary": "U kterého vchodu má návštěvník zazvonit?"
+      }
+    },
+    {
+      "event": "$mcp_tool_call",
+      "properties": {
+        "$session_id": "ses_19c3850d19fb9d7844cdf8894e394e7c",
+        "$mcp_tool_name": "get_meetup",
+        "$mcp_intent": "Zjistit, kterým vchodem se návštěvník dostane na sraz.",
+        "$mcp_is_error": false,
+        "$mcp_duration_ms": 0,
+        "$mcp_response": {
+          "structuredContent": {
+            "address": "Dvorní 3, Brno",
+            "entrance_note": "Přes dvůr. Zvonek SÁL."
+          }
+        }
+      }
+    }
+  ]
+}

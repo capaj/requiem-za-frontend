@@ -4,6 +4,7 @@ import clockFrames from './demo-clock.webp';
 import take from './demo-run.json';
 import waitingFrame from './demo-wait.webp';
 import recordedResult from './demo-result.webp';
+import mcpRecording from '../demo/mcp-session.json';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({
@@ -46,6 +47,27 @@ function address(value, loading = '') {
 }
 
 const measuredTime = Math.round(take.seconds).toLocaleString('cs-CZ');
+
+function mcpSession(beat) {
+  const [lookup, feedback, retry] = mcpRecording.events;
+  const afterFeedback = beat.phase === 'feedback';
+  const call = (afterFeedback ? retry : lookup).properties;
+  const result = call.$mcp_response.structuredContent;
+  const quote = afterFeedback ? feedback.properties.$mcp_feedback_summary : call.$mcp_intent;
+  const status = call.$mcp_is_error ? 'Chyba' : 'OK';
+  return `<section class="mcp-cut" aria-label="Průchod klienta přes MCP">
+    <figure class="mcp-visits"><span>0</span><figcaption>zobrazení pozvánky</figcaption></figure>
+    <article class="mcp-ledger">
+      <header><p>Lokální záznam SDK</p><h2>PostHog MCP Analytics</h2></header>
+      <div class="mcp-view"><h3>${escapeHtml(beat.title)}</h3><code>${afterFeedback ? 'send_feedback' : escapeHtml(lookup.event)}</code></div>
+      <blockquote>„${escapeHtml(quote)}“</blockquote>
+      <div class="mcp-result">
+        <p><code>${escapeHtml(call.$mcp_tool_name)}</code>${afterFeedback ? ' po úpravě' : ''}<span>${afterFeedback ? '+ entrance_note' : status + ' · ' + call.$mcp_duration_ms + ' ms'}</span></p>
+        <div>${escapeHtml(afterFeedback ? result.entrance_note : result.address)}</div>
+      </div>
+    </article>
+  </section>`;
+}
 
 function recordedDemo(completed) {
   const caption = completed ? `Hotovo za <em>${measuredTime} s.</em>` : 'Záznam běhu';
@@ -115,6 +137,8 @@ export function craftSlide(beat) {
     case 'subscription':
       return `<div class="craft-money"><div class="payment-flow" aria-hidden="true"><span>$</span><i></i></div>
         <div class="payment-caption"><div class="craft-kicker">${escapeHtml(beat.text)}</div><h2>Měsíční<br><em>předplatné</em></h2></div></div>`;
+    case 'mcp':
+      return mcpSession(beat);
     case 'destination':
       return address(beat.text);
     case 'loading':
