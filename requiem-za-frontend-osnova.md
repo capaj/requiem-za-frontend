@@ -1,6 +1,6 @@
 # Requiem za frontend — časovaná osnova (v2)
 
-Čistý čas 15:40, se smíchem a tichem kolem 17 minut.
+Plánovaný čas 16:45, se smíchem a tichem kolem 18 minut.
 V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 
 ## Verze u piva
@@ -10,7 +10,8 @@ V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 3. Nic z toho se nestalo poprvé, jen se to poprvé stalo lidem s MacBookem. Když přijel traktor, oráč mohl ukázat na fabriku a říct si, že v pondělí to zkusí tam.
 4. Kurz na traktoristu udělalo dvacet lidí. Traktory byly tři.
 5. Stavět mě nikdy nebavilo víc a z mého řemesla se zároveň stává koníček. Obojí je pravda.
-6. Všem, kdo slibují nové profese, věřím. Jen se ptám, kam mám v pondělí přijít. Místo bude upřesněno.
+6. Jana připne k pozvánce, kudy se jde do sálu. Jednou odpoví a trefí všichni. Když si pak v tomtéž vlákně píšou dva agenti, klíče má pořád Jana.
+7. Všem, kdo slibují nové profese, věřím. Jen se ptám, kam mám v pondělí přijít. Místo bude upřesněno.
 
 ## Osnova
 
@@ -136,12 +137,25 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „[V sobotu jsem si ručně napsal animaci v CSS. Čtyři hodiny, bez agenta, nejhezčí odpoledne za půl roku.] Vyfakturovat by to nešlo. Mám koníčka.“
 - „Agent napíše select za sto sekund. Poznat, že je špatně, trvá pořád deset let.“
 
-### 8 · 13:55–15:40 · Místo bude upřesněno
+### 8 · 13:55–16:45 · Místo bude upřesněno
 
-- „Zbývá ta otázka. Rozdíl proti oráčovi je jeden: jeho fabriku někdo postavil dřív, než přijel traktor. Nám ji předem nepostavil nikdo.“
-- „Na druhou stranu: stavět nikdy nebylo levnější. A tady sedí lidi, kteří patnáct let stavěli věci, kterým musel rozumět člověk. Jestli tu adresu někdo najde, sázím spíš na vás než na autory webinářů.“
+**13:55 · Kudy dovnitř?** Pod pozvánkou na sraz píše Tomáš „Stojím u hlavního vchodu. Je zamčeno.“ Jana odpoví „Zezadu přes dvůr. Jdu ti otevřít.“ Její odpověď je připnutá.
 
-**Scéna.** Select z dema, popisek „Kam mám v pondělí přijít?“. Cvak. Rozbalí se: „Načítám…“. Pět vteřin ticha.
+- „Představte si sraz v budově se třemi vchody. Adresa v pozvánce je správně u všech tří.“
+- „Jana ví, kudy dovnitř. Když Tomášovi odepíše soukromě, trefí Tomáš. Když odpověď připne pod pozvánku, trefí i těch šest lidí, co teprve vystupujou ze šaliny.“
+- „U agenta řešíme, co uvidí, co může udělat a kam se dostane výsledek. Říkáme tomu harness engineering. My jsme takhle roky zapojovali lidi do jedný sítě. Frontend je harness pro lidskou inteligenci.“
+
+**14:35 · Dead Internet Theory.** Klik. Pod stejnými zprávami se teď podepisují Tomášův agent a Janin agent. Nech sál přečíst jména.
+
+- „Představte si, že má Dead Internet Theory pravdu. Že za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
+- „Dva aktivní uživatelé. Odpověď do minuty.“ *(Pauza.)* „Kterej z nich má klíče?“
+
+**15:00 · Sázím na vás.**
+
+- „Já bych hned začal dělat tlačítko, který Janě zavibruje v kapse. S agentem ho můžu mít ještě dneska. A kdyby mi Jana řekla, že vzadu už mají zvonek, můžu ten kód s klidným srdcem smazat. A do pozvánky napsat, kde je zvonek.“
+- „Zbývá ta otázka na pondělí. Oráč mohl ukázat na fabriku. Tu naši předem nepostavil nikdo. Ale tady sedí lidi, kteří patnáct let stavěli věci, kterým musel rozumět člověk. Jestli tu adresu někdo najde, sázím spíš na vás než na autory webinářů.“
+
+**15:53 · Kam mám v pondělí přijít?** Select z dema. V 16:05 ho rozbal. „Načítám…“ Pět vteřin ticha.
 
 - „Empty state jsme odbývali vždycky. Na tomhle bych si dal záležet.“
 - *(hlasatel, potichu dechovka)* „Kar se koná hned teď u baru. Leží tam kondolenční kniha; kdo zná adresu na pondělí, ať ji tam napíše. Nástup v pondělí v sedm. Místo bude upřesněno. Konec hlášení.“
@@ -178,7 +192,7 @@ Poslední dva jsou první na škrt. Koníček nese tezi (frontend nezmizí, jen 
 
 ## Na 15 minut
 
-Vypadne blok 5 a věta o nádraží.
+Pro patnáctiminutový slot přeskoč bloky 3 a 5, při rozbalování selectu vynech výčet položek a větu o nádraží. V osobním bloku si vyber jednu vzpomínku. Získáš zhruba tři minuty i s rezervou na smích.
 
 ## Zdroje
 
@@ -189,3 +203,4 @@ Vypadne blok 5 a věta o nádraží.
 - https://developer.chrome.com/blog/a-customizable-select
 - https://bzenec.cz/wp-content/uploads/2024/08/HLASENI-27082024.pdf
 - https://thelastboringslide.com/
+- Původ teorie a rozhovor s autorem příspěvku z fóra Agora Road popisuje Kaitlyn Tiffany. [The Atlantic, 31. srpna 2021](https://www.theatlantic.com/technology/archive/2021/08/dead-internet-theory-wrong-but-feels-true/619937/)

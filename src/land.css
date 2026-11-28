@@ -66,6 +66,75 @@
 .land-hope { font-size: clamp(60px, 11vw, 220px); }
 .land-hope em { color: var(--green) }
 
+.meetup-thread {
+  --avatar-size: 1.55em;
+  --reply-indent: 1.65em;
+  --post-gap: 1em;
+  width: min(34em, 100%);
+  margin-inline: auto;
+  padding: 1.25em 1.8em 1.45em;
+  border: 1px solid var(--rule);
+  background: #fbf9f1;
+  box-shadow: .1em .24em .65em #4c432d12;
+  font-size: clamp(16px, min(2.15vw, 3.8vh), 44px);
+}
+.meetup-thread header {
+  padding-bottom: .7em;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: .85em;
+}
+.meetup-thread header p, .thread-pin {
+  font: 400 .62em/1.35 var(--mono);
+  color: var(--muted);
+}
+.meetup-thread h2 { margin-top: .08em; font-size: 2.85em; }
+.thread-post {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+  gap: .55em;
+}
+.thread-avatar {
+  display: grid;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  place-items: center;
+  border-radius: 50%;
+  background: #eed9c9;
+  color: #793c25;
+  font-family: var(--serif);
+}
+.thread-author { color: #793c25; font: 500 .88em/1.35 var(--sans); }
+.thread-byline { display: flex; align-items: baseline; justify-content: space-between; gap: .4em; }
+.thread-byline time { color: var(--muted); font: 400 .62em/1 var(--mono); }
+.thread-message { margin-top: .1em; font: 400 1.5em/1.12 var(--serif); }
+.thread-reply { margin: var(--post-gap) 0 0 var(--reply-indent); }
+.thread-post:not(.thread-reply)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--avatar-size) / 2);
+  top: calc(var(--avatar-size) + .15em);
+  bottom: calc(-1 * var(--post-gap) - var(--avatar-size) / 2);
+  width: calc(var(--reply-indent) - var(--avatar-size) / 2 - .12em);
+  border: solid var(--rule);
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: .4em;
+}
+.thread-reply .thread-author, .thread-pin { color: var(--green); }
+.thread-reply .thread-avatar { background: #d9e5d8; color: var(--green); }
+.thread-pin { display: flex; align-items: center; gap: .4em; margin-top: .85em; }
+.thread-pin svg { width: 1em; height: 1em; }
+@media (max-width: 600px) {
+  .meetup-thread {
+    --reply-indent: 1.25em;
+    padding: 1.25em 1em;
+    font-size: clamp(17px, 4.7vw, 23px);
+  }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  .meetup-thread { font-size: min(2.35vw, 4.15vh); }
+}
+
 /* The shutter cuts between these identical plates. No text announces who left. */
 #player:is([data-kind=portrait20], [data-kind=portrait3]) {
   --paper: #302f29;
