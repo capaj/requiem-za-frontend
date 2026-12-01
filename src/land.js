@@ -1,12 +1,32 @@
 import './land.css';
 
-function factoryAddress(month, moved) {
+function factoryAddress(month, moved, affected = false) {
   return `<section class="land-address">
     <p class="land-dateline">${month}</p>
     <p class="land-subject">Výroba traktorů</p>
     <h2 class="land-place">${moved
       ? '<del>Brno</del><em>Indie</em>'
       : '<span>Brno</span>'}</h2>
+    <p class="land-affected"${affected ? '' : ' hidden'}><b>33</b> lidí</p>
+  </section>`;
+}
+
+// MCP names the agent's side. The other column is the trade this room knows.
+const harnessRows = [
+  ['Co uvidí', ['kontext', 'tools/list', 'description'], ['obrazovka', '<label>', 'placeholder']],
+  ['Co může udělat', ['tools/call', 'inputSchema'], ['<button>', '<form>', 'disabled']],
+  ['Kam se vrátí výsledek', ['tool result', 'structuredContent'], ['toast', 'chybová hláška', 'empty state']],
+];
+const terms = list => list.map(term => `<code>${term.replace('<', '&lt;').replace('>', '&gt;')}</code>`).join('');
+
+function harness(people) {
+  return `<section class="harness${people ? ' harness--people' : ''}" aria-label="Harness pro agenta a pro člověka">
+    <header><p>Harness engineering</p><h2>Všechno kolem <em>inteligence</em></h2></header>
+    <table>
+      <thead><tr><td></td><th scope="col">Agent</th><th scope="col" class="harness-people">Člověk</th></tr></thead>
+      <tbody>${harnessRows.map(([question, agent, person]) =>
+        `<tr><th scope="row">${question}</th><td>${terms(agent)}</td><td class="harness-people">${terms(person)}</td></tr>`).join('')}</tbody>
+    </table>
   </section>`;
 }
 
@@ -17,7 +37,9 @@ export function landSlide(beat) {
         ? '<h2 class="land-opening">Pole<br><em>za Brnem</em></h2>'
         : factoryAddress('Březen 1946', false);
     case 'factory':
-      return factoryAddress('Červenec 2026', true);
+      return factoryAddress('Červenec 2026', true, beat.phase === 'affected');
+    case 'harness':
+      return harness(beat.phase === 'people');
     case 'portrait20':
       return '<p class="land-reader">Na skupinovém portrétu pózuje ve dvou řadách dvacet absolventů s řidičákem.</p>';
     case 'portrait3':

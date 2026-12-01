@@ -51,6 +51,56 @@
   background: var(--red);
 }
 .land-place em { color: var(--red) }
+.land-affected {
+  margin-top: .75em;
+  font: 500 clamp(17px, 1.75vw, 33px)/1.1 var(--sans);
+}
+/* The line holds its place on both dates, so the address never moves. */
+.land-affected[hidden] { display: block; visibility: hidden; }
+.land-affected b {
+  margin-right: .12em;
+  color: var(--red);
+  font: 400 2.9em/.8 var(--serif);
+  letter-spacing: -.04em;
+}
+
+.harness {
+  width: min(42em, 100%);
+  margin-inline: auto;
+  padding: 1.25em 1.8em 1.1em;
+  border: 1px solid var(--rule);
+  background: #fbf9f1;
+  box-shadow: .1em .24em .65em #4c432d12;
+  font-size: clamp(15px, min(2.05vw, 3.7vh), 43px);
+}
+.harness header { padding-bottom: .7em; border-bottom: 1px solid var(--rule); }
+.harness header p { font: 400 .62em/1.35 var(--mono); color: var(--muted); }
+.harness h2 { margin-top: .08em; font-size: 2.5em; }
+.harness h2 em { color: var(--green); }
+.harness table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.harness thead td { width: 31%; }
+.harness thead th {
+  padding: 1em 0 .2em .9em;
+  text-align: left;
+  font: 500 .74em/1.2 var(--sans);
+}
+.harness tbody th {
+  padding: .5em .6em .5em 0;
+  text-align: left;
+  vertical-align: top;
+  font: 400 1.42em/1.05 var(--serif);
+}
+.harness tbody td { padding: .62em 0 .62em .9em; vertical-align: top; }
+.harness tbody tr + tr > * { border-top: 1px dashed var(--rule); }
+.harness code {
+  display: block;
+  font: 400 .7em/1.45 var(--mono);
+  letter-spacing: -.02em;
+}
+/* The second column keeps its place before the reveal, so nothing shifts. */
+.harness-people { color: var(--green); visibility: hidden; }
+.harness tbody .harness-people { background: #e7ecdf; }
+.harness--people .harness-people { visibility: visible; }
 
 #player[data-kind=field] #visual,
 #player[data-kind=factory] #visual { inset: 0 -1.1% 0 38%; }

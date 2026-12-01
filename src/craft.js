@@ -48,23 +48,64 @@ function address(value, loading = '') {
 
 const measuredTime = Math.round(take.seconds).toLocaleString('cs-CZ');
 
+const codeLines = lines => lines.map(([mark, text]) =>
+  `<span class="${mark === '+' ? 'mcp-added' : mark === '#' ? 'mcp-comment' : ''}">${mark === '+' ? '+' : ' '} ${escapeHtml(text)}</span>`).join('');
+
+const eventRows = rows => `<dl class="mcp-event">${rows.map(([key, value, lesson]) =>
+  `<div${lesson ? ' class="mcp-lesson"' : ''}><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}${lesson ? `<small>${escapeHtml(lesson)}</small>` : ''}</dd></div>`).join('')}</dl>`;
+
+// Three cuts of one session. The setup call and the injected schema follow
+// @posthog/mcp 1.8.2. Every event value is read from the recorded run.
 function mcpSession(beat) {
   const [lookup, feedback, retry] = mcpRecording.events;
-  const afterFeedback = beat.phase === 'feedback';
-  const call = (afterFeedback ? retry : lookup).properties;
-  const result = call.$mcp_response.structuredContent;
-  const quote = afterFeedback ? feedback.properties.$mcp_feedback_summary : call.$mcp_intent;
-  const status = call.$mcp_is_error ? 'Chyba' : 'OK';
+  const call = lookup.properties;
+  const tool = call.$mcp_tool_name;
+  const sdk = mcpRecording.sdk.replace(/@(?=[\d.]+$)/, ' ');
+  const field = ([key, value]) => JSON.stringify(key) + ': ' + JSON.stringify(value);
+  let title, body;
+  if (beat.phase === 'instrument') {
+    title = 'Jeden řádek na serveru';
+    body = `<pre class="mcp-code">${codeLines([
+      ['#', '// server.ts'],
+      ['', "import { PostHog, instrument } from '@posthog/mcp'"],
+      ['', 'instrument(server, posthog, { collectFeedback: true })'],
+    ])}</pre>
+      <h3><code>tools/list</code> · co teď vidí agent</h3>
+      <pre class="mcp-code">${codeLines([
+      ['', tool + '.inputSchema'],
+      ['+', '  context: string, required'],
+      ['+', '  "A few words on why you are calling this tool…"'],
+      ['+', 'send_feedback'],
+    ])}</pre>`;
+  } else if (beat.phase === 'feedback') {
+    const before = call.$mcp_response.structuredContent;
+    const after = retry.properties.$mcp_response.structuredContent;
+    const added = Object.keys(after).filter(key => !Object.hasOwn(before, key));
+    title = 'Co agentovi chybělo';
+    body = eventRows([
+      ['event', feedback.event],
+      ['$mcp_feedback_type', feedback.properties.$mcp_feedback_type],
+      ['$mcp_feedback_summary', '„' + feedback.properties.$mcp_feedback_summary + '“', 'nástroj send_feedback'],
+    ]) + `<h3><code>${escapeHtml(tool)} → structuredContent</code> · po opravě</h3>
+      <pre class="mcp-code">${codeLines(Object.entries(after).map(entry =>
+        [added.includes(entry[0]) ? '+' : '', field(entry)]))}</pre>`;
+  } else {
+    title = 'Co zapsalo SDK';
+    body = eventRows([
+      ['event', lookup.event],
+      ['$mcp_tool_name', tool],
+      ['$mcp_intent', '„' + call.$mcp_intent + '“', 'z argumentu context'],
+      ['$mcp_is_error', String(call.$mcp_is_error)],
+      ['$mcp_duration_ms', String(call.$mcp_duration_ms)],
+      ['$mcp_response', '{ ' + Object.entries(call.$mcp_response.structuredContent).map(field).join(', ') + ' }'],
+    ]);
+  }
   return `<section class="mcp-cut" aria-label="Průchod klienta přes MCP">
     <figure class="mcp-visits"><span>0</span><figcaption>zobrazení pozvánky</figcaption></figure>
     <article class="mcp-ledger">
-      <header><p>Lokální záznam SDK</p><h2>PostHog MCP Analytics</h2></header>
-      <div class="mcp-view"><h3>${escapeHtml(beat.title)}</h3><code>${afterFeedback ? 'send_feedback' : escapeHtml(lookup.event)}</code></div>
-      <blockquote>„${escapeHtml(quote)}“</blockquote>
-      <div class="mcp-result">
-        <p><code>${escapeHtml(call.$mcp_tool_name)}</code>${afterFeedback ? ' po úpravě' : ''}<span>${afterFeedback ? '+ entrance_note' : status + ' · ' + call.$mcp_duration_ms + ' ms'}</span></p>
-        <div>${escapeHtml(afterFeedback ? result.entrance_note : result.address)}</div>
-      </div>
+      <header><p>PostHog MCP Analytics · ${escapeHtml(sdk)}</p><h2>${title}</h2></header>
+      ${body}
+      <footer>Lokální běh · skriptovaný klient</footer>
     </article>
   </section>`;
 }
