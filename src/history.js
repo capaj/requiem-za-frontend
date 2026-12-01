@@ -2,8 +2,6 @@ import './history.css';
 
 // Historic images are photographic props, typographic cuts or stage objects.
 // The spoken punch line always stays in the separate presenter window.
-const dollar = value => `<div class="hx-dollar"><span>$</span><code>${value}</code></div>`;
-
 const leftLobe = 'M32 15 C24 -1 5 4 6 21 C6 33 22 46 32 56';
 const rightLobe = 'C42 46 58 33 58 21 C59 4 40 -1 32 15';
 const wholeHeart = `<path d="${leftLobe} ${rightLobe} Z"/>`;
@@ -43,8 +41,6 @@ const html = {
   </div>`,
   gif: '',
   ie: `<div class="hx-aside hx-browser"><span>Internet<br>Explorer</span><b>6</b></div>`,
-  sass: dollar('primary'),
-  rate: dollar('120<span>/h</span>'),
   jsx: `<div class="hx-jsx"><div class="hx-filetab">.jsx</div><code><span>return</span> &lt;<em>div</em> /&gt;</code></div>`,
   leftpad: `<div class="hx-diff"><div class="hx-diff-result"><code>left-pad</code><strong>−11</strong><em>řádků</em></div>
     <div class="hx-redlines" aria-hidden="true">${[65,40,76,54,68,91,76,42,55,65,30].map((w,i) =>

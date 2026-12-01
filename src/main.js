@@ -14,7 +14,7 @@ const sound = createSound();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const two = n => String(n).padStart(2,'0');
 const starts = chapters.map((_,i) => beats.findIndex(beat => beat.chapter === i+1));
-const times = ['0:00','1:15','3:10','3:50','8:10','8:55','12:25','13:55'];
+const times = ['0:00','1:15','3:10','7:30','8:15','11:45','13:15'];
 
 const paths = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -81,7 +81,7 @@ function go(next, options = {}) {
   else sound.stop();
   fade?.cancel();
   const sameExposure = old?.kind.startsWith('portrait') && beat.kind.startsWith('portrait');
-  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','gif','delete','loading','rate'].includes(beat.kind)) {
+  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','gif','delete','loading'].includes(beat.kind)) {
     fade = copy.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
   }
   $('chapter-number').textContent = two(beat.chapter);

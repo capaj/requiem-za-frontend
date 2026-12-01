@@ -1,11 +1,11 @@
 # Requiem za frontend — časovaná osnova (v2)
 
-Plánovaný čas 18:10, se smíchem a tichem kolem 19 a půl minuty.
+Plánovaný čas 17:30, se smíchem a tichem kolem 19 minut.
 V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 
 ## Verze u piva
 
-1. Frontend umřel. Narodil se v roce 1995 za deset dní, v patnácti objevil dolar a zanechal po sobě jen dluhy. Technické.
+1. Frontend umřel. Narodil se v roce 1995 za deset dní, přežil Internet Explorer 6 a zanechal po sobě jen dluhy. Technické.
 2. Půlku sálu uživil vlastní select. Agent ho napsal dřív, než jsem dočetl fakturu z roku 2016. Pak jsem ho smazal a necítil nic.
 3. Nic z toho se nestalo poprvé, jen se to poprvé stalo lidem s MacBookem. Když přijel traktor, oráč mohl ukázat na fabriku a říct si, že v pondělí to zkusí tam.
 4. Ta fabrika letos výrobu v Brně ukončila. Dotklo se to třiatřiceti lidí. Takový konec se oznamuje, až když se skoro nikoho netýká.
@@ -31,13 +31,14 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 
 ### 2 · 1:15–3:10 · Život zesnulého za 100 sekund
 
-**Scéna.** V rohu odpočet 100 → 0. Na každou větu jeden obraz, žádný text. U průhledného GIFu je plátno prázdné. Jediná rychlá pasáž večera.
+**Scéna.** V rohu odpočet 100 → 0. Na každou vzpomínku jeden obraz. Na věnci po IE6 nech sálu čas přečíst stuhu. U průhledného GIFu je plátno prázdné. Jediná rychlá pasáž večera.
 
 - „Jak se sluší, připomeneme si život zesnulého. Mám na to sto sekund. Formát jsem ukradl Fireshipovi; kdyby se ptal, vygeneroval to agent.“
 - „Narodil se v květnu 1995. Trvalo to deset dní a je to dodnes poznat.“
 - „Dětství strávil v tabulkách a v průhledném GIFu jeden krát jeden pixel.“
 - „V šesti potkal Internet Explorer 6. Vydrželi spolu třináct let. Nebyl to zdravý vztah.“
-- „V patnácti objevil dolar. Nejdřív v Sassu, potom v sazbě.“ *(obraz: `$primary`, pak `$120/h`)*
+- *(Věnec se stuhou „Thanks for the good times, IE6“.)* „Pohřeb už jsme jednou měli. Čtvrtého března 2010 pohřbili v Denveru Internet Explorer 6. Rakev, řečníci, asi sto lidí. Microsoft poslal květiny. Nevymýšlím si.“
+- „Tenkrát jsme se smáli. Umřel nástroj a řemeslníci šli na pivo.“
 - „V pubertě chodil s Backbonem, Angularem a Emberem. S každým to bylo navždy.“ *(Klik. Všechna tři srdce puknou.)*
 - *(Další klik, čtvrtá karta obklopená srdíčky.)* „Nakonec našel pravou lásku v Reactu.“
 - „V osmnácti začal psát HTML do JavaScriptu. Rodiče to nepochopili.“
@@ -47,14 +48,7 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“
 - *(odpočet na nule)* „Tohle byl frontend za sto sekund.“
 
-### 3 · 3:10–3:50 · Pohřeb už jsme jednou měli
-
-**Scéna.** Věnec se stuhou „Thanks for the good times, IE6“.
-
-- „Pohřeb už jsme jednou měli. Čtvrtého března 2010 pohřbili v Denveru Internet Explorer 6. Rakev, řečníci, asi sto lidí. Microsoft poslal květiny. Nevymýšlím si.“
-- „Tenkrát jsme se smáli. Umřel nástroj a řemeslníci šli na pivo.“
-
-### 4 · 3:50–8:10 · Select, který uživil půl sálu
+### 3 · 3:10–7:30 · Select, který uživil půl sálu
 
 **a) Ruce (0:30)**
 
@@ -94,15 +88,14 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Necítím nic. O ten z roku [2016] jsem se tři dny hádal v code review. Tenhle jsem ani nepojmenoval.“
 - „Mám dobrou a špatnou zprávu. Je to jedna a tatáž.“
 
-### 5 · 8:10–8:55 · Dolar se vrací
+### 4 · 7:30–8:15 · Předplatné
 
 **Scéna.** Tvůj skutečný výpis za předplatné.
 
-- „V patnácti objevil dolar, pamatujete. Dolar je zpátky. Jen teče opačným směrem.“
 - „Platím [dvě stě dolarů] měsíčně za to, abych směl dělat práci, za kterou mi dřív platili.“
 - „Na pohřeb IE6 poslal Microsoft kytky. Mně letos přišel jen e-mail o změně ceníku.“
 
-### 6 · 8:55–12:25 · Traktor
+### 5 · 8:15–11:45 · Traktor
 
 **Scéna.** Pole, kůň s pluhem, na obzoru tečka. Celou pasáž se blíží a dojede přesně na otázku.
 
@@ -133,7 +126,7 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Statistici to spočítali. V roce 1995 zbyla v Česku čtyři procenta koní z roku 1946. Čtyři ze sta.“ *(ticho)*
 - „Dneska jich je zase přes sto tisíc. Ministerstvo zemědělství u nich jako využití uvádí rekreační ježdění a hobby. Z koně se stal koníček.“
 
-### 7 · 12:25–13:55 · Radost a ztráta
+### 6 · 11:45–13:15 · Radost a ztráta
 
 **Scéna.** Plátno zhasne, jen ty. Změnu tónu ohlásí tma, ne věta.
 
@@ -144,20 +137,20 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Agent napíše select za dvaačtyřicet sekund. Poznat, že je špatně, trvá pořád deset let. A těch deset let už nikdo nezaplatí.“
 - „[V sobotu jsem si ručně napsal animaci v CSS. Čtyři hodiny, bez agenta, nejhezčí odpoledne za půl roku.] Vyfakturovat by to nešlo. Mám koníčka.“
 
-### 8 · 13:55–18:10 · Místo bude upřesněno
+### 7 · 13:15–17:30 · Místo bude upřesněno
 
-**13:55 · Kudy dovnitř?** Pod pozvánkou na sraz píše Tomáš „Stojím u hlavního vchodu. Je zamčeno.“ Jana odpoví „Zezadu přes dvůr. Jdu ti otevřít.“ Její odpověď je připnutá.
+**13:15 · Kudy dovnitř?** Pod pozvánkou na sraz píše Tomáš „Stojím u hlavního vchodu. Je zamčeno.“ Jana odpoví „Zezadu přes dvůr. Jdu ti otevřít.“ Její odpověď je připnutá.
 
 - „Představte si sraz v budově se třemi vchody. Adresa v pozvánce je správně u všech tří.“
 - „Jana ví, kudy dovnitř. Když Tomášovi odepíše soukromě, trefí Tomáš. Když odpověď připne pod pozvánku, trefí i těch šest lidí, co teprve vystupujou ze šaliny.“
 - „Tohle byla celá naše práce. Dostat správnou větu tam, kde ji uvidí ten, kdo ji potřebuje.“
 
-**14:22 · Dead Internet Theory.** Klik. Pod stejnými zprávami se teď podepisují Tomášův agent a Janin agent. Nech sál přečíst jména.
+**13:42 · Dead Internet Theory.** Klik. Pod stejnými zprávami se teď podepisují Tomášův agent a Janin agent. Nech sál přečíst jména.
 
 - „Představte si, že má Dead Internet Theory pravdu. Že za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
 - „Dva aktivní uživatelé. Odpověď do minuty.“ *(Pauza.)* „Kterej z nich má klíče?“
 
-**14:45 · Harness.** Tabulka se třemi řádky: co uvidí, co může udělat, kam se vrátí výsledek. Nejdřív svítí jen sloupec Agent s názvy z protokolu MCP. Klikem přibude sloupec Člověk.
+**14:05 · Harness.** Tabulka se třemi řádky: co uvidí, co může udělat, kam se vrátí výsledek. Nejdřív svítí jen sloupec Agent s názvy z protokolu MCP. Klikem přibude sloupec Člověk.
 
 | | Agent | Člověk |
 |---|---|---|
@@ -169,28 +162,28 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - *(klik)* „Co uvidí. Obrazovka, label, placeholder. Co může udělat. Tlačítko, formulář, a když nemůže, tak disabled. Kam se vrátí výsledek. Toast, chybová hláška, empty state.“
 - „Tohle jsme dělali patnáct let. Jen pro jinou inteligenci. Frontend je harness pro lidskou inteligenci.“
 
-**15:30 · Jeden řádek na serveru.** Vlevo nula zobrazení pozvánky, zůstane tam přes všechny tři obrazy. Vpravo `instrument(server, posthog, { collectFeedback: true })` a pod ním, co ten řádek změnil v `tools/list`: nástroj `get_meetup` dostal povinný argument `context` a přibyl nástroj `send_feedback`.
+**14:50 · Jeden řádek na serveru.** Vlevo nula zobrazení pozvánky, zůstane tam přes všechny tři obrazy. Vpravo `instrument(server, posthog, { collectFeedback: true })` a pod ním, co ten řádek změnil v `tools/list`: nástroj `get_meetup` dostal povinný argument `context` a přibyl nástroj `send_feedback`.
 
 - „A teď obráceně. Příště Tomáš pošle pro návod svýho agenta. Ten se přes MCP zeptá rovnou našeho serveru a pozvánku vůbec neotevře. Podle webový analytiky byl v Brně klidnej večer.“
 - „Měřit se to dá až na serveru. PostHog na to má SDK a je to jeden řádek. Ten řádek ale změní, co agent uvidí v tools/list. Každýmu nástroji přibude povinnej argument context. Agent do něj musí napsat, proč volá. A přibude nástroj send_feedback.“
 
-**16:00 · Záměr agenta.** Skutečná událost `$mcp_tool_call` z lokálního běhu, řádek po řádku. Zvýrazněný je `$mcp_intent`.
+**15:20 · Záměr agenta.** Skutečná událost `$mcp_tool_call` z lokálního běhu, řádek po řádku. Zvýrazněný je `$mcp_intent`.
 
 - „Tohle zapsalo SDK. Klienta jsem si pro pódium naskriptoval sám, model by mi tu improvizoval. Událost je ale tak, jak ji SDK zachytilo.“
 - „Nástroj get_meetup. Žádná chyba. Jedna milisekunda. Správná adresa. Podle všech čísel úspěch.“
 - „A jeden řádek, kterej web nikdy neměl. Záměr. Na webu jsme ho hádali z kliků. Tady ho návštěvník napsal sám, protože ho o to požádalo schéma. Hledal vchod. Dostal adresu. Tu už Tomáš měl.“
 
-**16:30 · Co agentovi chybělo.** Událost `$mcp_feedback` typu `missing_capability` a pod ní odpověď `get_meetup` po opravě, s přidaným polem `entrance_note`.
+**15:50 · Co agentovi chybělo.** Událost `$mcp_feedback` typu `missing_capability` a pod ní odpověď `get_meetup` po opravě, s přidaným polem `entrance_note`.
 
 - „Přes send_feedback agent napsal, co mu chybělo. Typ missing_capability a jedna věta.“ *(Počkej, až si přečtou otázku.)* „Je to uživatelský testování, na který účastník přišel sám.“
 - „Oprava je jedno pole v odpovědi. Jedna věta od Jany. Klíče má pořád ona. Agent teď aspoň ví, na kterej zvonek zazvonit.“ *(Ukaž na nulu.)* „Na webu mi návštěva nepřibyla. Tu nulu si zapamatujte. Budete ji vídat čím dál častěji.“
 
-**16:58 · Sázím na vás.**
+**16:18 · Sázím na vás.**
 
 - „Schéma je formulář. Popis nástroje je label. Odpověď je obrazovka. Je to naše řemeslo, jen pro jinýho čtenáře.“
 - „Adresa na pondělí to není. Je to jeden zvonek. Ale tady sedí lidi, kteří patnáct let stavěli věci, kterým musel rozumět člověk. Jestli tu adresu někdo najde, sázím spíš na vás než na autory webinářů.“
 
-**17:25 · Kam mám v pondělí přijít?** Select z dema. V 17:35 ho rozbal. „Načítám…“ Pět vteřin ticha.
+**16:45 · Kam mám v pondělí přijít?** Select z dema. V 16:55 ho rozbal. „Načítám…“ Pět vteřin ticha.
 
 - „Empty state jsme odbývali vždycky. Na tomhle bych si dal záležet.“
 - *(hlasatel, potichu dechovka)* „Kar se koná hned teď u baru. Leží tam kondolenční kniha; kdo zná adresu na pondělí, ať ji tam napíše. Nástup v pondělí v sedm. Místo bude upřesněno. Konec hlášení.“
@@ -201,17 +194,16 @@ Tma. „Načítám…“ zůstane svítit přes celý kar.
 
 | Motiv | Poprvé jako vtip | Podruhé v jiném významu |
 |---|---|---|
-| Místo bude upřesněno | úřední fráze v hlášení (blok 1) | jediná poctivá odpověď na pondělní otázku (blok 8) |
-| Sto sekund | formát od Fireshipa (blok 2) | agent to stihl za dvaačtyřicet, dřív než životopis (bloky 4 a 7) |
-| Empty state | odrážka, kterou jsme odbývali (blok 4) | řádek v tabulce harnessu a poslední obraz: „Načítám…“ (blok 8) |
-| Cvak | smazání selectu (blok 4) | spoušť u fotek (blok 6), rozbalení posledního selectu (blok 8) |
-| Kůň a koníček | čtyři ze sta a slovní hříčka (blok 6) | ručně psané CSS v sobotu (blok 7) |
-| Klíče a zvonek | „Kterej z nich má klíče?“ (blok 8) | agent ví, na který zvonek zazvonit, klíče má pořád Jana (blok 8) |
-| Webinář | co jsi dostal místo adresy (blok 6) | na koho nesázíš (blok 8) |
-| Dolar | `$` v Sassu a v sazbě (blok 2) | předplatné, teče opačně (blok 5) |
-| Kytky | Microsoft na pohřbu IE6 (blok 3) | e-mail o změně ceníku (blok 5) |
+| Místo bude upřesněno | úřední fráze v hlášení (blok 1) | jediná poctivá odpověď na pondělní otázku (blok 7) |
+| Sto sekund | formát od Fireshipa (blok 2) | agent to stihl za dvaačtyřicet, dřív než životopis (bloky 3 a 6) |
+| Empty state | odrážka, kterou jsme odbývali (blok 3) | řádek v tabulce harnessu a poslední obraz: „Načítám…“ (blok 7) |
+| Cvak | smazání selectu (blok 3) | spoušť u fotek (blok 5), rozbalení posledního selectu (blok 7) |
+| Kůň a koníček | čtyři ze sta a slovní hříčka (blok 5) | ručně psané CSS v sobotu (blok 6) |
+| Klíče a zvonek | „Kterej z nich má klíče?“ (blok 7) | agent ví, na který zvonek zazvonit, klíče má pořád Jana (blok 7) |
+| Webinář | co jsi dostal místo adresy (blok 5) | na koho nesázíš (blok 7) |
+| Kytky | Microsoft na pohřbu IE6 (blok 2) | e-mail o změně ceníku (blok 4) |
 
-Poslední dva jsou první na škrt. Koníček nese tezi (frontend nezmizí, jen se jím přestane živit), takže ten se neškrtá. A nevysvětluje se: komu dojde, že v příběhu s traktorem možná není oráč, tomu to dojde cestou domů.
+Kytky můžeš při kratší verzi vynechat. Koníček nese tezi (frontend nezmizí, jen se jím přestane živit), takže ten se neškrtá. A nevysvětluje se: komu dojde, že v příběhu s traktorem možná není oráč, tomu to dojde cestou domů.
 
 ## Ověřeno a neověřeno
 
@@ -227,15 +219,15 @@ Poslední dva jsou první na škrt. Koníček nese tezi (frontend nezmizí, jen 
 - Zetor, obě zprávy ČTK z 13. 7. 2026: „Ukončení výroby se dotkne 33 lidí.“ „Loni pro Zetor Tractors v Brně pracovalo 150 lidí.“ Většina strojů vzniká od roku 2020 v Indii ve spolupráci s firmou VST, vlastní motory a převodovky skončily v roce 2024. Zprávy neříkají, jestli těch 33 lidí dostane výpověď, proto na pódiu jen „dotkne se“. Líšeň nezmiňují.
 - Koně: ČSÚ, Statistika & My 6/2011: „Koní bylo nejméně v roce 1995, a to pouze 4 % stavů z roku 1946.“ MZe, Situační a výhledová zpráva Koně 2022: k 31. 12. 2022 bylo v ústřední evidenci 101 887 koní, mezi využitím uvádí „rekreační ježdění a hobby“.
 - PostHog SDK, čteno ze zdrojáků `@posthog/mcp` 1.8.2: `instrument(server, posthog, { collectFeedback: true })`. Argument `context` je povinný string doplněný do `inputSchema` každého nástroje, jeho výchozí popis začíná „A few words on why you are calling this tool“. Hodnota se ukládá jako `$mcp_intent`. Nástroj `send_feedback` má povinná pole `feedback_type` a `summary` a jeho volání vytvoří událost `$mcp_feedback`, ne `$mcp_tool_call`.
-- Demo selectu: skutečný běh trval 41,8 s. Plátno ukazuje 42 s a blok 7 říká dvaačtyřicet sekund.
+- Demo selectu: skutečný běh trval 41,8 s. Plátno ukazuje 42 s a blok 6 říká dvaačtyřicet sekund.
 
-**Z hlavy, přeměřit:** JavaScript za deset dní v květnu 1995, IE6 2001–2014, proměnné s dolarem v Sassu kolem roku 2010, React květen 2013, left-pad březen 2016 a jedenáct řádků, tři podoby ARIA comboboxu, sto let debaty o brněnském nádraží, Líšeň jako adresa fabriky.
+**Z hlavy, přeměřit:** JavaScript za deset dní v květnu 1995, IE6 2001–2014, React květen 2013, left-pad březen 2016 a jedenáct řádků, tři podoby ARIA comboboxu, sto let debaty o brněnském nádraží, Líšeň jako adresa fabriky.
 
-**Zbývá doplnit:** obě závorky v bloku 7. Jsou to jediná místa, která za tebe nikdo nenapíše.
+**Zbývá doplnit:** obě závorky v bloku 6. Jsou to jediná místa, která za tebe nikdo nenapíše.
 
 ## Na 15 minut
 
-Pro patnáctiminutový slot přeskoč bloky 3 a 5, při rozbalování selectu vynech výčet položek a větu o nádraží. V osobním bloku si vyber jednu vzpomínku. Vynech Dead Internet Theory a první obraz s PostHogem. U zbylých dvou stačí: „Agent napsal, že hledá vchod. Dostal adresu. Tu už Tomáš měl.“ Klik. „Řekl si o zvonek, tak jsme přidali jedno pole. Na webu mi návštěva nepřibyla.“ Tabulku harnessu nevynechávej.
+Pro patnáctiminutový slot přeskoč věnec v životopisu a předplatné, při rozbalování selectu vynech výčet položek a větu o nádraží. V osobním bloku si vyber jednu vzpomínku. Vynech Dead Internet Theory a první obraz s PostHogem. U zbylých dvou stačí: „Agent napsal, že hledá vchod. Dostal adresu. Tu už Tomáš měl.“ Klik. „Řekl si o zvonek, tak jsme přidali jedno pole. Na webu mi návštěva nepřibyla.“ Tabulku harnessu nevynechávej.
 
 ## Zdroje
 

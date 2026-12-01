@@ -1,6 +1,6 @@
 # Requiem za frontend
 
-Česká přednáška pro brněnský sraz frontendistů. Plán osmi kapitol je 18:10, se smíchem a pauzami přibližně 19 a půl minuty.
+Česká přednáška pro brněnský sraz frontendistů. Plán sedmi kapitol je 17:30, se smíchem a pauzami přibližně 19 minut.
 
 Otevři `index.html` v prohlížeči. Celý večer včetně Three.js, videa, fontů a znělky se vejde do toho jediného souboru. Jde ho zkopírovat na přednáškový notebook a otevřít bez připojení. Při vypnuté 3D akceleraci přehrávač použije statické záběry stejných scén.
 
