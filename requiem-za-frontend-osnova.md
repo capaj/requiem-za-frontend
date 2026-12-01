@@ -29,7 +29,7 @@ V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 
 Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watching…“) a střih na sponzora uprostřed vážné věci.
 
-### 2 · 1:15–3:10 · Život zesnulého za 100 sekund
+### 2 · 1:15–3:22 · Život zesnulého za 100 sekund
 
 **Scéna.** V rohu odpočet 100 → 0. Na každou vzpomínku jeden obraz. Na věnci po IE6 nech sálu čas přečíst stuhu. U průhledného GIFu je plátno prázdné. Jediná rychlá pasáž večera.
 
@@ -47,12 +47,13 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Kolem třicítky se odstěhoval zpátky na server. K rodičům.“
 - „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“
 - *(odpočet na nule)* „Tohle byl frontend za sto sekund.“
+- *(Nech na plátně pozůstalost a obrať se k sálu.)* „Po životopise se sluší dát slovo kolegům. Tak si vzpomeňte na políčko ‚Vyberte zemi‘. Zákazník tam strávil vteřinu. My nad ním občas strávili týden.“
 
-### 3 · 3:10–7:30 · Select, který uživil půl sálu
+### 3 · 3:22–7:30 · Select, který uživil půl sálu
 
-**a) Ruce (0:30)**
+**a) Ruce (0:18)**
 
-- „Kdo z vás někdy psal vlastní select? … Kdo víc než jednou? … Kdo za to dostal zaplaceno? Děkuju. Půlku tohohle sálu uživil dropdown.“
+- *(S první otázkou klikni a zvedni ruku.)* „Kdo z vás někdy psal vlastní select? … Kdo víc než jednou? … Kdo za to dostal zaplaceno? Děkuju. Půlku tohohle sálu uživil dropdown.“
 
 **b) Co všechno to bylo (1:30)**
 

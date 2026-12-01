@@ -14,7 +14,7 @@ const sound = createSound();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const two = n => String(n).padStart(2,'0');
 const starts = chapters.map((_,i) => beats.findIndex(beat => beat.chapter === i+1));
-const times = ['0:00','1:15','3:10','7:30','8:15','11:45','13:15'];
+const times = ['0:00','1:15','3:22','7:30','8:15','11:45','13:15'];
 
 const paths = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',

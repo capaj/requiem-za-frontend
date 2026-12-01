@@ -59,10 +59,10 @@ export const beats = [
   beat(2, 'server', 'Návrat domů', 'Server', '',
     '2:52. „Kolem třicítky se odstěhoval zpátky na server. K rodičům.“'),
   beat(2, 'debt', 'Pozůstalost', '1995–2026', '',
-    '3:00. „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“ Krátká pauza. „Tohle byl frontend za sto sekund.“'),
+    '3:00. „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“ Krátká pauza. „Tohle byl frontend za sto sekund.“\n\nNech na plátně pozůstalost. Obrať se k sálu. „Po životopise se sluší dát slovo kolegům. Tak si vzpomeňte na políčko ‚Vyberte zemi‘. Zákazník tam strávil vteřinu. My nad ním občas strávili týden.“ S otázkou na sál klikni.'),
 
   beat(3, 'hands', 'Ruce nahoru', 'Kdo někdy psal vlastní select?', '',
-    '3:10. Zvedni vlastní ruku. „Kdo z vás někdy psal vlastní select?“ Počkej. „Kdo víc než jednou?“ Počkej. „Kdo za to dostal zaplaceno?“ Rozhlédni se. „Děkuju. Půlku tohohle sálu uživil dropdown.“'),
+    '3:22. Zvedni vlastní ruku. „Kdo z vás někdy psal vlastní select?“ Počkej. „Kdo víc než jednou?“ Počkej. „Kdo za to dostal zaplaceno?“ Rozhlédni se. „Děkuju. Půlku tohohle sálu uživil dropdown.“'),
   beat(3, 'select', 'Zakulacené rohy', 'Vlastní select', '',
     '3:40. „Nativní select uměl všechno. Klávesnici, čtečky, mobil. Měl jedinou vadu. Designér chtěl zakulacené rohy. Z téhle jedné věty jsme si postavili domy.“\n\n„Protože jakmile ho napíšete sami, musíte mu vrátit všechno, co uměl zadarmo.“ Na každou příští repliku jeden klik. Publikum čte položky samo.', { option: -1 }),
   beat(3, 'select', 'Klávesnice', 'Vlastní select', selectOptions[0],
