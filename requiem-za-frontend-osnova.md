@@ -47,7 +47,7 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Kolem třicítky se odstěhoval zpátky na server. K rodičům.“
 - „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“
 - *(odpočet na nule)* „Tohle byl frontend za sto sekund.“
-- *(Nech na plátně pozůstalost a obrať se k sálu.)* „Po životopise se sluší dát slovo kolegům. Tak si vzpomeňte na políčko ‚Vyberte zemi‘. Zákazník tam strávil vteřinu. My nad ním občas strávili týden.“
+- *(Nech na plátně pozůstalost a obrať se k sálu.)* „Tady na plátně jsme z Angularu přešli na React jedním kliknutím. Když se v práci přepisoval košík, psali jsme znova i to malý políčko ‚Vyberte zemi‘.“
 
 ### 3 · 3:22–7:30 · Select, který uživil půl sálu
 

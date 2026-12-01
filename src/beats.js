@@ -59,7 +59,7 @@ export const beats = [
   beat(2, 'server', 'Návrat domů', 'Server', '',
     '2:52. „Kolem třicítky se odstěhoval zpátky na server. K rodičům.“'),
   beat(2, 'debt', 'Pozůstalost', '1995–2026', '',
-    '3:00. „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“ Krátká pauza. „Tohle byl frontend za sto sekund.“\n\nNech na plátně pozůstalost. Obrať se k sálu. „Po životopise se sluší dát slovo kolegům. Tak si vzpomeňte na políčko ‚Vyberte zemi‘. Zákazník tam strávil vteřinu. My nad ním občas strávili týden.“ S otázkou na sál klikni.'),
+    '3:00. „Zemřel letos, ve věku jedenatřiceti let. Majetek nezanechal. Jen dluhy. Technické.“ Krátká pauza. „Tohle byl frontend za sto sekund.“\n\nNech na plátně pozůstalost. Obrať se k sálu. „Tady na plátně jsme z Angularu přešli na React jedním kliknutím. Když se v práci přepisoval košík, psali jsme znova i to malý políčko ‚Vyberte zemi‘.“ S otázkou na sál klikni.'),
 
   beat(3, 'hands', 'Ruce nahoru', 'Kdo někdy psal vlastní select?', '',
     '3:22. Zvedni vlastní ruku. „Kdo z vás někdy psal vlastní select?“ Počkej. „Kdo víc než jednou?“ Počkej. „Kdo za to dostal zaplaceno?“ Rozhlédni se. „Děkuju. Půlku tohohle sálu uživil dropdown.“'),
