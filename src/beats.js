@@ -31,6 +31,8 @@ export const beats = [
     '0:00. Osm vteřin na znělku. Půjč si hlas pána, který má ve středu službu na obecním úřadě. „Je [skutečný den a datum] a posloucháte hlášení místního rozhlasu.“'),
   beat(1, 'parte', 'Parte', 'Frontend', 'Zemřel tiše, obklopen svými závislostmi.',
     '0:10. „Vážení spoluobčané, s lítostí oznamujeme, že nás po dlouhé a těžké migraci navždy opustil frontend. Poslední rozloučení se koná dnes v [čas, místo]. Rekvalifikační kurz pro pozůstalé začíná v pondělí. Místo bude upřesněno.“\n\n„Dále oznamujeme, že drůbežárna Prace bude zítra od osmi do čtvrt na devět prodávat před obecním úřadem mladé kuřice, krmné směsi a tokeny. Dále pak vykupuje králičí kožky a ručně psaný kód, deset korun za kus. Konec hlášení.“\n\nZase vlastním hlasem. „Vážení pozůstalí. Vím, že mnozí z vás měli k zesnulému blízko. Někteří ho máte dodnes v titulku na LinkedInu.“\n\nObecní hlášení, které inspirovalo parodii: https://bzenec.cz/wp-content/uploads/2024/08/HLASENI-27082024.pdf'),
+  beat(1, 'film', 'Smrt frontendu', 'Tropic Thunder', '',
+    'Takhle nějak umřel', { plannedTime: '0:58' }),
 
   beat(2, 'historyIntro', 'Životopis', '100 sekund', '',
     '1:15. „Jak se sluší, připomeneme si život zesnulého. Mám na to sto sekund. Formát jsem ukradl Fireshipovi. Kdyby se ptal, vygeneroval to agent.“ Do dalšího obrazu střihni jako v The Code Report.'),

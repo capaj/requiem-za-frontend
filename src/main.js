@@ -6,6 +6,7 @@ import { createSound } from './sound.js';
 import { historySlide } from './history.js';
 import { craftSlide, syncDemo } from './craft.js';
 import { landSlide } from './land.js';
+import deathClip from '../demo/frontendisti-tropic-thunder.mp4';
 
 const $ = id => document.getElementById(id);
 const player = $('player'), surface = $('stage'), copy = $('copy'), overview = $('overview');
@@ -30,7 +31,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
   button.innerHTML = icon(button.dataset.action === 'sound' ? 'mute' : button.dataset.action);
 });
 document.querySelector('.radio-symbol').innerHTML = '<svg viewBox="0 0 36 28" aria-hidden="true" fill="currentColor"><path d="M1 12h3v4H1zm5-5h3v14H6zm5-5h3v24h-3zm5 7h3v10h-3zm5-8h3v26h-3zm5 5h3v16h-3zm5 5h3v6h-3z"/></svg>';
-let index = -1, toastTimeout, historyStart = 0, clockTimer, fade;
+let index = -1, toastTimeout, historyStart = 0, clockTimer, fade, clip;
 const presenter = createPresenter({beats, chapters, go, getIndex: () => index, notify});
 function notify(message) {
   $('toast').textContent = message;
@@ -44,6 +45,7 @@ function opening(beat) {
     case 'agenda': return '<div class="agenda-sheet"><h2>Requiem za frontend</h2><p>Program setkání</p><ul><li>Úvod</li><li>Historie frontendu</li><li>Praktická ukázka</li><li>Rekvalifikace</li><li>Diskuse</li></ul></div>';
     case 'black': return '';
     case 'parte': return '<article class="obit"><span class="cross">†</span><h2>Frontend</h2><div class="micro">1995 — 2026</div><p>Zemřel tiše, obklopen svými závislostmi.</p></article>';
+    case 'film': return '<video id="film" controls playsinline aria-label="Tropic Thunder"></video>';
     default: return null;
   }
 }
@@ -72,16 +74,23 @@ function go(next, options = {}) {
   player.dataset.kind = beat.kind;
   player.dataset.chapter = beat.chapter;
   if (['black','loading','gif'].includes(beat.kind) && player.contains(document.activeElement)) surface.focus({preventScroll:true});
+  clip?.pause();
   copy.innerHTML = opening(beat) ?? historySlide(beat) ?? craftSlide(beat) ?? landSlide(beat) ?? '';
+  clip = $('film');
   syncDemo(beat,old);
   surface.setAttribute('aria-label','Obraz ' + (index+1) + ' z ' + beats.length + ' · ' + beat.label);
   showClock(beat,old);
   stage.show(beat);
   if (old && !options.silent && next > oldIndex) sound.cue(beat.kind,beat.chapter);
   else sound.stop();
+  if (clip) {
+    clip.muted = !sound.enabled;
+    clip.src = deathClip;
+    clip.play().catch(() => { /* The browser may require starting playback from the video controls. */ });
+  }
   fade?.cancel();
   const sameExposure = old?.kind.startsWith('portrait') && beat.kind.startsWith('portrait');
-  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','gif','delete','loading'].includes(beat.kind)) {
+  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','film','gif','delete','loading'].includes(beat.kind)) {
     fade = copy.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
   }
   $('chapter-number').textContent = two(beat.chapter);
@@ -128,6 +137,7 @@ function actions(name) {
     case 'full': return full();
     case 'sound': {
       const enabled = sound.toggle();
+      if (clip) clip.muted = !enabled;
       const button = document.querySelector('[data-action=sound]');
       button.innerHTML = icon(enabled?'sound':'mute');
       const label = (enabled?'Vypnout':'Zapnout')+' zvuk (M)';
@@ -151,7 +161,9 @@ document.addEventListener('click',event=>{
   }
 });
 let touchStart, suppressClickUntil=0;
-surface.addEventListener('pointerdown',e=>{touchStart=[e.clientX,e.clientY];});
+surface.addEventListener('pointerdown',e=>{
+  touchStart = e.target.closest('video') ? null : [e.clientX,e.clientY];
+});
 surface.addEventListener('pointercancel',()=>{touchStart=null;});
 surface.addEventListener('pointerup',e=>{
   if(!touchStart) return;
@@ -160,14 +172,17 @@ surface.addEventListener('pointerup',e=>{
     suppressClickUntil=performance.now()+450; go(index+(dx<0?1:-1));
   }
 });
-surface.addEventListener('click',()=>{if(performance.now()>suppressClickUntil)go(index+1)});
+surface.addEventListener('click',e=>{
+  if (!e.target.closest('video') && performance.now()>suppressClickUntil) go(index+1);
+});
 document.addEventListener('keydown',e=>{
   if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   if (overview.open) {
     if(e.key.toLowerCase()==='o'){e.preventDefault();overview.close();}
     return;
   }
-  if (e.key===' ' && e.target.closest('button')) return;
+  if (e.key===' ' && e.target.closest('button, video')) return;
+  if (e.target.closest('video') && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
   const shortcuts={ArrowRight:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',PageUp:'prev',n:'notes',o:'overview',m:'sound',f:'full'};
   const key=e.key.length===1?e.key.toLowerCase():e.key;
   if (shortcuts[key]) {e.preventDefault();actions(shortcuts[key]);}

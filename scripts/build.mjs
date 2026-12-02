@@ -14,7 +14,7 @@ const result = await build({
   entryPoints: ['src/main.js'], bundle: true, minify: true, write: false,
   outdir: 'out', format: 'iife', target: 'es2020', legalComments: 'inline',
   define: { __STILLS__: JSON.stringify(posters) },
-  loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.webp': 'dataurl' },
+  loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.webp': 'dataurl', '.mp4': 'dataurl' },
 });
 const js = result.outputFiles.find(file => file.path.endsWith('.js')).text;
 const css = result.outputFiles.find(file => file.path.endsWith('.css')).text;

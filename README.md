@@ -10,11 +10,13 @@ Otevři `index.html` v prohlížeči. Celý večer včetně Three.js, videa, fon
 | ←, Page Up | Předchozí krok |
 | N | Samostatné okno řečníka s replikami, stopkami a náskokem či skluzem vůči plánu |
 | F | Celá obrazovka |
-| M | Zapnout nebo vypnout znělku, cinknutí a spoušť |
+| M | Zapnout nebo vypnout zvuk prezentace |
 | O | Přehled kapitol |
 | Home, End | Titul nebo poslední obraz |
 
 Na dotykové obrazovce listuj klepnutím nebo tahem do strany. Pro vystoupení přesuň hlavní okno na projektor a okno řečníka si nech na notebooku. Zvuk začíná vypnutý. Zapni ho na titulním obrazu, pokud má zaznít rozhlasová znělka. Všechny střihy řídí řečník. Poslední obraz vydrží svítit i po konci.
+
+Klip z Tropic Thunder se po parte spustí automaticky. Zvuk klipu zapneš klávesou M nebo přímo v ovládání videa.
 
 Záznam ukázky zachycuje skutečný běh z přípravy přednášky. Od zobrazení zadání do uložení vlastního selectu uplynulo 41,8 sekundy. Původní [nahrávka](demo/zaznam.webm) a [výsledný select](demo/select.html) jsou přiložené pro zkoušku. Při čtení faktury lze poslední střih podržet. Po kliknutí se objeví výsledek a záznam ovládání šipkami. Faktura je modelová a částku předplatného si řečník může doplnit podle svého výpisu.
 

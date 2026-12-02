@@ -83,8 +83,8 @@ function timeLabel(seconds) {
 }
 
 function plannedSlots(beats) {
-  const slots = beats.map(({ note }) => {
-    const match = /^\s*(\d+):([0-5]\d)(?:\s*[–—-]\s*(\d+):([0-5]\d))?(?=[.\s]|$)/.exec(note);
+  const slots = beats.map(({ note, plannedTime = note }) => {
+    const match = /^\s*(\d+):([0-5]\d)(?:\s*[–—-]\s*(\d+):([0-5]\d))?(?=[.\s]|$)/.exec(plannedTime);
     if (!match) return null;
     const seconds = (minutes, part) => Number(minutes) * 60 + Number(part);
     return { start: seconds(match[1], match[2]), end: match[3] ? seconds(match[3], match[4]) : null };
