@@ -1,0 +1,1 @@
+4:04. Zvedni vlastní ruku. „Kdo z vás letos otevřel Figmu a přepsal ji do kódu?“ Počkej. „Kdo u toho řešil, že se to na mobilu rozpadá?“ Počkej. „A kdo za to dostal zaplaceno?“ Rozhlédni se. „Děkuju. Patnáct let jsme nebyli jen programátoři. Byli jsme lidský překladače.“

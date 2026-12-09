@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readAllNotes } from './notes-io.mjs';
 
 // Bundle the player and fonts into one file for projectors without a connection.
 const posters = {};
@@ -10,10 +11,15 @@ for (const name of await readdir('src/stills').catch(() => [])) {
       (await readFile(resolve('src/stills', name))).toString('base64');
   }
 }
+const notes = await readAllNotes();
 const result = await build({
   entryPoints: ['src/main.js'], bundle: true, minify: true, write: false,
   outdir: 'out', format: 'iife', target: 'es2020', legalComments: 'inline',
-  define: { __STILLS__: JSON.stringify(posters) },
+  define: {
+    __STILLS__: JSON.stringify(posters),
+    __NOTES__: JSON.stringify(notes),
+    __NOTES_API__: 'false',
+  },
   loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.webp': 'dataurl', '.mp4': 'dataurl' },
 });
 const js = result.outputFiles.find(file => file.path.endsWith('.js')).text;

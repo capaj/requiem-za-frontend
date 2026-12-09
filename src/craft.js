@@ -1,9 +1,4 @@
 import './craft.css';
-import { selectOptions } from './beats.js';
-import clockFrames from './demo-clock.webp';
-import take from './demo-run.json';
-import waitingFrame from './demo-wait.webp';
-import recordedResult from './demo-result.webp';
 import mcpRecording from '../demo/mcp-session.json';
 
 function escapeHtml(value) {
@@ -12,41 +7,127 @@ function escapeHtml(value) {
   })[c]);
 }
 
-// The mock control is a stage prop. All reveals belong to the scene's clicker.
-function selectFace(value, open = false) {
-  return `<div class="prop-face"><span>${escapeHtml(value)}</span><i class="prop-chevron${open ? ' up' : ''}" aria-hidden="true"></i></div>`;
-}
+const relayStations = [
+  { key: 'pm', name: 'PM', detail: 'zadání' },
+  { key: 'design', name: 'Designér', detail: 'Figma' },
+  { key: 'frontend', name: 'Frontend', detail: 'překlad do kódu' },
+  { key: 'prod', name: 'Produkce', detail: 'web' },
+];
 
-function listProp(option) {
-  if (option < 0) return selectFace('Vyberte možnost');
-  const rows = selectOptions.slice(0, option + 1).map((name, i) => {
-    const active = i === option;
-    return `<li class="${active ? 'prop-active' : ''}">${escapeHtml(name) || '&nbsp;'}${active && name ? '<span aria-hidden="true">✓</span>' : ''}</li>`;
+const relayBills = [
+  ['„Posuň to o 4 px doleva.“', 'Kuchyň'],
+  ['„Na Safari to ujíždí.“', 'Rovnátka, 2×'],
+  ['„Čekáme na Design System v3.“', 'Octavia kombi'],
+  ['„Přepis z Angularu. Potřetí.“', 'Hypotéka'],
+];
+
+// The four-station handoff that funded frontend teams, and the bypass that skips it.
+function pipeline(phase) {
+  const bypass = phase === 'bypass';
+  const stations = relayStations.map(({ key, name, detail }, i) => {
+    const arrow = i < relayStations.length - 1 ? '<span class="relay-arrow" aria-hidden="true">→</span>' : '';
+    return `<li class="relay-node relay-node--${key}">
+      <strong>${name}</strong><span>${detail}</span>${key === 'frontend' && bypass ? '<em class="relay-skip">Vynecháno</em>' : ''}
+    </li>${arrow}`;
   }).join('');
-  return selectFace('Vyberte možnost', true) + `<ol class="prop-list">${rows}</ol>`;
+  const bills = relayBills.map(([quote, paid]) =>
+    `<li><span>${quote}</span><b>${paid}</b></li>`).join('');
+  return `<section class="relay-board${bypass ? ' relay-board--bypass' : ''}" aria-label="${bypass ? 'Štafeta bez prostředníka' : 'Štafeta, která nás živila'}">
+    <header>
+      <p>${bypass ? 'Štafeta · 2026' : 'Štafeta · patnáct let naší práce'}</p>
+      <h2>${bypass ? 'Bez <em>prostředníka</em>' : 'Lidská <em>inference kódu</em>'}</h2>
+    </header>
+    <div class="relay-diagram">
+      <div class="relay-bypass" aria-hidden="${!bypass}">
+        <span class="relay-pill">PM / Designér + Agent → rovnou PR</span>
+        <svg viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 215 72 C 300 12, 760 12, 895 62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 878 49 L 900 64 L 874 68" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <ol class="relay-track">${stations}</ol>
+    </div>
+    <footer class="relay-footer">
+      <ul class="relay-bills">${bills}</ul>
+      <p class="relay-note">Pozvánka do Figmy nepřišla.</p>
+    </footer>
+  </section>`;
 }
 
-function invoice(completed) {
-  const items = [
-    ['Analýza', '8 h'],
-    ['Klávesová navigace', '16 h'],
-    ['Internet Explorer 11', completed ? '24 h' : '…'],
-  ];
-  if (completed) items.push(['Oprava z-indexu', '6 h'], ['Oprava opravy z-indexu', '6 h']);
-  return `<article class="bill">
-    <div class="bill-type">Modelová faktura</div>
-    <h2>Komponenta <em>Select</em></h2>
-    <dl>${items.map(([item, hours]) => `<div><dt>${item}</dt><dd>${hours}</dd></div>`).join('')}
-    ${completed ? '<div class="sum"><dt>Celkem</dt><dd>60 h</dd></div>' : ''}</dl>
-  </article>`;
+// Five stages of frontend denial, stamped one click at a time.
+const policyRows = [
+  {
+    when: '2023',
+    claim: '„Je to jen chytřejší autocomplete.“',
+    proof: 'Neumí ani vycentrovat div.',
+    stamp: 'Expirováno',
+    tone: 'expired',
+    tilt: '-6deg',
+  },
+  {
+    when: '2024',
+    claim: '„Velký codebase a migraci nezvládne.“',
+    proof: 'OpenClaw: Lit → Solid, ~600 PR, kontrola obden (@steipete)',
+    stamp: 'Expirováno',
+    tone: 'expired',
+    tilt: '-4deg',
+  },
+  {
+    when: '2025',
+    claim: '„Nemá vkus ani design systém.“',
+    proof: 'shadcn: nechte agenta postavit celou knihovnu komponent',
+    stamp: 'Expirováno',
+    tone: 'expired',
+    tilt: '-7deg',
+  },
+  {
+    when: 'Jaro 2026',
+    claim: '„Někdo to přece musí reviewovat!“',
+    proof: '* jeden člověk místo pěti',
+    stamp: 'Platí*',
+    tone: 'asterisk',
+    tilt: '-5deg',
+  },
+  {
+    when: 'Podzim 2026',
+    claim: '„To se týká juniorů. Já jsem senior.“',
+    proof: 'A odkud za pět let přijdou noví senioři?',
+    stamp: 'Dočasně',
+    tone: 'warning',
+    tilt: '-6deg',
+  },
+];
+
+function excuses(step) {
+  const rows = policyRows.map((row, i) => {
+    const shown = i + 1 <= step;
+    const current = i + 1 === step;
+    const state = current ? ' policy-row--current' : shown ? ' policy-row--past' : ' policy-row--hidden';
+    return `<li class="policy-row policy-row--${row.tone}${state}"${shown ? '' : ' aria-hidden="true"'}>
+      <span class="policy-when">${row.when}</span>
+      <div class="policy-body">
+        <strong>${row.claim}</strong>
+        <small>${row.proof}</small>
+      </div>
+      <span class="policy-stamp" style="--tilt:${row.tilt}">${row.stamp}</span>
+    </li>`;
+  }).join('');
+  return `<section class="policy-sheet" aria-label="Pojistka proti výpovědi">
+    <header>
+      <p>Pojistka proti výpovědi · 2023–2026</p>
+      <h2>Pět věcí, které nás měly <em>zachránit</em></h2>
+    </header>
+    <ol class="policy-list">${rows}</ol>
+  </section>`;
 }
 
-function address(value, loading = '') {
-  return `<div class="craft-address${loading ? ' final-reveal' : ''}"><h2>Kam mám<br>v pondělí <em>přijít?</em></h2>
-    <div class="address-prop">${selectFace(value, Boolean(loading))}${loading ? `<div class="prop-list"><div class="final-option">${escapeHtml(loading)}</div></div>` : ''}</div></div>`;
+function verdict() {
+  return `<section class="craft-verdict" aria-label="Skutečná příčina úmrtí">
+    <p class="craft-kicker">Skutečná příčina úmrtí</p>
+    <h2>Kód přestal být <em>vzácný.</em></h2>
+    <p class="verdict-sub">Platili nás za překlad. Ne za úsudek.</p>
+  </section>`;
 }
-
-const measuredTime = Math.round(take.seconds).toLocaleString('cs-CZ');
 
 const codeLines = lines => lines.map(([mark, text]) =>
   `<span class="${mark === '+' ? 'mcp-added' : mark === '#' ? 'mcp-comment' : ''}">${mark === '+' ? '+' : ' '} ${escapeHtml(text)}</span>`).join('');
@@ -110,81 +191,18 @@ function mcpSession(beat) {
   </section>`;
 }
 
-function recordedDemo(completed) {
-  const caption = completed ? `Hotovo za <em>${measuredTime} s.</em>` : 'Záznam běhu';
-  return `<div class="craft-result">
-    <div class="result-paper">${invoice(completed)}</div>
-    <figure class="run-recording">
-      <figcaption class="${completed ? 'run-finished' : 'craft-kicker'}">${caption}</figcaption>
-      <div class="demo-screen" data-recording></div>
-    </figure>
-  </div>`;
-}
-
-let promptStart = 0, clockTick;
-
-// Before the save, only the recorded timer changes. Replay its original pixels
-// over the captured frame. The result is a separate cut of the same recording.
-// Neither cut requires a video decoder sharing the projector's WebGL context.
-export function syncDemo(beat, previousBeat) {
-  clearTimeout(clockTick);
-  if (beat.kind === 'prompt') promptStart = performance.now();
-  if (beat.kind !== 'invoice' && beat.kind !== 'done') return;
-  const mount = document.querySelector('[data-recording]');
-  const frame = new Image();
-  mount.append(frame);
-  if (beat.kind === 'done') {
-    frame.src = recordedResult;
-    frame.alt = 'Skutečný výsledek běhu. Volba zastávky šipkami a Enterem.';
-    return;
-  }
-  frame.src = waitingFrame;
-  frame.alt = 'Zadání agentovi v nahrávce běhu.';
-  const clock = document.createElement('span');
-  clock.className = 'recorded-clock';
-  clock.style.backgroundImage = 'url(' + clockFrames + ')';
-  const lastSecond = Math.floor(take.seconds);
-  clock.style.backgroundSize = '100% ' + ((lastSecond + 1) * 100) + '%';
-  clock.setAttribute('aria-hidden','true');
-  mount.append(clock);
-  const start = previousBeat?.kind === 'prompt' ? promptStart : performance.now();
-  function advanceClock() {
-    const elapsed = (performance.now() - start) / 1000;
-    const second = Math.min(lastSecond,Math.floor(elapsed));
-    clock.style.backgroundPosition = '0 ' + second / lastSecond * 100 + '%';
-    if (second < lastSecond) clockTick = setTimeout(advanceClock, Math.max(10,(second + 1 - elapsed) * 1000));
-  }
-  advanceClock();
-}
-
 export function craftSlide(beat) {
   switch (beat.kind) {
     case 'hands':
-      return '<div class="craft-hands"><h2>Kdo někdy psal<br>vlastní <em>select?</em></h2></div>';
-    case 'select':
-      return `<div class="craft-select">
-        <div class="spec-caption"><h2>Vlastní<br><em>select</em></h2><code>border-radius: 6px;</code></div>
-        <div class="spec-prop">${listProp(beat.option)}</div>
-      </div>`;
-    case 'prompt':
-      return `<div class="craft-prompt"><div class="craft-kicker">Záznam běhu</div>
-        <p><span class="prompt-symbol" aria-hidden="true">›</span>${escapeHtml(beat.title)} ${escapeHtml(beat.text)}<i class="block-cursor" aria-hidden="true"></i></p></div>`;
-    case 'invoice':
-      return recordedDemo(false);
-    case 'done':
-      return recordedDemo(true);
-    case 'delete':
-      return '<div class="craft-deleted"><i class="block-cursor" aria-hidden="true"></i></div>';
-    case 'subscription':
-      return `<div class="craft-money"><div class="payment-flow" aria-hidden="true"><span>$</span><i></i></div>
-        <div class="payment-caption"><div class="craft-kicker">${escapeHtml(beat.text)}</div><h2>Měsíční<br><em>předplatné</em></h2></div></div>`;
+      return '<div class="craft-hands"><h2>Kdo letos překládal<br>Figmu do <em>kódu?</em></h2></div>';
+    case 'pipeline':
+      return pipeline(beat.phase);
+    case 'excuses':
+      return excuses(beat.step);
+    case 'verdict':
+      return verdict();
     case 'mcp':
       return mcpSession(beat);
-    case 'destination':
-      return address(beat.text);
-    case 'loading':
-      return `<div class="craft-final">${address('Vyberte místo', beat.title)}
-        <p aria-hidden="true">${escapeHtml(beat.title)}</p></div>`;
     default:
       return null;
   }

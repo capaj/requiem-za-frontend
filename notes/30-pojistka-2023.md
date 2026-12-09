@@ -1,0 +1,1 @@
+5:37. „První pojistka z roku dvacet tři: Je to jen chytřejší autocomplete. Neumí ani vycentrovat div.“ Nech razítko dopadnout. „Pamatujete, jak jsme si posílali screenshoty rozbitých tlačítek a smáli se? Dneska to působí jak vtip z minulýho století.“

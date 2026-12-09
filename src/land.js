@@ -1,17 +1,17 @@
 import './land.css';
+import stengerPhoto from './photos/stenger-vr.webp';
 
-function factoryAddress(month, moved, affected = false) {
+// The ploughman could point across the field to the factory that replaced him.
+function factoryAddress() {
   return `<section class="land-address">
-    <p class="land-dateline">${month}</p>
+    <p class="land-dateline">Březen 1946</p>
     <p class="land-subject">Výroba traktorů</p>
-    <h2 class="land-place">${moved
-      ? '<del>Brno</del><em>Indie</em>'
-      : '<span>Brno</span>'}</h2>
-    <p class="land-affected"${affected ? '' : ' hidden'}><b>33</b> lidí</p>
+    <h2 class="land-place"><span>Brno</span></h2>
   </section>`;
 }
 
-// MCP names the agent's side. The other column is the trade this room knows.
+// MCP names the agent's side. The other column is the trade this room knows,
+// shown with an early VR rig: a person strapped into a harness of their own.
 const harnessRows = [
   ['Co uvidí', ['kontext', 'tools/list', 'description'], ['obrazovka', '<label>', 'placeholder']],
   ['Co může udělat', ['tools/call', 'inputSchema'], ['<button>', '<form>', 'disabled']],
@@ -21,7 +21,11 @@ const terms = list => list.map(term => `<code>${term.replace('<', '&lt;').replac
 
 function harness(people) {
   return `<section class="harness${people ? ' harness--people' : ''}" aria-label="Harness pro agenta a pro člověka">
-    <header><p>Harness engineering</p><h2>Všechno kolem <em>inteligence</em></h2></header>
+    <header><p>Harness engineering · harness = postroj</p><h2>Všechno kolem <em>inteligence</em></h2></header>
+    <figure class="harness-photo harness-people" aria-hidden="${!people}">
+      <img src="${stengerPhoto}" alt="Žena s brýlemi pro virtuální realitu na hlavě a datovou rukavicí na ruce, od obou vedou kabely">
+      <figcaption>Nicole Stenger · CC BY-SA 3.0</figcaption>
+    </figure>
     <table>
       <thead><tr><td></td><th scope="col">Agent</th><th scope="col" class="harness-people">Člověk</th></tr></thead>
       <tbody>${harnessRows.map(([question, agent, person]) =>
@@ -30,16 +34,59 @@ function harness(people) {
   </section>`;
 }
 
+// One invitation in two harnesses. The left one is dressed for the eye, the
+// right one is the same content as plain Markdown. Under each stands what
+// that harness asks of whoever builds it.
+const invitation = [
+  ['# ', 'Sraz frontendistů'],
+  [],
+  ['- **', 'Kdy:', '** ', 'dnes v 18:00'],
+  ['- **', 'Kde:', '** ', 'Dvorní 3, Brno'],
+  [],
+  ['[', 'Chci přijít', '](/sraz/rsvp)'],
+];
+const agentDemands = ['čistý Markdown', 'dobře navržené rozhraní', 'explicitní chybové hlášky'];
+
+function demands() {
+  // Markdown syntax sits at the even positions of each line.
+  const source = invitation.map(line => line.map((part, i) =>
+    i % 2 ? part : `<i>${part}</i>`).join('')).join('\n');
+  return `<section class="demands" aria-label="Co vyžadoval harness pro člověka a co vyžaduje harness pro agenta">
+    <header>
+      <p>Stejná pozvánka · dva postroje</p>
+      <h2>Komu má <em>lahodit</em>?</h2>
+    </header>
+    <div class="demands-pair">
+      <article class="demands-eye">
+        <p class="demands-tag">Dřív · harness pro člověka · UI</p>
+        <div class="demands-poster" aria-hidden="true">
+          <span class="poster-sun"></span>
+          <small>Dnes · 18:00</small>
+          <strong>Sraz <em>frontendistů</em></strong>
+          <span>Dvorní 3, Brno</span>
+          <b>Chci přijít</b>
+        </div>
+        <footer><p>Vyžadoval</p><ul><li>lahodit oku</li></ul></footer>
+      </article>
+      <article class="demands-agent">
+        <p class="demands-tag">Dnes · harness pro agenta</p>
+        <pre class="demands-source"><code>${source}</code></pre>
+        <footer><p>Vyžaduje</p><ul>${agentDemands.map(demand => `<li>${demand}</li>`).join('')}</ul></footer>
+      </article>
+    </div>
+  </section>`;
+}
+
 export function landSlide(beat) {
   switch (beat.kind) {
     case 'field':
       return beat.progress === 0
         ? '<h2 class="land-opening">Pole<br><em>za Brnem</em></h2>'
-        : factoryAddress('Březen 1946', false);
-    case 'factory':
-      return factoryAddress('Červenec 2026', true, beat.phase === 'affected');
+        : factoryAddress();
     case 'harness':
       return harness(beat.phase === 'people');
+    case 'demands':
+      return demands();
     case 'portrait20':
       return '<p class="land-reader">Na skupinovém portrétu pózuje ve dvou řadách dvacet absolventů s řidičákem.</p>';
     case 'portrait3':
@@ -48,30 +95,37 @@ export function landSlide(beat) {
       return '<h2 class="land-question">Kam mám<br><em>v&nbsp;pondělí</em> přijít?</h2>';
     case 'horse':
       return '<p class="land-reader">Dřevěný houpací kůň.</p>';
-    case 'thread':
-      return `<article class="meetup-thread" aria-labelledby="thread-title">
+    case 'visitor':
+      return `<section class="visitor-split" aria-label="Nový návštěvník webu">
         <header>
-          <p>Diskuse pod pozvánkou na sraz</p>
-          <h2 id="thread-title">${beat.title}</h2>
+          <p>Dědic na návštěvě · pozvánka na dnešní sraz</p>
+          <h2>Stránka bez <em>diváka</em></h2>
         </header>
-        <div class="thread-post">
-          <span class="thread-avatar" aria-hidden="true">T</span>
-          <div>
-            <div class="thread-byline"><p class="thread-author">${beat.agents ? 'Tomášův agent' : 'Tomáš'}</p><time>17:59</time></div>
-            <p class="thread-message">Stojím u hlavního vchodu. Je zamčeno.</p>
-          </div>
+        <div class="visitor-pair">
+          <article class="visitor-page">
+            <p class="visitor-tag">Naše pozvánka · web</p>
+            <div class="visitor-bar">
+              <code>sraz.brno/pozvanka</code>
+              <span class="visitor-zero">0 návštěv</span>
+            </div>
+            <div class="visitor-ghost" aria-hidden="true">
+              <strong>Kudy dovnitř?</strong>
+              <p>Jana: „Hlavní vchod je zamčený. Zezadu přes dvůr.“</p>
+            </div>
+            <footer>Layout · dark mode · typografie · <b>nikdo neotevřel</b></footer>
+          </article>
+          <article class="visitor-agent">
+            <p class="visitor-tag">Tomášův agent · 17:58 ze šaliny</p>
+            <p class="visitor-prompt"><span aria-hidden="true">›</span>„Kde je dneska sraz a kudy dovnitř?“</p>
+            <ul class="visitor-log">
+              <li><code>GET sraz.brno/pozvanka</code></li>
+              <li class="visitor-fail"><code>&lt;div class="cookie-wall"&gt;Souhlasíte s cookies?&lt;/div&gt;</code></li>
+              <li class="visitor-fail"><code>412 × &lt;div&gt; · žádný MCP server</code></li>
+            </ul>
+            <p class="visitor-reply">„Adresa je Dvorní 3. Kudy dovnitř jsem nenašel.“</p>
+          </article>
         </div>
-        <div class="thread-post thread-reply">
-          <span class="thread-avatar" aria-hidden="true">J</span>
-          <div>
-            <div class="thread-byline"><p class="thread-author">${beat.agents ? 'Janin agent' : 'Jana'}</p><time>17:59</time></div>
-            <p class="thread-message">Zezadu přes dvůr. Jdu ti otevřít.</p>
-            <p class="thread-pin"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 3 7 7-2 1-2 4-2 2-8-8 2-2 4-2zM11 13l-8 8"/></svg>Připnuto k pozvánce</p>
-          </div>
-        </div>
-      </article>`;
-    case 'hope':
-      return '<h2 class="land-hope">Sázím na <em>vás.</em></h2>';
+      </section>`;
     default:
       return null;
   }

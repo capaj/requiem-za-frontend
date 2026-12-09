@@ -1,3 +1,5 @@
+import { notesApiEnabled } from './notes.js';
+
 const presenterPage = `<!doctype html>
 <html lang="cs">
 <head>
@@ -23,8 +25,32 @@ const presenterPage = `<!doctype html>
     .clock button { font-size: .83rem; padding: .45rem .65rem; }
     section { padding: clamp(1.4rem, 4vw, 3rem); overflow-y: auto; scrollbar-color: #728278 #17251f; }
     #chapter, .next-caption { color: #b2c3b6; font-size: .85rem; }
-    h1 { font: normal clamp(2rem, 5.5vw, 4.5rem)/1.07 Georgia, serif; margin: .55rem 0 1.35rem; }
-    #notes { line-height: 1.52; font-size: clamp(1.05rem, 2.3vw, 1.5rem); white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; margin: 0; }
+    h1 { font: normal clamp(2rem, 5.5vw, 4.5rem)/1.07 Georgia, serif; margin: .55rem 0 1.15rem; }
+    .notes-editor { max-width: 65ch; }
+    .notes-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+      margin-bottom: .45rem; font-size: .8rem; color: #b2c3b6;
+    }
+    #note-file { font: 500 .78rem ui-monospace, monospace; color: #b2c3b6; }
+    #save-status { font-size: .8rem; color: #b2c3b6; }
+    #save-status[data-state="dirty"] { color: #ffb298; font-weight: 600; }
+    #save-status[data-state="saved"] { color: #cae4ac; font-weight: 600; }
+    #save-status[data-state="error"] { color: #ffb298; font-weight: 600; }
+    .notes-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: .35rem; }
+    .notes-actions button { font-size: .8rem; padding: .35rem .65rem; }
+    #save[data-dirty="true"] { background: #dce9a7; color: #17251f; border-color: #dce9a7; font-weight: 600; }
+    #notes {
+      display: block; width: calc(100% + 1.2rem); margin: 0 -.6rem;
+      padding: .45rem .6rem;
+      font: inherit; line-height: 1.52; font-size: clamp(1.05rem, 2.3vw, 1.5rem);
+      color: inherit; background: transparent;
+      border: 1px solid transparent; border-radius: .4rem;
+      overflow-wrap: anywhere; resize: none; overflow: hidden;
+      min-height: 4.5em;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    #notes:hover { border-color: #47554c; background: #1c2d26; }
+    #notes:focus { border-color: #8ea692; background: #1c2d26; outline: 2px solid #d5e984; outline-offset: 2px; }
     footer { border-top: 1px solid #47554c; align-items: end; }
     .selection { min-width: 0; flex: 1 1 13rem; }
     .selection label { display: block; color: #b2c3b6; font-size: .8rem; margin-bottom: .3rem; }
@@ -60,7 +86,18 @@ const presenterPage = `<!doctype html>
     <section id="reading" aria-labelledby="current">
       <div id="chapter"></div>
       <h1 id="current"></h1>
-      <p id="notes"></p>
+      <div class="notes-editor">
+        <div class="notes-bar">
+          <code id="note-file"></code>
+          <span id="save-status" role="status" aria-live="polite"></span>
+          <div class="notes-actions">
+            <button id="revert" type="button" hidden>Zahodit</button>
+            <button id="save" type="button" disabled title="Uložit poznámku (Ctrl+S)">Uložit</button>
+            <button id="download" type="button" hidden title="Stáhnout jako .md soubor">Stáhnout .md</button>
+          </div>
+        </div>
+        <textarea id="notes" aria-label="Poznámky řečníka (Markdown)" spellcheck="true"></textarea>
+      </div>
       <div class="upcoming"><span class="next-caption">Dále</span><strong id="next-label"></strong></div>
     </section>
     <footer>
@@ -99,17 +136,183 @@ function plannedSlots(beats) {
   return slots;
 }
 
-export function createPresenter({ beats, chapters, go, getIndex, notify }) {
+function normalizeText(text) {
+  return String(text ?? '').replace(/\r\n?/g, '\n');
+}
+
+export function createPresenter({ beats, chapters, parts, go, getIndex, notify, onNoteChange }) {
+  const partOf = chapter => parts[chapter.part - 1];
   let popup = null;
   let elements = null;
   let displayed = -1;
   let elapsed = 0;
   let startedAt = null;
   let timerTouched = false;
-  const slots = plannedSlots(beats);
-  const openingCue = slots.findIndex(Boolean);
+  let slots = plannedSlots(beats);
+  let openingCue = slots.findIndex(Boolean);
   let timingIndex = -1;
   let entrySecond = 0;
+  let saving = false;
+  let statusResetTimer = null;
+  const drafts = new Map();
+
+  function refreshSlots() {
+    slots = plannedSlots(beats);
+    openingCue = slots.findIndex(Boolean);
+    if (elements && displayed >= 0) {
+      const slot = slots[displayed];
+      elements.plan.textContent = slot ? 'Plán ' + timeLabel(slot.start) +
+        (slot.end === null ? '' : '–' + timeLabel(slot.end)) : '';
+      updateClock();
+    }
+    onNoteChange?.();
+  }
+
+  function resizeNotes() {
+    if (!elements) return;
+    const el = elements.notes;
+    const scrollTop = elements.reading.scrollTop;
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 96) + 'px';
+    elements.reading.scrollTop = scrollTop;
+  }
+
+  function currentBeat() {
+    return displayed >= 0 ? beats[displayed] : null;
+  }
+
+  function isDirty(beat = currentBeat()) {
+    return Boolean(beat && drafts.has(beat.noteId) && drafts.get(beat.noteId) !== beat.note);
+  }
+
+  function setStatus(text, state = 'idle') {
+    if (!elements) return;
+    clearTimeout(statusResetTimer);
+    elements['save-status'].textContent = text;
+    elements['save-status'].dataset.state = state;
+  }
+
+  function defaultStatus() {
+    const otherDrafts = Array.from(drafts.entries()).filter(([id, val]) => {
+      const b = beats.find(item => item.noteId === id);
+      return b && b.note !== val;
+    }).length;
+    if (otherDrafts > 0) {
+      return `Neuložené změny na jiném obrazu (${otherDrafts})`;
+    }
+    return notesApiEnabled
+      ? 'Klikni pro úpravu · Ctrl+S uloží do .md'
+      : 'Offline režim · pro ukládání do projektu spusť npm run dev';
+  }
+
+  function updateEditorControls(keepStatus = false) {
+    if (!elements) return;
+    const beat = currentBeat();
+    if (!beat) return;
+    const dirty = isDirty(beat);
+    elements['note-file'].textContent = beat.noteFile ?? '';
+    elements.save.disabled = saving || !dirty;
+    elements.save.dataset.dirty = String(dirty);
+    elements.revert.hidden = !dirty || saving;
+    elements.download.hidden = notesApiEnabled;
+    if (!keepStatus) {
+      if (saving) {
+        setStatus('Ukládám…', 'saving');
+      } else if (dirty) {
+        setStatus('Neuložené změny · Ctrl+S uloží', 'dirty');
+      } else {
+        setStatus(defaultStatus(), 'idle');
+      }
+    }
+  }
+
+  async function saveCurrentNote() {
+    const beat = currentBeat();
+    if (!beat || !elements || saving) return;
+    const content = normalizeText(elements.notes.value);
+    if (content === beat.note) {
+      drafts.delete(beat.noteId);
+      updateEditorControls();
+      return;
+    }
+
+    if (!notesApiEnabled) {
+      beat.note = content;
+      drafts.delete(beat.noteId);
+      refreshSlots();
+      updateEditorControls(true);
+      setStatus('Uloženo jen pro tuto relaci (spusť npm run dev nebo stáhni .md)', 'saved');
+      return;
+    }
+
+    saving = true;
+    updateEditorControls();
+    try {
+      const response = await fetch(`/api/notes/${encodeURIComponent(beat.noteId)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || `HTTP ${response.status}`);
+      }
+      const savedContent = typeof payload.content === 'string' ? payload.content : content;
+      beat.note = savedContent;
+      if (elements && currentBeat()?.noteId === beat.noteId) {
+        if (normalizeText(elements.notes.value) === content) {
+          drafts.delete(beat.noteId);
+          elements.notes.value = savedContent;
+          resizeNotes();
+        }
+      } else if (drafts.get(beat.noteId) === content) {
+        drafts.delete(beat.noteId);
+      }
+      refreshSlots();
+      saving = false;
+      updateEditorControls(true);
+      setStatus(`Uloženo do ${payload.file || beat.noteFile}`, 'saved');
+      statusResetTimer = setTimeout(() => {
+        if (elements && !isDirty()) updateEditorControls();
+      }, 3200);
+    } catch (error) {
+      saving = false;
+      updateEditorControls(true);
+      setStatus(`Nepodařilo se uložit: ${error.message}`, 'error');
+    }
+  }
+
+  function downloadCurrentNote() {
+    const beat = currentBeat();
+    if (!beat || !elements || !popup) return;
+    const text = normalizeText(elements.notes.value);
+    const blob = new Blob([text.length ? text + '\n' : ''], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = popup.document.createElement('a');
+    link.href = url;
+    link.download = `${beat.noteId}.md`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function applyExternalNote(noteId, content) {
+    const beat = beats.find(item => item.noteId === noteId);
+    if (!beat) return;
+    const normalized = normalizeText(content);
+    if (beat.note === normalized) return;
+    beat.note = normalized;
+    refreshSlots();
+    if (!elements || currentBeat()?.noteId !== noteId) return;
+    if (!drafts.has(noteId)) {
+      elements.notes.value = normalized;
+      resizeNotes();
+      updateEditorControls(true);
+      setStatus(`Aktualizováno z ${beat.noteFile}`, 'saved');
+      statusResetTimer = setTimeout(() => {
+        if (elements && !isDirty()) updateEditorControls();
+      }, 2400);
+    }
+  }
 
   function elapsedSeconds() {
     const milliseconds = elapsed + (startedAt === null ? 0 : performance.now() - startedAt);
@@ -151,9 +354,13 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
     const beat = beats[index];
     displayed = index;
     elements.index.textContent = `${index + 1} / ${beats.length}`;
-    elements.chapter.textContent = `${beat.chapter}. ${chapters[beat.chapter - 1]}`;
+    const chapter = chapters[beat.chapter - 1];
+    const part = partOf(chapter);
+    elements.chapter.textContent = `${part.numeral}. ${part.name} · ${beat.chapter}. ${chapter.name}`;
     elements.current.textContent = beat.label;
-    elements.notes.textContent = beat.note;
+    elements.notes.value = drafts.has(beat.noteId) ? drafts.get(beat.noteId) : beat.note;
+    resizeNotes();
+    updateEditorControls();
     const slot = slots[index];
     elements.plan.textContent = slot ? 'Plán ' + timeLabel(slot.start) +
       (slot.end === null ? '' : '–' + timeLabel(slot.end)) : '';
@@ -183,9 +390,9 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
     elements = Object.fromEntries(Array.from(doc.querySelectorAll('[id]'), el => [el.id, el]));
     displayed = -1;
 
-    const groups = chapters.map((title, index) => {
+    const groups = chapters.map((chapter, index) => {
       const group = doc.createElement('optgroup');
-      group.label = `${index + 1}. ${title}`;
+      group.label = `${partOf(chapter).numeral} · ${index + 1}. ${chapter.name}`;
       elements.chooser.append(group);
       return group;
     });
@@ -205,6 +412,25 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
       jump(Number(elements.chooser.value));
       elements.chooser.blur();
     });
+    elements.notes.addEventListener('input', () => {
+      const beat = currentBeat();
+      if (!beat) return;
+      const value = normalizeText(elements.notes.value);
+      if (value === beat.note) drafts.delete(beat.noteId);
+      else drafts.set(beat.noteId, value);
+      resizeNotes();
+      updateEditorControls();
+    });
+    elements.save.addEventListener('click', () => saveCurrentNote());
+    elements.revert.addEventListener('click', () => {
+      const beat = currentBeat();
+      if (!beat) return;
+      drafts.delete(beat.noteId);
+      elements.notes.value = beat.note;
+      resizeNotes();
+      updateEditorControls();
+    });
+    elements.download.addEventListener('click', () => downloadCurrentNote());
     elements.timer.addEventListener('click', () => {
       timerTouched = true;
       if (startedAt === null) {
@@ -219,7 +445,7 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
       elapsed = 0;
       entrySecond = 0;
       if (!slots[timingIndex]) {
-        // A reset on the title or agenda prepares a fresh performance.
+        // A reset on the title or programme prepares a fresh performance.
         timerTouched = false;
         startedAt = null;
       } else if (startedAt !== null) {
@@ -228,7 +454,24 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
       updateClock();
     });
     doc.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        saveCurrentNote();
+        return;
+      }
+      if (event.target === elements.notes) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          elements.notes.blur();
+        }
+        return;
+      }
       if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('select')) return;
+      if (event.key.toLowerCase() === 'e' && !event.target.closest?.('button')) {
+        event.preventDefault();
+        elements.notes.focus();
+        return;
+      }
       if (event.key === ' ' && event.target.closest?.('button')) return;
       const current = getIndex();
       const targets = {
@@ -241,6 +484,13 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
       if (!event.repeat) jump(targets[event.key]);
     });
     const child = popup;
+    child.addEventListener('resize', resizeNotes);
+    child.addEventListener('beforeunload', event => {
+      if (drafts.size > 0) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
     const closeWithDeck = () => { if (!child.closed) child.close(); };
     window.addEventListener('pagehide', closeWithDeck, { once: true });
     child.addEventListener('pagehide', () => {
@@ -256,5 +506,5 @@ export function createPresenter({ beats, chapters, go, getIndex, notify }) {
     child.focus();
   }
 
-  return { open, sync };
+  return { open, sync, applyExternalNote };
 }

@@ -6,7 +6,7 @@ import monday from './photos/monday.webp';
 
 const stills = __STILLS__;
 const photographs = {portrait20: graduates, portrait3: monday};
-const subjects = { cover: 'crt', table: 'table', ie: 'ie', packages: 'packages', server: 'server', wreath: 'wreath', field: 'field', factory: 'field', monday: 'field', portrait20: 'portrait20', portrait3: 'portrait3', horse: 'horse' };
+const subjects = { cover: 'crt', table: 'table', ie: 'ie', packages: 'packages', server: 'server', wreath: 'wreath', field: 'field', monday: 'field', portrait20: 'portrait20', portrait3: 'portrait3', horse: 'horse', glasses: 'glasses' };
 
 export function createStage(visual) {
   const viewport = visual.querySelector('#viewport');

@@ -1,0 +1,1 @@
+3:55. „Arcanist vzpomíná: Otevřít Stack Overflow. Najít člověka s přesně mým problémem. Nadšeně zkusit jeho řešení. Nefunguje. Trochu ho upravit. A když to konečně jede, připadat si jako génius. AI mi dává odpovědi. Stack Overflow mi dával cestu.“ 😂

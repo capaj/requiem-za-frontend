@@ -1,5 +1,5 @@
-// A little municipal-radio brass band. All timings are in audio-clock seconds,
-// including the silence before the last announcement, so rewinding is immediate.
+// A little municipal-radio brass band and a camera shutter. All timings
+// are in audio-clock seconds, so rewinding stops a cue immediately.
 export function createSound() {
   let context;
   let enabled = false;
@@ -42,13 +42,12 @@ export function createSound() {
     }
   }
 
-  function cue(kind, chapter) {
+  // The jingle opens both announcements: the obituary and its correction.
+  function cue({kind, phase, jingle}) {
     stop();
     if (!enabled || !context) return;
-    const opening = kind === 'black' && Number(chapter) === 1;
-    const closing = kind === 'loading';
-    const shutter = ['delete', 'portrait20', 'portrait3', 'loading'].includes(kind);
-    if (!opening && !shutter && kind !== 'done') return;
+    const shutter = (kind === 'pipeline' && phase === 'bypass') || ['portrait20', 'portrait3'].includes(kind);
+    if (!jingle && !shutter) return;
 
     const output = context.createGain();
     output.gain.value = .60;
@@ -99,13 +98,13 @@ export function createSound() {
       schedule(source, start, start + length);
     }
 
-    function radio(start, quiet) {
+    function radio(start) {
       const band = context.createBiquadFilter();
       band.type = 'bandpass';
       band.frequency.value = 1080;
       band.Q.value = .58;
       band.connect(output);
-      const level = quiet ? .32 : .80;
+      const level = .80;
       const beat = .62;
       const pitch = midi => 440 * 2 ** ((midi - 69) / 12);
       const melody = [
@@ -113,33 +112,27 @@ export function createSound() {
         [4, 65, .72], [5, 67, .74], [6, 63, 1.65],
         [8, 65, .72], [9, 62, .72], [10, 63, 1.93],
       ];
-      const phrase = quiet ? [[0, 65, .74], [1, 62, .74], [2, 63, 1.91]] : melody;
-      for (const [offset, midi, duration] of phrase) {
+      for (const [offset, midi, duration] of melody) {
         const t = start + offset * beat;
         note(pitch(midi), t, duration * beat, .145 * level, band, 'sawtooth');
         note(pitch(midi - 12) * 1.002, t + .012, duration * beat, .085 * level, band, 'triangle');
       }
-      const bass = quiet ? [46, 51] : [51, 46, 44, 51, 46, 51];
-      bass.forEach((midi, i) => {
+      [51, 46, 44, 51, 46, 51].forEach((midi, i) => {
         const t = start + i * beat * 2;
         note(pitch(midi), t, beat * .70, .17 * level, band, 'triangle');
         for (const interval of [7, 12]) {
           note(pitch(midi + interval), t + beat, beat * .46, .055 * level, band, 'sawtooth');
         }
       });
-      noise(start - .07, (quiet ? 4 : 12) * beat + .18, .073 * level, band, true);
+      noise(start - .07, 12 * beat + .18, .073 * level, band, true);
     }
 
     if (shutter) {
       noise(now, .030, .38, output);
       note(370, now, .022, .13, output, 'triangle', .002);
       noise(now + .044, .052, .22, output);
-      if (closing) radio(now + 5.07, true);
-    } else if (opening) {
-      radio(now + .085, false);
     } else {
-      note(1174.66, now, .39, .09, output, 'sine', .005);
-      note(1760, now + .058, .34, .055, output, 'sine', .005);
+      radio(now + .085);
     }
   }
 

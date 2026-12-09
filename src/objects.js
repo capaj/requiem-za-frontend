@@ -374,10 +374,69 @@ export function createObjects(T, kind) {
     }
   }
 
+  function glasses() {
+    // Black acetate glasses lie open on the table, seen from the wearer's side.
+    // The right lens carries the display with the answer from the MCP demo.
+    const acetate = mat('#2c2a26', {roughness: .36});
+    const steel = mat('#a8a69c', {metalness: .55, roughness: .32});
+    const glass = new T.MeshStandardMaterial({color: '#5f7a76', roughness: .08, transparent: true, opacity: .3, depthWrite: false});
+    const pair = new T.Group(); root.add(pair);
+    const lensW = 1.4, lensH = 1, radius = .26, rim = .095, depth = .12, centre = .95;
+    // Each lens widens slightly towards the brow, as on a classic acetate frame.
+    const outline = (w, h, r, lift = 0) => roundPoints(w, h, r)
+      .map(([x, y]) => new T.Vector2(x * (1 + .13 * y / h), y + lift));
+    for (const side of [-1, 1]) {
+      const front = new T.Shape(outline(lensW + rim * 2, lensH + rim * 2 + .08, radius + rim, .04));
+      front.holes.push(new T.Path(outline(lensW, lensH, radius)));
+      const geometry = new T.ExtrudeGeometry(front, {depth, bevelEnabled: true, bevelThickness: .018, bevelSize: .018, bevelSegments: 2, curveSegments: 4});
+      geometry.translate(0, 0, -depth / 2);
+      mesh(pair, geometry, acetate, side * centre, 0, 0);
+      const lens = mesh(pair, new T.ShapeGeometry(new T.Shape(outline(lensW + .03, lensH + .03, radius))), glass, side * centre, 0, -.01);
+      lens.castShadow = false;
+      const hingeX = side * (centre + (lensW / 2 + rim) * 1.06);
+      box(pair, .1, .15, .16, steel, hingeX, .3, .1);
+      // Flat acetate temples slope back from the hinge, and the ear bends
+      // reach the table, so the pair stands on its rims and temple tips.
+      const arm = box(pair, .07, .14, 2.2, acetate, hingeX, .25, 1.25);
+      arm.rotation.x = .12;
+      const tip = box(pair, .07, .13, .9, acetate, hingeX, -.23, 2.63);
+      tip.rotation.x = .9;
+    }
+    box(pair, .42, .12, .11, acetate, 0, .3, 0);
+    for (const side of [-1, 1]) {
+      const pad = mesh(pair, new T.SphereGeometry(.07, 10, 8), mat('#d8d4c4', {roughness: .3}), side * .2, -.18, .11);
+      pad.scale.set(.55, 1.1, .7);
+    }
+    // The waveguide display sits low in the right lens and faces the wearer.
+    const display = texture(512, 256, (c, w, h) => {
+      c.fillStyle = 'rgba(13, 38, 33, .78)';
+      c.beginPath(); c.roundRect(6, 6, w - 12, h - 12, 34); c.fill();
+      c.strokeStyle = 'rgba(165, 229, 167, .55)'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = jade;
+      c.beginPath(); c.arc(54, 76, 13, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#e9f5dd';
+      c.textBaseline = 'middle';
+      c.font = '500 60px "DM Sans", Arial, sans-serif';
+      c.fillText('Přes dvůr.', 88, 80, w - 110);
+      c.fillText('Zvonek SÁL.', 88, 168, w - 110);
+    });
+    const hud = mesh(pair, new T.PlaneGeometry(.92, .46),
+      new T.MeshBasicMaterial({map: display, transparent: true, depthWrite: false, toneMapped: false}), centre + .07, -.17, .07);
+    hud.castShadow = false;
+    hud.renderOrder = 2;
+    pair.rotation.y = .42;
+    // The display wakes a moment after the cut, like the CRT on the cover.
+    root.userData.pose = t => {
+      const on = Math.min(1, Math.max(0, (t - .35) / .5));
+      hud.material.opacity = on * on * (3 - 2 * on);
+    };
+  }
+
   if (kind === 'wreath') wreath();
   else if (kind === 'packages') packages();
   else if (kind === 'server') server();
   else if (kind === 'horse') horse();
+  else if (kind === 'glasses') glasses();
   else computer(kind);
   return root;
 }

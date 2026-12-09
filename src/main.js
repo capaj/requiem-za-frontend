@@ -1,11 +1,15 @@
 import './style.css';
-import { beats, chapters } from './beats.js';
+import { beats, chapters, parts } from './beats.js';
+import { onNoteUpdate } from './notes.js';
 import { createStage } from './stage.js';
 import { createPresenter } from './presenter.js';
 import { createSound } from './sound.js';
 import { historySlide } from './history.js';
-import { craftSlide, syncDemo } from './craft.js';
+import { craftSlide } from './craft.js';
 import { landSlide } from './land.js';
+import { riteSlide } from './rites.js';
+import { heirSlide } from './heirs.js';
+import { afterlifeSlide } from './afterlife.js';
 import deathClip from '../demo/frontendisti-tropic-thunder.mp4';
 
 const $ = id => document.getElementById(id);
@@ -15,7 +19,10 @@ const sound = createSound();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const two = n => String(n).padStart(2,'0');
 const starts = chapters.map((_,i) => beats.findIndex(beat => beat.chapter === i+1));
-const times = ['0:00','1:15','3:22','7:30','8:15','11:45','13:15'];
+// Each chapter starts at the first planned time in its speaker's notes.
+const plannedAt = beat => /^\s*(\d+:[0-5]\d)/.exec(beat.plannedTime ?? beat.note)?.[1];
+const chapterTime = i => beats.filter(beat => beat.chapter === i+1).map(plannedAt).find(Boolean) ?? '';
+const partOf = beat => parts[chapters[beat.chapter-1].part-1];
 
 const paths = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -32,7 +39,14 @@ document.querySelectorAll('[data-action]').forEach(button => {
 });
 document.querySelector('.radio-symbol').innerHTML = '<svg viewBox="0 0 36 28" aria-hidden="true" fill="currentColor"><path d="M1 12h3v4H1zm5-5h3v14H6zm5-5h3v24h-3zm5 7h3v10h-3zm5-8h3v26h-3zm5 5h3v16h-3zm5 5h3v6h-3z"/></svg>';
 let index = -1, toastTimeout, historyStart = 0, clockTimer, fade, clip;
-const presenter = createPresenter({beats, chapters, go, getIndex: () => index, notify});
+function refreshChapterTimes() {
+  $('chapters').querySelectorAll('button[data-chapter-jump]').forEach(row => {
+    const small = row.querySelector('small');
+    if (small) small.textContent = chapterTime(Number(row.dataset.chapterJump) - 1);
+  });
+}
+const presenter = createPresenter({beats, chapters, parts, go, getIndex: () => index, notify, onNoteChange: refreshChapterTimes});
+onNoteUpdate(({ id, content }) => presenter.applyExternalNote(id, content));
 function notify(message) {
   $('toast').textContent = message;
   clearTimeout(toastTimeout);
@@ -41,22 +55,21 @@ function notify(message) {
 
 function opening(beat) {
   switch (beat.kind) {
-    case 'cover': return '<div class="cover"><div class="eyebrow">Přednáška pro frontendisty</div><h1><span>Requiem</span><em>za frontend</em></h1><div class="years" aria-label="1995 až 2026">1995<b></b>2026</div><p class="program">O řemesle, které nás živilo.</p></div>';
-    case 'agenda': return '<div class="agenda-sheet"><h2>Requiem za frontend</h2><p>Program setkání</p><ul><li>Úvod</li><li>Historie frontendu</li><li>Praktická ukázka</li><li>Rekvalifikace</li><li>Diskuse</li></ul></div>';
+    case 'cover': return '<div class="cover"><div class="eyebrow">Přednáška pro frontendisty</div><h1><span>Requiem</span><em>za frontend</em></h1><div class="years" aria-label="1991 až 2026">1991<b></b>2026</div><p class="program">O řemesle, které nás živilo.</p></div>';
     case 'black': return '';
-    case 'parte': return '<article class="obit"><span class="cross">†</span><h2>Frontend</h2><div class="micro">1995 — 2026</div><p>Zemřel tiše, obklopen svými závislostmi.</p></article>';
     case 'film': return '<video id="film" controls playsinline aria-label="Tropic Thunder"></video>';
     default: return null;
   }
 }
 
+// The 100-second life story runs from the birth to the estate. The order of
+// service and the introduction before it give the speaker time to set it up.
+const timed = beat => beat?.chapter === 2 && !['part','historyIntro'].includes(beat.kind);
 function showClock(beat, old) {
   clearInterval(clockTimer);
-  const inHistory = beat.chapter === 2;
-  $('clock').hidden = !inHistory || beat.kind === 'historyIntro';
-  if (!inHistory) return;
-  // The introduction gives the speaker fifteen seconds before the 100-second run.
-  if (beat.kind === 'historyIntro' || !old || old.chapter !== 2 || old.kind === 'historyIntro') historyStart = performance.now();
+  $('clock').hidden = !timed(beat);
+  if (!timed(beat)) return;
+  if (!timed(old)) historyStart = performance.now();
   const update = () => {
     const remaining = Math.max(0,100-Math.floor((performance.now()-historyStart)/1000));
     $('clock').textContent = remaining + ' s';
@@ -73,15 +86,16 @@ function go(next, options = {}) {
   const beat = beats[index];
   player.dataset.kind = beat.kind;
   player.dataset.chapter = beat.chapter;
-  if (['black','loading','gif'].includes(beat.kind) && player.contains(document.activeElement)) surface.focus({preventScroll:true});
+  player.dataset.part = chapters[beat.chapter-1].part;
+  if (['black','gif'].includes(beat.kind) && player.contains(document.activeElement)) surface.focus({preventScroll:true});
   clip?.pause();
-  copy.innerHTML = opening(beat) ?? historySlide(beat) ?? craftSlide(beat) ?? landSlide(beat) ?? '';
+  copy.innerHTML = opening(beat) ?? historySlide(beat) ?? craftSlide(beat) ?? landSlide(beat) ??
+    riteSlide(beat) ?? heirSlide(beat) ?? afterlifeSlide(beat) ?? '';
   clip = $('film');
-  syncDemo(beat,old);
   surface.setAttribute('aria-label','Obraz ' + (index+1) + ' z ' + beats.length + ' · ' + beat.label);
   showClock(beat,old);
   stage.show(beat);
-  if (old && !options.silent && next > oldIndex) sound.cue(beat.kind,beat.chapter);
+  if (old && !options.silent && next > oldIndex) sound.cue(beat);
   else sound.stop();
   if (clip) {
     clip.muted = !sound.enabled;
@@ -90,11 +104,11 @@ function go(next, options = {}) {
   }
   fade?.cancel();
   const sameExposure = old?.kind.startsWith('portrait') && beat.kind.startsWith('portrait');
-  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','film','gif','delete','loading'].includes(beat.kind)) {
+  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','film','gif'].includes(beat.kind)) {
     fade = copy.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
   }
-  $('chapter-number').textContent = two(beat.chapter);
-  $('chapter-name').textContent = chapters[beat.chapter-1];
+  $('chapter-number').textContent = partOf(beat).numeral;
+  $('chapter-name').textContent = chapters[beat.chapter-1].name;
   $('count').textContent = two(index+1) + ' / ' + two(beats.length);
   document.querySelector('[data-action=prev]').disabled = index === 0;
   document.querySelector('[data-action=next]').disabled = index === beats.length-1;
@@ -106,14 +120,21 @@ function go(next, options = {}) {
   try { history.replaceState(null,'','#' + (index+1)); } catch { /* sandboxed embeds */ }
   presenter.sync();
 }
-for (const [chapter,name] of chapters.entries()) {
+for (const [chapter,{name,part}] of chapters.entries()) {
   const button = document.createElement('button');
   button.dataset.chapterJump = chapter+1;
   button.setAttribute('aria-label',(chapter+1) + '. ' + name);
   button.title = name;
+  // The track and the overview both open a gap where a new part begins.
+  if (chapters[chapter-1]?.part !== part) {
+    button.dataset.partStart = '';
+    const heading = document.createElement('h3');
+    heading.innerHTML = '<span>' + parts[part-1].numeral + '</span>' + parts[part-1].name;
+    $('chapters').append(heading);
+  }
   document.querySelector('.track').append(button);
   const row = button.cloneNode();
-  row.innerHTML = '<span>' + two(chapter+1) + '</span>' + name + '<small>' + times[chapter] + '</small>';
+  row.innerHTML = '<span>' + two(chapter+1) + '</span>' + name + '<small>' + chapterTime(chapter) + '</small>';
   $('chapters').append(row);
 }
 
@@ -143,7 +164,7 @@ function actions(name) {
       const label = (enabled?'Vypnout':'Zapnout')+' zvuk (M)';
       button.title=label; button.setAttribute('aria-label',label); button.setAttribute('aria-pressed',String(enabled));
       notify(enabled?'Zvuk zapnutý':'Zvuk vypnutý');
-      if(enabled && beats[index].kind !== 'cover') sound.cue(beats[index].kind,beats[index].chapter);
+      if(enabled && beats[index].kind !== 'cover') sound.cue(beats[index]);
     }
   }
 }

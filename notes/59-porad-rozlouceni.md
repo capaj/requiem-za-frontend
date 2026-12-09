@@ -1,0 +1,1 @@
+16:44. „Třetí část je nejkratší. Posmrtný život.“ Pauza. „Agenti dostanou MCP server. Ale co lidi? Potřebujou ještě vůbec frontend? Je to jen myšlenkovej experiment, takže se nebojte, nebude se zkoušet.“
