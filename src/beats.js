@@ -88,7 +88,7 @@ export const beats = [
   beat(7, 'mcp', 'Co agentovi chybělo', '$mcp_feedback', '', '46-co-agentovi-chybelo', { phase: 'feedback' }),
   beat(7, 'analytics', 'Analytika pro jiného čtenáře', 'PostHog MCP Analytics', '', '47-analytika-pro-jineho-ctenare'),
   beat(7, 'agentReady', 'Vchod pro agenty', 'isitagentready.com', '', '48-vchod-pro-agenty'),
-  beat(7, 'todo', 'Rozvrh na pondělí', 'Pondělí', '', '49-rozvrh-na-pondeli'),
+  beat(7, 'todo', 'Rozvrh na pondělí', 'Co bych měl udělat, pokud ještě nemám', '', '49-rozvrh-na-pondeli'),
 
   beat(8, 'part', 'Pořad rozloučení', 'Posmrtný život', '', '50-porad-rozlouceni', { part: 3 }),
   beat(8, 'stat', 'Člověk se přijde podívat', 'Asi 40 000', '', '51-clovek-se-prijde-podivat', { phase: 'return' }),

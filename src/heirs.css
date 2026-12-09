@@ -194,7 +194,7 @@
   font-size: clamp(15px, min(2.05vw, 3.7vh), 44px);
 }
 .heir-todo header { padding-bottom: .5em; border-bottom: 1px solid var(--rule); }
-.heir-todo h2 { margin-top: .02em; font-size: 2.85em; }
+.heir-todo h2 { margin-top: .02em; font-size: 2.2em; text-wrap: balance; }
 .heir-todo h2 em { color: var(--red); }
 .heir-todo ol { list-style: none; margin: 0; padding: 0; }
 .heir-todo li {

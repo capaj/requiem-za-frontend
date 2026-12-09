@@ -117,7 +117,7 @@ const monday = [
 
 function todo() {
   return `<section class="heir-todo" aria-label="Rozvrh na pondělí">
-    <header><p>Kam mám v pondělí přijít</p><h2><em>Pondělí</em></h2></header>
+    <header><p>Kam mám v pondělí přijít</p><h2>Co bych měl udělat, pokud ještě <em>nemám</em></h2></header>
     <ol>${monday.map(task => `<li><i aria-hidden="true"></i><span>${task}</span></li>`).join('')}</ol>
     <footer>Schéma je formulář. Popis je label. Odpověď je obrazovka.</footer>
   </section>`;
