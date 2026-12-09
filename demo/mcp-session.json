@@ -12,7 +12,7 @@
         "$mcp_duration_ms": 1,
         "$mcp_response": {
           "structuredContent": {
-            "address": "Dvorní 3, Brno"
+            "address": "Zábrdovická 25/2, Brno"
           }
         }
       }
@@ -38,7 +38,7 @@
         "$mcp_duration_ms": 0,
         "$mcp_response": {
           "structuredContent": {
-            "address": "Dvorní 3, Brno",
+            "address": "Zábrdovická 25/2, Brno",
             "entrance_note": "Přes dvůr. Zvonek SÁL."
           }
         }
