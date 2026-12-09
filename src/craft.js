@@ -54,81 +54,6 @@ function pipeline(phase) {
   </section>`;
 }
 
-// Five stages of frontend denial, stamped one click at a time.
-const policyRows = [
-  {
-    when: '2023',
-    claim: '„Je to jen chytřejší autocomplete.“',
-    proof: 'Neumí ani vycentrovat div.',
-    stamp: 'Expirováno',
-    tone: 'expired',
-    tilt: '-6deg',
-  },
-  {
-    when: '2024',
-    claim: '„Velký codebase a migraci nezvládne.“',
-    proof: 'OpenClaw: Lit → Solid, ~600 PR, kontrola obden (@steipete)',
-    stamp: 'Expirováno',
-    tone: 'expired',
-    tilt: '-4deg',
-  },
-  {
-    when: '2025',
-    claim: '„Nemá vkus ani design systém.“',
-    proof: 'shadcn: nechte agenta postavit celou knihovnu komponent',
-    stamp: 'Expirováno',
-    tone: 'expired',
-    tilt: '-7deg',
-  },
-  {
-    when: 'Jaro 2026',
-    claim: '„Někdo to přece musí reviewovat!“',
-    proof: '* jeden člověk místo pěti',
-    stamp: 'Platí*',
-    tone: 'asterisk',
-    tilt: '-5deg',
-  },
-  {
-    when: 'Podzim 2026',
-    claim: '„To se týká juniorů. Já jsem senior.“',
-    proof: 'A odkud za pět let přijdou noví senioři?',
-    stamp: 'Dočasně',
-    tone: 'warning',
-    tilt: '-6deg',
-  },
-];
-
-function excuses(step) {
-  const rows = policyRows.map((row, i) => {
-    const shown = i + 1 <= step;
-    const current = i + 1 === step;
-    const state = current ? ' policy-row--current' : shown ? ' policy-row--past' : ' policy-row--hidden';
-    return `<li class="policy-row policy-row--${row.tone}${state}"${shown ? '' : ' aria-hidden="true"'}>
-      <span class="policy-when">${row.when}</span>
-      <div class="policy-body">
-        <strong>${row.claim}</strong>
-        <small>${row.proof}</small>
-      </div>
-      <span class="policy-stamp" style="--tilt:${row.tilt}">${row.stamp}</span>
-    </li>`;
-  }).join('');
-  return `<section class="policy-sheet" aria-label="Pojistka proti výpovědi">
-    <header>
-      <p>Pojistka proti výpovědi · 2023–2026</p>
-      <h2>Pět věcí, které nás měly <em>zachránit</em></h2>
-    </header>
-    <ol class="policy-list">${rows}</ol>
-  </section>`;
-}
-
-function verdict() {
-  return `<section class="craft-verdict" aria-label="Skutečná příčina úmrtí">
-    <p class="craft-kicker">Skutečná příčina úmrtí</p>
-    <h2>Kód přestal být <em>vzácný.</em></h2>
-    <p class="verdict-sub">Platili nás za překlad. Ne za úsudek.</p>
-  </section>`;
-}
-
 const codeLines = lines => lines.map(([mark, text]) =>
   `<span class="${mark === '+' ? 'mcp-added' : mark === '#' ? 'mcp-comment' : ''}">${mark === '+' ? '+' : ' '} ${escapeHtml(text)}</span>`).join('');
 
@@ -197,10 +122,6 @@ export function craftSlide(beat) {
       return '<div class="craft-hands"><h2>Kdo letos překládal<br>Figmu do <em>kódu?</em></h2></div>';
     case 'pipeline':
       return pipeline(beat.phase);
-    case 'excuses':
-      return excuses(beat.step);
-    case 'verdict':
-      return verdict();
     case 'mcp':
       return mcpSession(beat);
     default:

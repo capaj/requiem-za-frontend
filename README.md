@@ -1,10 +1,10 @@
 # Requiem za frontend
 
-Česká přednáška pro brněnský sraz frontendistů. Plán devíti kapitol ve třech částech je 19:50, se smíchem a pauzami přibližně 21 minut.
+Česká přednáška pro brněnský sraz frontendistů. Plán devíti kapitol ve třech částech je 17:40, se smíchem a pauzami přibližně 19 minut.
 
 Večer je pořad rozloučení o třech částech:
 
-1. **Vzpomínka na zesnulého.** Hlášení místního rozhlasu, život frontendu za sto sekund, smrt poslíčka z Figmy s pojistkou proti výpovědi a kondolence.
+1. **Vzpomínka na zesnulého.** Hlášení místního rozhlasu, život frontendu za sto sekund, smrt poslíčka z Figmy a kondolence.
 2. **Čtení závěti.** Kdo frontend zdědí. Traktor a kůň, pak samotná závěť s nevyplněným dědicem, kterého dohledá Dead Internet Theory. MCP jako frontend pro agenty a harness: ten pro lidi musel lahodit oku, ten pro agenty chce čistý Markdown, dobře navržené rozhraní a explicitní chybové hlášky. Pak praktická část: popis nástroje jako label, měření přes PostHog MCP Analytics, kontrola na isitagentready.com a rozvrh na pondělí.
 3. **Posmrtný život.** Krátký myšlenkový experiment, jestli lidi s Neuralinkem ještě budou potřebovat frontend. Graf propustnosti mezi mozkem a světem a brýle, které svítí do očí.
 

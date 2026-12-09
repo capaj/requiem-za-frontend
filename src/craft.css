@@ -1,39 +1,33 @@
 .craft-hands { margin: auto; text-align: center; }
 .craft-hands h2 { font: 400 clamp(52px, 8.3vw, 160px)/.94 var(--serif); letter-spacing: -.045em; }
 .craft-hands em { color: var(--red); }
-.craft-kicker { font: 400 clamp(11px, .95vw, 18px)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
 
 /* Chapter 3 · Human translation relay and its bypass. */
-.relay-board,
-.policy-sheet {
+.relay-board {
   width: min(44em, 100%);
   margin-inline: auto;
   border: 1px solid var(--rule);
   background: #fbf9f1;
   box-shadow: .1em .24em .65em #4c432d12;
+  padding: 1.15em 1.7em 1.25em;
   font-size: clamp(14px, min(1.85vw, 3.25vh), 38px);
 }
-.relay-board { padding: 1.15em 1.7em 1.25em; }
-.relay-board header,
-.policy-sheet header {
+.relay-board header {
   padding-bottom: .6em;
   border-bottom: 1px solid var(--rule);
 }
-.relay-board header p,
-.policy-sheet header p {
+.relay-board header p {
   color: var(--muted);
   font: 400 .6em/1.35 var(--mono);
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.relay-board h2,
-.policy-sheet h2 {
+.relay-board h2 {
   margin-top: .08em;
   font-size: 2.45em;
   line-height: .98;
 }
-.relay-board h2 em,
-.policy-sheet h2 em { color: var(--red); }
+.relay-board h2 em { color: var(--red); }
 
 .relay-diagram { padding: .65em 0 1em; }
 .relay-bypass {
@@ -177,98 +171,10 @@
 .relay-board--bypass .relay-bills { visibility: hidden; }
 .relay-board--bypass .relay-note { visibility: visible; }
 
-/* Chapter 3 · Five stages of frontend denial. */
-.policy-sheet {
-  position: relative;
-  padding: 1.05em 1.65em 1em;
-  font-size: clamp(13px, min(1.75vw, 3.05vh), 35px);
-}
-.policy-sheet header { border-bottom: 3px double #938e7b; }
-.policy-list { list-style: none; margin: 0; padding: 0; }
-.policy-row {
-  display: grid;
-  grid-template-columns: 7.2em minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .85em;
-  padding: .52em 0;
-}
-.policy-row + .policy-row { border-top: 1px dashed var(--rule); }
-.policy-row--hidden { visibility: hidden; }
-.policy-row--past .policy-body strong,
-.policy-row--past .policy-when { color: var(--muted); }
-.policy-when {
-  font: 400 .66em/1.25 var(--mono);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.policy-body strong {
-  display: block;
-  font: 400 1.38em/1.08 var(--serif);
-  letter-spacing: -.02em;
-}
-.policy-body small {
-  display: block;
-  margin-top: .22em;
-  color: var(--muted);
-  font: 400 .62em/1.32 var(--mono);
-  letter-spacing: -.02em;
-}
-.policy-row--asterisk .policy-body small { color: var(--green); }
-.policy-row--warning .policy-body small { color: var(--red); }
-.policy-stamp {
-  justify-self: end;
-  padding: .2em .5em .24em;
-  border: .12em solid var(--red);
-  border-radius: .12em;
-  color: var(--red);
-  font: 500 .66em/1 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  transform: rotate(var(--tilt, -6deg));
-  mix-blend-mode: multiply;
-  white-space: nowrap;
-}
-.policy-row--asterisk .policy-stamp {
-  border-color: var(--green);
-  color: var(--green);
-  background: #e7ecdf;
-}
-.policy-row--warning .policy-stamp {
-  border-style: dashed;
-}
-
-/* Chapter 3 · Dark slate climax. */
-.craft-verdict {
-  width: min(92%, 1260px);
-  margin: auto;
-}
-.craft-verdict .craft-kicker { color: #aec6aa; }
-.craft-verdict h2 {
-  margin-top: .24em;
-  font: 400 clamp(58px, min(9.4vw, 16vh), 184px)/.9 var(--serif);
-  letter-spacing: -.048em;
-  color: #eff2df;
-}
-.craft-verdict h2 em { color: #b3db9c; }
-.verdict-sub {
-  margin-top: clamp(22px, 4.2vh, 52px);
-  padding-top: clamp(16px, 2.8vh, 34px);
-  border-top: 1px solid #57665a;
-  max-width: 28em;
-  color: #d6dcc9;
-  font: 400 clamp(18px, min(2.2vw, 3.8vh), 40px)/1.35 var(--mono);
-  letter-spacing: -.03em;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .relay-board--bypass .relay-bypass { animation: bypass-in .45s cubic-bezier(.2, .7, .2, 1) both; }
-  .relay-board--bypass .relay-skip,
-  .policy-row--current .policy-stamp { animation: stamp-slam .28s cubic-bezier(.3, 1.5, .55, 1) both; }
-  .policy-row--current .policy-body,
-  .policy-row--current .policy-when { animation: row-in .26s ease-out both; }
+  .relay-board--bypass .relay-skip { animation: stamp-slam .28s cubic-bezier(.3, 1.5, .55, 1) both; }
   @keyframes bypass-in { from { opacity: 0; transform: translateY(.35em); } }
-  @keyframes row-in { from { opacity: 0; transform: translateY(.25em); } }
   @keyframes stamp-slam {
     from { opacity: 0; transform: rotate(var(--tilt, -6deg)) scale(1.75); }
     to { opacity: 1; transform: rotate(var(--tilt, -6deg)) scale(1); }
@@ -330,8 +236,7 @@
 .mcp-lesson small { display: block; margin-top: .4em; color: var(--green); font: 500 .5em/1.2 var(--sans); letter-spacing: 0; }
 
 @media (max-aspect-ratio: 1/1) {
-  .relay-board,
-  .policy-sheet {
+  .relay-board {
     padding-inline: 1em;
     font-size: clamp(12px, 3.1vw, 22px);
   }
@@ -344,12 +249,6 @@
   }
   .relay-arrow { display: none; }
   .relay-bills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .policy-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .25em .7em;
-  }
-  .policy-when { grid-column: 1 / -1; }
-  .craft-verdict { width: 100%; }
   .mcp-cut { grid-template-columns: 1fr; gap: .9em; width: min(30em, 100%); font-size: clamp(17px, 3.6vw, 30px); }
   .mcp-visits { display: flex; align-items: baseline; justify-content: center; gap: .6em; }
   .mcp-visits > span { font-size: 3.7em; }
@@ -358,6 +257,5 @@
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .relay-board { font-size: min(1.8vw, 3.2vh); }
-  .policy-sheet { font-size: min(1.7vw, 2.95vh); }
   .mcp-cut { font-size: min(2.15vw, 4vh); }
 }

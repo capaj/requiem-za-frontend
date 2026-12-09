@@ -74,7 +74,6 @@ em{font-family:var(--serif);font-weight:400}
 .obit h2{margin:.25em 0 .10em}
 .obit p{font:italic clamp(21px,2.6vw,48px)/1.13 var(--serif);margin-top:.6em}
 .micro{font-size:clamp(12px,1.15vw,22px);letter-spacing:.05em}
-[data-kind=verdict]{--paper:#20372f;--ink:#e9eddc;--muted:#bdc4b2;--rule:#57665a;--red:#a8cd99}
 [data-kind=black]{--paper:#121511;--ink:#f3f0e6;--rule:#41453c;--red:#cde7a9}
 [data-kind=black] .mast,[data-kind=black] .foot,[data-kind=gif] .mast,[data-kind=gif] .foot{opacity:0}
 [data-kind=black] .mast:focus-within,[data-kind=black] .foot:focus-within,[data-kind=gif] .foot:focus-within{opacity:1}

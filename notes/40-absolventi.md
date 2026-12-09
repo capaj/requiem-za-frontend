@@ -1,1 +1,0 @@
-9:17. Oba portréty jsou ilustrační fotografie vytvořené pomocí AI. „Představte si kurz pro traktoristy. Dvacet absolventů, řidičák dostali všichni.“ Prohlédni si skupinu s nimi. „Úspěšnost kurzu: sto procent.“ Klikni.

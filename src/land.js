@@ -47,6 +47,16 @@ const invitation = [
 ];
 const agentDemands = ['čistý Markdown', 'dobře navržené rozhraní', 'explicitní chybové hlášky'];
 
+// The invitation as people were meant to see it. It is shown in a browser on
+// the visitor slide and returns beside its Markdown source on the demands slide.
+const invitePoster = `<div class="invite-poster" aria-hidden="true">
+  <span class="poster-sun"></span>
+  <small>Dnes · 18:00</small>
+  <strong>Sraz <em>frontendistů</em></strong>
+  <span>Dvorní 3, Brno</span>
+  <b>Chci přijít</b>
+</div>`;
+
 function demands() {
   // Markdown syntax sits at the even positions of each line.
   const source = invitation.map(line => line.map((part, i) =>
@@ -59,13 +69,7 @@ function demands() {
     <div class="demands-pair">
       <article class="demands-eye">
         <p class="demands-tag">Dřív · harness pro člověka · UI</p>
-        <div class="demands-poster" aria-hidden="true">
-          <span class="poster-sun"></span>
-          <small>Dnes · 18:00</small>
-          <strong>Sraz <em>frontendistů</em></strong>
-          <span>Dvorní 3, Brno</span>
-          <b>Chci přijít</b>
-        </div>
+        ${invitePoster}
         <footer><p>Vyžadoval</p><ul><li>lahodit oku</li></ul></footer>
       </article>
       <article class="demands-agent">
@@ -104,15 +108,20 @@ export function landSlide(beat) {
         <div class="visitor-pair">
           <article class="visitor-page">
             <p class="visitor-tag">Naše pozvánka · web</p>
-            <div class="visitor-bar">
-              <code>sraz.brno/pozvanka</code>
-              <span class="visitor-zero">0 návštěv</span>
+            <div class="visitor-browser" role="img" aria-label="Pozvánka v prohlížeči na adrese sraz.brno/pozvanka: dnes v 18:00, Dvorní 3, Brno. Jana: Hlavní vchod je zamčený, zezadu přes dvůr. Počítadlo ukazuje 0 návštěv.">
+              <div class="visitor-bar" aria-hidden="true">
+                <span class="visitor-dots"><i></i><i></i><i></i></span>
+                <code>sraz.brno/pozvanka</code>
+                <span class="visitor-zero">0 návštěv</span>
+              </div>
+              <div class="visitor-site" aria-hidden="true">
+                <nav><b>FE Brno</b><span>Program</span><span>Místo</span><i class="visitor-mode"></i></nav>
+                ${invitePoster}
+                <div class="visitor-entry"><strong>Kudy dovnitř?</strong><p>Jana: „Hlavní vchod je zamčený. Zezadu přes dvůr.“</p></div>
+                <div class="visitor-cookies"><span>Souhlasíte s cookies?</span><b>Přijmout vše</b></div>
+              </div>
             </div>
-            <div class="visitor-ghost" aria-hidden="true">
-              <strong>Kudy dovnitř?</strong>
-              <p>Jana: „Hlavní vchod je zamčený. Zezadu přes dvůr.“</p>
-            </div>
-            <footer>Layout · dark mode · typografie · <b>nikdo neotevřel</b></footer>
+            <footer>Layout · animace · typografie · <b>nikdo neotevřel</b></footer>
           </article>
           <article class="visitor-agent">
             <p class="visitor-tag">Tomášův agent · 17:58 ze šaliny</p>

@@ -138,7 +138,7 @@ function correction() {
 const bequests = [
   ['Technický dluh', 'pozůstalým, rovným dílem'],
   ['Složku <code>node_modules</code>', 'obci'],
-  ['Všechny své uživatele', 'tomu, kdo se o&nbsp;ně postará po&nbsp;mně'],
+  ['Všechny své usecasy', 'tomu, kdo se o&nbsp;ně postará'],
 ];
 // Share of all web traffic in 2025, Imperva Bad Bot Report 2026. Imperva
 // counts every kind of automated traffic, not only AI agents.

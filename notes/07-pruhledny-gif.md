@@ -1,4 +1,4 @@
-1:12. „V dětství byla jeho nejoblíbenější hračkou průhledný GIF.“ Podívej se přes rameno, jestli tam je. „Tuší někdo, proč měl zesnulý v tom dětství tak v oblibě neviditelné GIFy 1×1 pixel?“
+1:12. „V dětství byl jeho nejoblíbenější hračkou průhledný GIF.“ Podívej se přes rameno, jestli tam je. „Tuší někdo, proč měl zesnulý v tom dětství tak v oblibě neviditelné GIFy 1×1 pixel?“
 
 1) Pokud ví: „Wow, tak to jsem rád, že je tady tolik lidí s intimní znalostí všech vrtochů zesnulého.“ 😂
 

@@ -156,6 +156,9 @@
   transform: rotate(-1.4deg);
 }
 .will--0 .will-inquiry { visibility: hidden; }
+/* While the notary investigates, the heir field steps aside. It keeps its
+   space, so the card does not move when the name is typed in. */
+.will--1 .will-field { visibility: hidden; }
 .will-inquiry p, .will-inquiry small, .will-label {
   font: 400 .58em/1.2 var(--mono);
   letter-spacing: .06em;
