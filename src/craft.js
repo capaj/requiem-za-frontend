@@ -119,7 +119,7 @@ function mcpSession(beat) {
 export function craftSlide(beat) {
   switch (beat.kind) {
     case 'hands':
-      return '<div class="craft-hands"><h2>Kdo letos překládal<br>Figmu do <em>kódu?</em></h2></div>';
+      return '<div class="craft-hands"><h2>Kdo někdy překládal<br>Figmu do <em>kódu?</em></h2></div>';
     case 'pipeline':
       return pipeline(beat.phase);
     case 'mcp':

@@ -1,12 +1,9 @@
 import * as THREE from 'three';
 import { createObjects } from './objects.js';
 import { createField } from './field.js';
-import graduates from './photos/class.webp';
-import monday from './photos/monday.webp';
 
 const stills = __STILLS__;
-const photographs = {portrait20: graduates, portrait3: monday};
-const subjects = { cover: 'crt', table: 'table', ie: 'ie', packages: 'packages', server: 'server', wreath: 'wreath', field: 'field', monday: 'field', portrait20: 'portrait20', portrait3: 'portrait3', horse: 'horse', glasses: 'glasses' };
+const subjects = { cover: 'crt', table: 'table', ie: 'ie', packages: 'packages', server: 'server', wreath: 'wreath', field: 'field', horse: 'horse', glasses: 'glasses' };
 
 export function createStage(visual) {
   const viewport = visual.querySelector('#viewport');
@@ -64,21 +61,15 @@ export function createStage(visual) {
   let key, active, beat, frame = 0, animationStart = 0, from = 0, target = 0, progress = 0;
   let bounds, width, height, previousKey;
   const direction = new THREE.Vector3(7,5,10).normalize();
-  for (const source of Object.values(photographs)) {
-    const image = new Image();
-    image.src = source;
-    image.decode().catch(() => {});
-  }
   function updatePoster() {
     const name = key === 'field' ? 'field-' + beat.progress : key;
-    const photograph = photographs[key];
-    const source = photograph || (!gl && stills[name]);
+    const source = !gl && stills[name];
     poster.hidden = !source;
-    viewport.hidden = !gl || !!photograph;
+    viewport.hidden = !gl;
     if (source) poster.src = source;
   }
   function resize() {
-    if (!gl || !key || photographs[key]) return;
+    if (!gl || !key) return;
     width = viewport.clientWidth; height = viewport.clientHeight;
     if (!width || !height) return;
     gl.setSize(width, height, false);
@@ -120,9 +111,9 @@ export function createStage(visual) {
     );
   }
   function draw(t) {
-    if (!gl || !key || photographs[key]) return;
+    if (!gl || !key) return;
     const age = reduced.matches ? 60 : Math.max(0,(t-animationStart)/1000);
-    const travelTime = beat.kind === 'monday' ? 1.4 : 12;
+    const travelTime = 12;
     const fraction = Math.min(1, age / travelTime);
     const eased = fraction * fraction * (3 - 2*fraction);
     progress = from + (target-from)*eased;
@@ -142,7 +133,7 @@ export function createStage(visual) {
     cancelAnimationFrame(frame);
     if (!key) return;
     updatePoster();
-    if (!gl || photographs[key]) return;
+    if (!gl) return;
     if (active && previousKey !== key) scene.remove(active.group);
     if (!cache.has(key)) {
       const item = key === 'field' ? createField(THREE) : {group: createObjects(THREE,key)};
@@ -157,7 +148,6 @@ export function createStage(visual) {
     }
     target = beat.progress ?? 0;
     from = key === 'field' && previousKey === key ? progress : target;
-    if (beat.kind === 'monday' && previousKey === 'portrait3') from = .72;
     progress = from;
     if (active.update) active.update(from);
     resize();

@@ -364,7 +364,7 @@ export function createPresenter({ beats, chapters, parts, go, getIndex, notify, 
     const slot = slots[index];
     elements.plan.textContent = slot ? 'Plán ' + timeLabel(slot.start) +
       (slot.end === null ? '' : '–' + timeLabel(slot.end)) : '';
-    elements['next-label'].textContent = beats[index + 1]?.label ?? 'Konec hlášení';
+    elements['next-label'].textContent = beats[index + 1]?.label ?? 'Konec';
     elements.chooser.value = String(index);
     elements.prev.disabled = index === 0;
     elements.next.disabled = index === beats.length - 1;

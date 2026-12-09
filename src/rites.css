@@ -156,9 +156,9 @@
   transform: rotate(-1.4deg);
 }
 .will--0 .will-inquiry { visibility: hidden; }
-/* While the notary investigates, the heir field steps aside. It keeps its
-   space, so the card does not move when the name is typed in. */
-.will--1 .will-field { visibility: hidden; }
+/* The heir field appears only when the name is typed into it. Until then it
+   keeps its space, so the card does not move. */
+.will--0 .will-field, .will--1 .will-field { visibility: hidden; }
 .will-inquiry p, .will-inquiry small, .will-label {
   font: 400 .58em/1.2 var(--mono);
   letter-spacing: .06em;
@@ -360,61 +360,6 @@
 }
 .obit-deps svg { display: block; width: 100%; height: 100%; }
 
-.rite-correction { padding-block: clamp(18px, 3.4vh, 42px); }
-.rite-correction .obit-cross { width: clamp(36px, min(4.2vw, 7vh), 72px); }
-.rite-correction h2 { font-size: clamp(58px, 7vw, 138px); margin: .14em 0 .08em; }
-.rite-correction del {
-  color: var(--muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--red);
-  text-decoration-thickness: .14em;
-}
-.rite-correction dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(100%, 22em);
-  margin: clamp(14px, 2.6vh, 34px) auto 0;
-  font-size: clamp(16px, 1.75vw, 34px);
-}
-.rite-correction dl div { padding: .2em .8em; }
-.rite-correction dl div + div { border-left: 1px solid var(--rule); }
-.rite-correction dt {
-  color: var(--muted);
-  font: 400 .62em/1.3 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.rite-correction dd {
-  margin: .15em 0 0;
-  font: 400 1.65em/1.02 var(--serif);
-  letter-spacing: -.03em;
-  white-space: nowrap;
-}
-.rite-correction .rite-place {
-  width: fit-content;
-  margin: clamp(14px, 2.6vh, 34px) auto 0;
-  padding-top: .5em;
-  border-top: 1.5px solid var(--red);
-  font: 400 clamp(13px, 1.25vw, 24px)/1.3 var(--mono);
-  font-style: normal;
-  letter-spacing: .05em;
-}
-.rite-stamp {
-  position: absolute;
-  top: 10%;
-  right: 5%;
-  padding: .22em .5em .26em;
-  border: .12em solid var(--red);
-  border-radius: .12em;
-  color: var(--red);
-  font: 500 clamp(17px, 2.3vw, 46px)/1 var(--sans);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  transform: rotate(-9deg);
-  opacity: .9;
-  mix-blend-mode: multiply;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   /* The cloud drifts a little; the card being read holds still. */
   .cloud-card .tweet { animation: cloud-drift 9s var(--drift) ease-in-out infinite alternate; }
@@ -455,13 +400,8 @@
   .will--2.is-advancing .will-field i { animation-delay: 1.7s; }
   .rite-current::before { animation: rite-mark .4s .25s cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes rite-mark { from { transform: scaleY(0); } }
-  .rite-stamp { animation: rite-stamp .3s .75s cubic-bezier(.3, 1.5, .55, 1) both; }
   .rite-chart--revealed .so-mask { animation: so-reveal .42s ease-out both; }
   @keyframes so-reveal { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes rite-stamp {
-    from { opacity: 0; transform: rotate(-9deg) scale(1.9); }
-    to { opacity: .9; transform: rotate(-9deg) scale(1); }
-  }
 }
 
 @media (max-aspect-ratio: 1/1) {
@@ -474,11 +414,6 @@
   .will-inquiry { margin-right: 0; }
   .rite-cloud { --focus-scale: 3; }
   .cloud-title { font-size: 2cqw; }
-  .rite-correction { width: 94%; padding-inline: 5vw; }
-  .rite-correction dl { font-size: clamp(14px, 3.6vw, 24px); }
-  .rite-correction dl div { padding-inline: .4em; }
-  .rite-correction dd { white-space: normal; }
-  .rite-stamp { top: 4%; right: 3%; font-size: clamp(14px, 4vw, 24px); }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .rite-order { font-size: min(2.2vw, 4.2vh); }

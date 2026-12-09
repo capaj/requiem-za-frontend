@@ -1,4 +1,4 @@
-13:42. „Náš agent hledal vchod. Jenže nejdřív musí vůbec najít dveře.“ Ukaž adresu. „Cloudflare na to letos pustil isitagentready.com. Je to Lighthouse pro agenty.“
+12:32. „Náš agent hledal vchod. Jenže nejdřív musí vůbec najít dveře.“ Ukaž adresu. „Cloudflare na to letos pustil isitagentready.com. Je to Lighthouse pro agenty.“
 
 „Lighthouse nás naučil hlídat výkon a přístupnost. Tohle projede robots.txt a sitemapu, jestli umíte poslat stránku jako Markdown, jaká máte pravidla pro AI boty, jestli máte MCP Server Card, Agent Skills a WebMCP. A dokonce, jestli u vás agent může zaplatit.“
 

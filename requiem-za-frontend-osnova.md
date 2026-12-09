@@ -1,12 +1,12 @@
 # Requiem za frontend — časovaná osnova (v3)
 
-Plánovaný čas 17:40, se smíchem a tichem kolem 19 minut. Večer je pořad rozloučení o třech částech. Nejdelší je vzpomínka, nejkratší posmrtný život.
+Plánovaný čas 15:50, se smíchem a tichem kolem 17 minut. Večer je pořad rozloučení o třech částech. Nejdelší je vzpomínka, nejkratší posmrtný život.
 
 | Část | Čas | Kapitoly | Otázka |
 |---|---|---|---|
 | I · Vzpomínka na zesnulého | 0:00–6:12 | 1–4 | Co nám frontend dal a co s ním umřelo? |
-| II · Čtení závěti | 6:12–14:34 | 5–7 | Kdo ho zdědí a jak se o dědice postarat? |
-| III · Posmrtný život | 14:34–17:40 | 8–9 | Budou ho lidi s Neuralinkem ještě potřebovat? |
+| II · Čtení závěti | 6:12–13:24 | 5–7 | Kdo ho zdědí a jak se o dědice postarat? |
+| III · Posmrtný život | 13:24–15:50 | 8 | Budou ho lidi s Neuralinkem ještě potřebovat? |
 
 Repliky jsou stejné jako v okně řečníka. Kdyby se rozešly, platí soubory v `notes/*.md`. V hranatých závorkách je všechno, co musí být tvoje a pravdivé.
 
@@ -20,8 +20,8 @@ Repliky jsou stejné jako v okně řečníka. Kdyby se rozešly, platí soubory 
 
 **II · Čtení závěti**
 
-4. Nic z toho se nestalo poprvé. Oráč mohl ukázat přes pole na fabriku. Náš traktor má fabriku taky, v San Franciscu. Kurz na traktoristu udělalo dvacet lidí a traktory byly tři. Z koně se stal koníček.
-5. Závěť: technický dluh pozůstalým, `node_modules` obci a všechny usecasy tomu, kdo se o ně postará. Jméno dědice zesnulý nevyplnil, pole nebylo required. Podle Dead Internet Theory to člověk nebude: boti loni udělali 53 % provozu webu. A to jméno chodilo třicet let v každé hlavičce. User-Agent.
+4. Nic z toho se nestalo poprvé. Oráč mohl ukázat přes pole na fabriku. Náš traktor má fabriku taky, v San Franciscu. Z koně se stal koníček.
+5. Závěť: technický dluh pozůstalým, `node_modules` obci a všechny usecasy tomu, kdo přijde. Jméno dědice zesnulý nevyplnil, pole nebylo required. Podle Dead Internet Theory to člověk nebude: boti loni udělali 53 % provozu webu. A to jméno chodilo třicet let v každé hlavičce. User-Agent.
 6. Dědic už sedí u stolu. Skoro polovina všeho, co lidi v PostHogu vytvoří nebo změní, jde přes MCP. Frontend nahrazuje frontend pro agenty.
 7. Kůň táhl pluh v postroji, anglicky harness. Agent taky potřebuje harness: co uvidí, co může udělat, kam se vrátí výsledek. Pro lidi jsme tomu patnáct let říkali frontend. Harness pro člověka musel lahodit oku. Harness pro agenta chce čistý Markdown, dobře navržené rozhraní a explicitní chybové hlášky. Popis nástroje je label a chyba nástroje je chybová hláška.
 8. Agent pozvánku neotevře, takže webová analytika hlásí nulu. Jeden řádek `instrument()` přidá každému nástroji povinný argument `context` a k tomu nástroj `send_feedback`. PostHog MCP Analytics pak má agentní dvojče session replay, error trackingu, heatmap i průzkumů.
@@ -32,13 +32,12 @@ Repliky jsou stejné jako v okně řečníka. Kdyby se rozešly, platí soubory 
 10. Agent udělá práci a člověk se na ni přijde podívat. Očima. Do PostHogu se tak za jeden týden vrátilo asi 40 000 lidí.
 11. Neuralink dostane z mozku ven jedenáct bitů za vteřinu, zhruba tolik co myš. Do mozku zatím neposlal nic, a to je ten mnohem těžší směr. Oko zvládne asi deset milionů. V jeho měřítku je Neuralink menší než pixel. A i Blindsight má do mozku posílat obraz z kamery nebo obrazovky. Takže i lidi s Neuralinkem budou koukat na pixely. Na naše divy.
 12. Příštích pět až deset let budeme s AI mluvit přes cokoliv, co nám svítí do očí. Širší dálnici do mozku jen tak nepostaví ani superinteligence. A ty pixely bude muset někdo navrhnout.
-13. Oprava hlášení: frontend nezemřel, pouze se stěhuje. Pro agenty na MCP server, pro lidi dva centimetry před oči. Místo bylo upřesněno.
 
 ## Oblouk večera
 
 - **Vzpomínka** odpoví, co umřelo: placená role lidského překladače z Figmy do kódu. Schopnost poznat, že je produkt nebo architektura špatně, neumřela. Jen ji už nikdo nezaplatí. Část končí ve tmě, jen ty a sál.
-- **Čtení závěti** odpoví, kdo to zdědí. Po traktoru a koni se přečte závěť s nevyplněným dědicem, Dead Internet Theory ho dohledá a jméno stálo celou dobu v hlavičce User-Agent: agenti přes MCP. Agent je jen jiný čtenář, takže se o něj staráme stejným řemeslem. Popis nástroje píšeme jako label a chybu jako chybovou hlášku. PostHog MCP Analytics nám dá uživatelský výzkum a isitagentready.com Lighthouse. Rozvrh na pondělí odpoví na otázku, na kterou dojel traktor.
-- **Posmrtný život** odpoví, jestli frontend potřebují i lidi. Agent udělá práci, ale podívat se na ni přijde člověk, a to očima. Neuralink je do mozku na nule, oko na deseti milionech. Frontend se proto stěhuje před oči a oprava hlášení to oznámí celé obci.
+- **Čtení závěti** odpoví, kdo to zdědí. Po traktoru a koni se přečte závěť s nevyplněným dědicem, Dead Internet Theory ho dohledá a jméno stálo celou dobu v hlavičce User-Agent: agenti přes MCP. Agent je jen jiný čtenář, takže se o něj staráme stejným řemeslem. Popis nástroje píšeme jako label a chybu jako chybovou hlášku. PostHog MCP Analytics nám dá uživatelský výzkum a isitagentready.com Lighthouse. Rozvrh na pondělí upřesní místo rekvalifikačního kurzu z úvodního hlášení.
+- **Posmrtný život** odpoví, jestli frontend potřebují i lidi. Agent udělá práci, ale podívat se na ni přijde člověk, a to očima. Neuralink je do mozku na nule, oko na deseti milionech. Frontend se proto stěhuje před oči.
 
 ## Osnova
 
@@ -49,7 +48,7 @@ Repliky jsou stejné jako v okně řečníka. Kdyby se rozešly, platí soubory 
 **Scéna.** Než začneš, svítí titul a pak pořad rozloučení: karta se třemi částmi večera, první část má červenou značku. Stejná karta otevře i druhou a třetí část, takže sál vždycky ví, kde je. Na rukávu můžeš mít černou pásku. S prvním slovem hlášení tma a osm vteřin znělky. Pak se rozsvítí parte. Jediná věta na něm, kterou nečteš nahlas: „Zemřel tiše, obklopen svými závislostmi.“ Mluvíš hlasem pána, který má ve středu službu na obecním úřadě.
 
 - „Je [skutečný den a datum] a posloucháte hlášení místního rozhlasu.“
-- „Vážení spoluobčané, s lítostí oznamujeme, že nás po dlouhé a těžké migraci navždy opustil frontend. Poslední rozloučení se koná dnes v [čas, místo]. Rekvalifikační kurz pro pozůstalé začíná v pondělí. Místo bude upřesněno.“ *(Větu o místě zdůrazni. Na konci večera ji opravíš.)*
+- „Vážení spoluobčané, s lítostí oznamujeme, že nás po dlouhé a těžké migraci navždy opustil frontend. Poslední rozloučení se koná dnes v [čas, místo]. Rekvalifikační kurz pro pozůstalé začíná v pondělí. Místo bude upřesněno.“ *(Větu o místě zdůrazni.)*
 
 Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watching…“).
 
@@ -87,12 +86,12 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - *(3:46 · Oblak)* „Kondolence chodí z celého světa.“
 - *(3:50 · Vyletí Bromley)* „Michael Bromley se ptá: Znáte ta videa, kde japonský truhlář trpělivě a pečlivě něco vyrábí? Budou jednou videa, kde se díváte, jak někdo trpělivě a pečlivě píše malý program?“
 - *(3:55 · Arcanist)* „Arcanist vzpomíná: Otevřít Stack Overflow. Najít člověka s přesně mým problémem. Nadšeně zkusit jeho řešení. Nefunguje. Trochu ho upravit. A když to konečně jede, připadat si jako génius. AI mi dává odpovědi. Stack Overflow mi dával cestu.“ 😂
-- *(4:00 · Tornhill)* „A Adam Tornhill píše, že psaní kódu zabíralo už před AI jen pět procent pracovního týdne. Tak proč nám tolik chybí? Asi proto, že agenti převzali nepoměrně zábavnou část.“ *(Jeho příspěvek pokračuje větou, že jemu samotnému psaní kódu vlastně nechybí. Hodí se do diskuse.)*
+- *(4:00 · Creemers)* „A Lou Creemers vzpomíná: Senior frontendista postavil za pět minut moderní stránku. Ve vanilla CSS. A ani přitom neotevřel prohlížeč. Pořád na to myslím.“ *(Nech to doznít a jdi rovnou na ruce.)*
 #### 4 · 4:04–6:12 · Smrt poslíčka z Figmy
 
 **a) Ruce (0:18)**
 
-- *(Zvedni vlastní ruku.)* „Kdo z vás letos otevřel Figmu a přepsal ji do kódu? … Kdo u toho řešil, že se to na mobilu rozpadá? … A kdo za to dostal zaplaceno? Děkuju. Patnáct let jsme nebyli jen programátoři. Byli jsme lidský překladače.“
+- *(Zvedni vlastní ruku.)* „Kdo z vás někdy otevřel Figmu a přepsal ji do kódu? … Kdo u toho řešil, že se to na mobilu rozpadá? … A kdo za to dostal zaplaceno? Děkuju. Patnáct let jsme nebyli jen programátoři. Byli jsme lidský překladače.“
 
 **b) Lidská inference kódu a zkratka (1:15)**
 
@@ -111,28 +110,17 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Jako člověk, který staví software, z toho mám radost. Jako člověk, který se tím živil, cítím ztrátu. Obojí je pravda a navzájem se to nevyruší. Zkoušel jsem to.“
 - „Kus naší práce bylo posouvání pixelů a přepisování Figmy. To ať si agent nechá. Jenže přesně v těch samých hodinách jsme se naučili poznat, kdy produkt drhne a kdy architektura spadne.“ *(Pauza.)* „Agent dneska přepíše celý frontend za víkend. Poznat, že je špatně, trvá pořád deset let. A těch deset let už nikdo nezaplatí.“
 
-### Část II · 6:12–14:34 · Čtení závěti
+### Část II · 6:12–13:24 · Čtení závěti
 
-#### 5 · 6:12–8:52 · Traktor
+#### 5 · 6:12–7:42 · Traktor
 
-**Scéna.** Pořad rozloučení se posune na druhou část. Pak pole, oráč s koněm, na obzoru tečka. Celou kapitolu se traktor blíží a dojede přesně na otázku.
+**Scéna.** Pořad rozloučení se posune na druhou část. Pak pole, oráč s koněm, na obzoru tečka. Celou kapitolu se traktor blíží přes pole.
 
 - *(Rozsviť a změň tón.)* „Po smuteční řeči přichází čtení závěti. Kdo to po zesnulém zdědí? Podívejme se, jak to dopadlo minule.“
 - „Nic z toho se nestalo poprvé. Jen se to poprvé stalo lidem s MacBookem.“
 - „Jsme v Brně, takže ten traktor má jméno. První tři Zetory odevzdala Zbrojovka v březnu 1946.“
 - „Oráč, kterému ten traktor vzal práci, měl jednu věc, kterou my nemáme. Mohl ukázat přes pole a říct si: v pondělí to zkusím tam. Ve fabrice, která ty traktory dělá.“ *(Krátká pauza.)* „Náš traktor má fabriku taky. V San Franciscu.“
 - Delší verze, před San Franciskem: „Mimochodem, Zetor letos v červenci oznámil, že po osmdesáti letech končí s výrobou traktorů v Brně a stěhuje ji do Indie. Oráčova adresa vydržela osmdesát let. Ta naše pětatřicet.“
-
-**Dvě fotky** (ilustrační, vytvořené pomocí AI)
-
-- „Představte si kurz pro traktoristy. Dvacet absolventů, řidičák dostali všichni.“ *(Prohlédni si skupinu s nimi.)* „Úspěšnost kurzu: sto procent.“
-- *(cvak, stejný záběr, zbyli tři lidé a mezi nimi prázdno. Pět vteřin ticha.)* „Traktory byly tři.“ „Dneska se ten kurz jmenuje AI pro vývojáře. Řidičák má každý v tomhle sále.“
-- *(Podle nálady.)* „Tu fotku mimochodem udělala AI. Dřív bych na ni potřeboval fotografa a dvacet komparzistů.“
-
-**Otázka**
-
-- „Všem, kdo mi říkají, že AI vytvoří nové profese, věřím, protože jsem od přírody optimista. Jen mám jednu praktickou otázku.“ *(Pauza, klik.)* „Fajn. Kam mám v pondělí přijít?“ *(Traktor dojede.)*
-- „Oráč dostal adresu. Já zatím jen pozvánku na webinář.“ 😂 „Do konce večera vám zkusím odpovědět. Ale nejdřív kůň.“
 
 **Kůň**
 
@@ -141,57 +129,59 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Dneska jich je zase přes sto tisíc. Ministerstvo zemědělství u nich jako využití uvádí rekreační ježdění a hobby. Z koně se stal koníček.“
 - [TVOJE A PRAVDIVÉ. Něco, co jsi nedávno napsal ručně jen pro radost. Pracovní verze: „V sobotu jsem si ručně napsal animaci v CSS. Čtyři hodiny, bez agenta, nejhezčí odpoledne za půl roku. Vyfakturovat by to nešlo.“] „Mám koníčka.“
 
-#### 6 · 8:52–11:52 · Postroj pro dědice
+#### 6 · 7:42–10:42 · Postroj pro dědice
 
-**8:52 · Závěť.** List ze stejného spisu jako pořad rozloučení: „Poslední vůle“, preambule „Já, Frontend, při plném vědomí a obklopen svými závislostmi, odkazuji:“ a tři body. Technický dluh pozůstalým, rovným dílem. Složku `node_modules` obci. Všechny své usecasy tomu, kdo se o ně postará. Pod třetím bodem je formulářové pole „Jméno dědice“ a v něm jen bliká kurzor. Dole podpis „Frontend, v. r.“
+**7:42 · Závěť.** List ze stejného spisu jako pořad rozloučení: „Poslední vůle“, preambule „Já, Frontend, při plném vědomí a obklopen svými závislostmi, odkazuji:“ a tři body. Technický dluh pozůstalým, rovným dílem. Složku `node_modules` obci. Všechny své usecasy tomu, kdo přijde. Pod třetím bodem zůstává prázdné místo. Dole podpis „Frontend, v. r.“
 
 - *(Úředním hlasem notáře, čti z plátna.)* „Tolik minule. Teď závěť našeho zesnulého.“
 - „Já, Frontend, při plném vědomí a obklopen svými závislostmi, odkazuji. Za prvé. Technický dluh pozůstalým, rovným dílem.“ *(Zvedni oči do sálu.)* „To jste vy. Upřímnou soustrast.“ 😂
 - „Za druhé. Složku node_modules obci. Odvoz si obec zajistí sama.“
-- „Za třetí. Všechny své usecasy tomu, kdo se o ně postará.“ *(Ukaž na prázdné pole.)* „Jméno dědice chybí. To pole nebylo required.“ 😂
+- „Za třetí. Všechny své usecasy tomu, kdo přijde.“ *(Ukaž na prázdné místo pod třetím bodem.)* „Jméno dědice chybí. To pole nebylo required.“ 😂
 - *(Zase vlastním hlasem.)* „Takže dědice musíme dohledat.“
 
-**9:14 · Šetření o dědici.** Stejná závěť. Vedle prázdného pole přibude úřední záznam: „Šetření o dědici · Dead Internet Theory“ a pruh provozu webu v roce 2025, boti 53 %, lidé 47 %.
+**8:04 · Šetření o dědici.** Stejná závěť. Vedle třetího bodu přibude úřední záznam: „Šetření o dědici · Dead Internet Theory“ a pruh provozu webu v roce 2025, boti 53 %, lidé 47 %.
 
 - „Notář má na hledání dědiců jednu teorii. Dead Internet Theory. Že internet je po smrti už dávno a za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
 - *(Ukaž na pruh.)* „Bývala to konspirace. Loni už boti udělali třiapadesát procent provozu na webu. Lidi jsou v menšině.“ *(Pauza.)* „A hlavní uživatelé našich webů a API už nebudou lidi. Budou to agenti.“
 - Volitelně: „Sam Altman loni v září napsal, že tu teorii nikdy nebral vážně, ale že účtů, který řídí LLM, je teď fakt hodně. Od člověka, kterej je vyrábí, je to skoro přiznání.“ 😂
 
-**9:34 · Jméno dědice.** Do pole se písmeno po písmenu dopíše `User-Agent`. „Agent“ je červeně.
+**8:24 · Jméno dědice.** Pod třetím bodem se objeví formulářové pole „Jméno dědice“ a písmeno po písmenu se do něj dopíše `User-Agent`. „Agent“ je červeně.
 
 - „Zesnulý to jméno ostatně znal celou dobu. Třicet let mu chodilo v každý hlavičce. User-Agent.“ 😂
 - „Tak specifikace HTTP říká klientovi, kterej posílá request. Jako příklad uvádí prohlížeče, editory a roboty. Už v šestadevadesátým. Jen jsme vždycky čekali, že za tím agentem sedí člověk.“
 
-**9:46 · Dědic na návštěvě.** Dvousloupcový řez. Vlevo okno prohlížeče s vyladěnou stránkou pozvánky na dnešní sraz: adresa `sraz.brno/pozvanka` s červeným štítkem `0 návštěv`, stejná kartička jako později u „Komu má lahodit?“, pod ní Janina věta „Hlavní vchod je zamčený. Zezadu přes dvůr.“ a cookie lišta. Vpravo tmavý panel Tomášova agenta ze šaliny: dotaz na sraz, náraz na `cookie-wall` a 412 `<div>`, žádný MCP server, výsledek „Adresa je Dvorní 3. Kudy dovnitř jsem nenašel.“
+**8:36 · Dědic na návštěvě.** Dvousloupcový řez. Vlevo okno prohlížeče s vyladěnou stránkou pozvánky na dnešní sraz: adresa `sraz.brno/pozvanka` s červeným štítkem `0 návštěv`, stejná kartička jako později u „Komu má lahodit?“, pod ní Janina věta „Hlavní vchod je zamčený. Zezadu přes dvůr.“ a cookie lišta. Vpravo tmavý panel Claude bota: dotaz na sraz, náraz na `cookie-wall` a 412 `<div>`, žádný MCP server, výsledek „Je to Boldhalle, Zábrdovická 25/2. Kudy dovnitř jsem nenašel.“
 
 - „A takhle vypadá, když dědic přijde na návštěvu. Pozvánka na dnešní sraz. Jana na ni napsala, kudy dovnitř.“ *(Ukaž vlevo.)* „Ladili jsme ji dva týdny. Neotevřel ji nikdo.“
-- *(Ukaž vpravo.)* „Tomáš se totiž ze šaliny zeptal svýho agenta a na stránku přišel on. Nezajímal ho layout, animace ani typografie. Narazil na cookie lištu a změť divů — a Tomáš skončil u zamčenýho vchodu.“
+- *(Ukaž vpravo.)* „Na stránku totiž přišel Claude bot. Někdo se ho ze šaliny zeptal, kudy na sraz. Nezajímal ho layout, animace ani typografie. Narazil na cookie lištu a změť divů — a ten, kdo se ptal, skončil u zamčenýho vchodu.“
 - „Dědic přišel. Jen jsme mu na to nic nepřipravili.“
 
-**10:02 · Dědic už sedí u stolu.** Obří červená ½, nad ní „skoro“, vedle citát z blogu PostHogu.
+**8:52 · Dědic už sedí u stolu.** Obří červená ½, nad ní „skoro“, vedle citát z blogu PostHogu.
 
 - „Zní to jako vtip o budoucnosti. Jenže dědic už sedí u stolu.“ *(Ukaž na zlomek.)* „PostHog v listopadu napsal, že skoro polovina všeho, co lidi v jejich produktu vytvoří nebo změní, už jde přes MCP. Ne přes jejich krásný UI. Přes MCP. A oni to ještě podporujou.“
 - „Kdo by MCP neznal: je to protokol, přes kterej agent zjistí, jaký nástroje máte, a zavolá je. Takže co nahrazuje frontend? Frontend pro agenty.“
 
-**10:24 · Harness.** Tabulka se třemi řádky. Nejdřív svítí jen sloupec Agent s názvy z protokolu MCP. Klikem přibude sloupec Člověk.
+**9:14 · Harness.** Tabulka se třemi řádky. Nejdřív svítí jen sloupec Člověk a fotka Nicole Stenger v brýlích pro VR. Klikem (9:44) přibude sloupec Agent s názvy z protokolu MCP.
 
-| | Agent | Člověk |
+| | Člověk | Agent |
 |---|---|---|
-| Co uvidí | kontext, `tools/list`, `description` | obrazovka, `<label>`, `placeholder` |
-| Co může udělat | `tools/call`, `inputSchema` | `<button>`, `<form>`, `disabled` |
-| Kam se vrátí výsledek | tool result, `structuredContent` | toast, chybová hláška, empty state |
+| Co uvidí | obrazovka, `<label>`, `placeholder` | `context`, `tools/list`, `description` |
+| Co může udělat | `<button>`, `<form>`, `disabled` | `tools/call`, `inputSchema` |
+| Kam se vrátí výsledek | toast, chybová hláška, empty state | tool result, `structuredContent` |
 
 - „Vzpomínáte na koně? Táhl pluh v postroji. Anglicky se postroji říká harness. A přesně tak se dneska jmenuje celej obor kolem agentů. Harness engineering.“
 - „Model je chytrej, ale sám nic nevidí a na nic nedosáhne. Harness je všechno kolem něj. Co uvidí. Co může udělat. A kam se vrátí výsledek.“
-- *(Klik.)* „Co uvidí. Obrazovka, label, placeholder. Co může udělat. Tlačítko, formulář, a když nemůže, tak disabled. Kam se vrátí výsledek. Toast, chybová hláška, empty state.“
-- „Tohle jsme dělali patnáct let. Jen pro jinou inteligenci. Frontend je harness pro lidskou inteligenci.“
+- *(Jen sloupec Člověk.)* „U lidí to známe. Co uvidí. Obrazovka, label, placeholder. Co může udělat. Tlačítko, formulář, a když nemůže, tak disabled. Kam se vrátí výsledek. Toast, chybová hláška, empty state.“
+- „Tohle jsme dělali patnáct let. Frontend je harness pro lidskou inteligenci.“
+- *(Klik, přibude sloupec Agent.)* „A agent potřebuje přesně to samý, jen se to jmenuje jinak. Co uvidí: context, tools/list, description. Co může udělat: tools/call podle inputSchema. A výsledek se mu vrátí jako tool result.“
+- „Je to pořád naše řemeslo. Jen pro jinou inteligenci.“
 
-**11:07 · Komu má lahodit?** Jedna pozvánka ve dvou postrojích. Vlevo „Dřív · harness pro člověka · UI“: vyleštěná kartička s přechodem, sluncem a svítícím tlačítkem, pod ní „Vyžadoval: lahodit oku“. Vpravo „Dnes · harness pro agenta“: tatáž pozvánka jako zdroják v Markdownu, pod ním „Vyžaduje: čistý Markdown, dobře navržené rozhraní, explicitní chybové hlášky“.
+**9:57 · Komu má lahodit?** Jedna pozvánka ve dvou postrojích. Vlevo „Dřív · harness pro člověka · UI“: vyleštěná kartička s přechodem, sluncem a svítícím tlačítkem, pod ní „Vyžadoval: lahodit oku“. Vpravo „Dnes · harness pro agenta“: tatáž pozvánka jako zdroják v Markdownu, pod ním „Vyžaduje: čistý Markdown, dobře navržené rozhraní, explicitní chybové hlášky“.
 
 - „Jen se změnilo, komu ten postroj musí lahodit.“ *(Ukaž vlevo.)* „Harness pro člověka, naše UI, musel lahodit oku. Layout, typografie, animace. Patnáct let jsme leštili pixely.“
 - *(Ukaž vpravo.)* „Agent oči nemá. Jeho harness chce tři jiný věci. Čistě napsanej Markdown. Dobře navržený interfacy. A explicitní chybový hlášky.“ *(Pauza.)* „Je to stejná pozvánka. Jen bez těch čtyř set dvanácti divů.“ 😂
 
-**11:27 · Popis nástroje je label.** Dvě karty nástroje `get_meetup`, jak je agent přečte v `tools/list`. Kód se nemění, jen texty.
+**10:17 · Popis nástroje je label.** Dvě karty nástroje `get_meetup`, jak je agent přečte v `tools/list`. Kód se nemění, jen texty.
 
 | | Před | Po |
 |---|---|---|
@@ -201,25 +191,25 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Jak vypadá dobrej harness v praxi? Úplně jako dobrej formulář.“ *(Ukaž vlevo.)* „Tohle je label, kterej jen řekne, jak se pole jmenuje. A chybová hláška ‚Nenalezeno‘. Agent pak hádá, stejně jako člověk.“
 - *(Ukaž vpravo.)* „Dobrej popis řekne, kdy mě použít. A dobrá chyba řekne, co dál. Přesně to, co jste patnáct let psali pod formuláře.“
 
-#### 7 · 11:52–14:34 · Uživatelský výzkum pro agenty
+#### 7 · 10:42–13:24 · Uživatelský výzkum pro agenty
 
-**11:52 · Jeden řádek na serveru.** Vlevo nula zobrazení pozvánky, zůstane tam přes všechny tři obrazy. Vpravo `instrument(server, posthog, { collectFeedback: true })` a pod ním, co ten řádek změnil v `tools/list`: nástroj `get_meetup` dostal povinný argument `context` a přibyl nástroj `send_feedback`.
+**10:42 · Jeden řádek na serveru.** Vlevo nula zobrazení pozvánky, zůstane tam přes všechny tři obrazy. Vpravo `instrument(server, posthog, { collectFeedback: true })` a pod ním, co ten řádek změnil v `tools/list`: nástroj `get_meetup` dostal povinný argument `context` a přibyl nástroj `send_feedback`.
 
-- „A jak poznáte, jestli ten label funguje? U lidí jste to měřili. Příště Tomáš pošle pro návod svýho agenta. Ten se přes MCP zeptá rovnou našeho serveru a pozvánku vůbec neotevře. Podle webový analytiky byl v Brně klidnej večer.“
+- „A jak poznáte, jestli ten label funguje? U lidí jste to měřili. Příště pro návod rovnou pošle svýho agenta. Ten se přes MCP zeptá rovnou našeho serveru a pozvánku vůbec neotevře. Podle webový analytiky byl v Brně klidnej večer.“
 - „Měřit se to dá až na serveru. PostHog na to má SDK a je to jeden řádek. Ten řádek ale změní, co agent uvidí v tools/list. Každýmu nástroji přibude povinnej argument context. Agent do něj musí napsat, proč volá. A přibude nástroj send_feedback.“
 
-**12:20 · Záměr agenta.** Skutečná událost `$mcp_tool_call` z lokálního běhu, řádek po řádku. Zvýrazněný je `$mcp_intent`.
+**11:10 · Záměr agenta.** Skutečná událost `$mcp_tool_call` z lokálního běhu, řádek po řádku. Zvýrazněný je `$mcp_intent`.
 
 - „Tohle zapsalo SDK. Klienta jsem si pro pódium naskriptoval sám, model by mi tu improvizoval. Událost je ale tak, jak ji SDK zachytilo.“
 - „Nástroj get_meetup. Žádná chyba. Jedna milisekunda. Správná adresa. Podle všech čísel úspěch.“
-- „A jeden řádek, kterej web nikdy neměl. Záměr. Na webu jsme ho hádali z kliků. Tady ho návštěvník napsal sám, protože ho o to požádalo schéma. Hledal vchod. Dostal adresu. Tu už Tomáš měl.“
+- „A jeden řádek, kterej web nikdy neměl. Záměr. Na webu jsme ho hádali z kliků. Tady ho návštěvník napsal sám, protože ho o to požádalo schéma. Hledal vchod. Dostal adresu. Tu už měl.“
 
-**12:48 · Co agentovi chybělo.** Událost `$mcp_feedback` typu `missing_capability` a pod ní odpověď `get_meetup` po opravě, s přidaným polem `entrance_note`.
+**11:38 · Co agentovi chybělo.** Událost `$mcp_feedback` typu `missing_capability` a pod ní odpověď `get_meetup` po opravě, s přidaným polem `entrance_note`.
 
 - „Přes send_feedback agent napsal, co mu chybělo. Typ missing_capability a jedna věta.“ *(Počkej, až si přečtou otázku.)* „Je to uživatelský testování, na který účastník přišel sám.“
 - „Oprava je jedno pole v odpovědi. Jedna věta od Jany. Dveře pořád otvírá člověk. Agent teď aspoň ví, na kterej zvonek zazvonit.“ *(Ukaž na nulu.)* „Na webu mi návštěva nepřibyla. Tu nulu si zapamatujte. Budete ji vídat čím dál častěji.“
 
-**13:15 · PostHog MCP Analytics.** Vlevo co znáte z webové analytiky, vpravo záložky webové aplikace MCP Analytics. Levý sloupec je přirovnání, ne funkce MCP Analytics.
+**12:05 · PostHog MCP Analytics.** Vlevo co znáte z webové analytiky, vpravo záložky webové aplikace MCP Analytics. Levý sloupec je přirovnání, ne funkce MCP Analytics.
 
 | Web · lidé | MCP · agenti |
 |---|---|
@@ -231,7 +221,7 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - „Kolem toho má PostHog celou aplikaci. A skoro všechno, co znáte z webový analytiky, tam má agentní dvojče.“ *(Ukazuj po řádcích.)*
 - „Session replay se tu jmenuje Sessions. Otevřete jednoho agenta a čtete jeho cestu po nástrojích, se záměrem u každýho kroku. Místo error trackingu je Tool quality: chybovost, latence a jak který nástroj selhává. Z heatmap jsme hádali, co lidi chtěli. Tady to agent napíše sám a Intent clustering to seskupí do témat. A místo průzkumů jsou Missing capabilities. Co agenti chtěli a nedostali. Je to jedinej uživatel, kterej ten dotazník opravdu vyplní.“
 
-**13:42 · isitagentready.com.** Vlevo karta jako report z Lighthouse s pěti kategoriemi podle webu, bez skóre. Vpravo číslo „< 15“ z Cloudflare Radaru a pod ním QR kód na https://isitagentready.com/, ať si to sál může pustit hned.
+**12:32 · isitagentready.com.** Vlevo karta jako report z Lighthouse s pěti kategoriemi podle webu, bez skóre. Vpravo číslo „< 15“ z Cloudflare Radaru a pod ním QR kód na https://isitagentready.com/, ať si to sál může pustit hned.
 
 | Kategorie | Co kontroluje |
 |---|---|
@@ -246,48 +236,41 @@ Převzato od Fireshipa: úvod The Code Report („It is [datum] and you're watch
 - *(Ukaž na číslo.)* „Mezi dvěma sty tisíci nejnavštěvovanějších domén měly na jaře MCP Server Card nebo API Catalog dohromady méně než patnáct webů. Kdo to v pondělí nasadí, je mezi patnácti nejlepšími na světě. Tak snadno jste se do žádnýho žebříčku ještě nedostali.“
 - [TVOJE A PRAVDIVÉ. Pusť před přednáškou sken na web srazu nebo na svůj projekt a řekni výsledek jednou větou.]
 
-**14:09 · Pondělí.** Rozvrh s pěti prázdnými políčky a pod ním „Schéma je formulář. Popis je label. Odpověď je obrazovka.“
+**12:59 · Pondělí.** Rozvrh s pěti prázdnými políčky a pod ním „Schéma je formulář. Popis je label. Odpověď je obrazovka.“
 
 - „Takže kam v pondělí? Tady je rozvrh.“ *(Svižně.)* „Pusťte isitagentready na svůj web. Dejte agentům MCP server, nebo aspoň WebMCP. Popis nástroje pište jako label. Jeden řádek instrument() a čtěte, proč agenti volají. A zapněte send_feedback, ať víte, co jim chybí.“
-- „Schéma je formulář. Popis nástroje je label. Odpověď je obrazovka. Je to naše řemeslo, jen pro jinýho čtenáře. Jestli tu adresu na pondělí někdo najde, sázím spíš na vás než na autory webinářů.“
+- „Schéma je formulář. Popis nástroje je label. Odpověď je obrazovka. Je to naše řemeslo, jen pro jinýho čtenáře. Jestli tu adresu na pondělí někdo najde, sázím na vás.“
 
-### Část III · 14:34–17:40 · Posmrtný život
+### Část III · 13:24–15:50 · Posmrtný život
 
-#### 8 · 14:34–17:00 · Kabel do mozku
+#### 8 · 13:24–15:50 · Kabel do mozku
 
 **Scéna.** Pořad rozloučení se posune na poslední část. Pak jedno číslo, jeden graf, který se v půlce změní, a jedny brýle. Je to myšlenkový experiment, ne přednáška z neurověd. Drž tempo a nech čísla mluvit.
 
 - *(Pořad rozloučení.)* „Třetí část je nejkratší. Posmrtný život.“ *(Pauza.)* „Agenti dostanou MCP server. Ale co lidi? Potřebujou ještě vůbec frontend? Je to jen myšlenkovej experiment, takže se nebojte, nebude se zkoušet.“
 
-**14:44 · Asi 40 000.** Stejný typ obrazu jako ½ ve druhé části.
+**13:34 · Asi 40 000.** Stejný typ obrazu jako ½ ve druhé části.
 
 - „Pamatujete tu nulu z webový analytiky? Tady je druhá strana. PostHog napsal, že za jeden listopadovej tejden se asi čtyřicet tisíc lidí do hodiny po volání MCP vrátilo do jejich webový aplikace. Nejvíc rovnou na dashboard.“ *(Ukaž na číslo.)* „Agent udělal práci a člověk se na ni přišel podívat.“ *(Pauza.)* „Očima.“
 
-**15:04 · Neuralink.** Titulek je typický tweet: „S Neuralinkem nebudou lidi frontend potřebovat.“ Graf má jedno lineární měřítko, celá šířka je 12 bit/s. Horní řádek: Neuralink z mozku ven, 11 bit/s, pod pruhem závorka „myš 8–10“. Druhý řádek: Neuralink do mozku, 0, zatím nikomu. Řádek oka je zatím skrytý. Dole, jak má fungovat Blindsight: obraz z kamery nebo obrazovky → pixely → impulsy do zrakové kůry → a zase koukáte na `<div>`. Pod tím Muskova věta o Atari grafice v anglickém originále.
+**13:54 · Neuralink.** Titulek je typický tweet: „S Neuralinkem nebudou lidi frontend potřebovat.“ Graf má jedno lineární měřítko, celá šířka je 12 bit/s. Horní řádek: Neuralink z mozku ven, 11 bit/s, pod pruhem závorka „myš 8–10“. Druhý řádek: Neuralink do mozku, 0, zatím nikomu. Řádek oka je zatím skrytý. Dole, jak má fungovat Blindsight: obraz z kamery nebo obrazovky → pixely → impulsy do zrakové kůry → a zase koukáte na `<div>`. Pod tím Muskova věta o Atari grafice v anglickém originále.
 
 - *(Přečti titulek s despektem.)* „Jenže na Twitteru se každej tejden někdo dočte, že s Neuralinkem ani ty oči potřebovat nebudeme. Prostě nám to nahrajou rovnou do hlavy. Tak si to spočítejme.“
 - „Z mozku ven má Neuralink skutečný výsledky. Ochrnutí lidi ovládají počítač myšlenkou a rekord je jedenáct bitů za vteřinu. Pro člověka, kterej nemůže hýbat rukama, je to zázrak. Pro vás je to myš. Zdravej člověk s myší dá osm až deset.“
 - „A do mozku? Firma je tu deset let a zatím neposlala jedinej obraz do hlavy jedinýmu člověku. A to je ten mnohem těžší směr. Číst z mozku je jako poslouchat dav na náměstí Svobody. Psát do mozku je jako chtít, aby ten dav na povel zazpíval Pásla ovečky. Celou a čistě.“ 😂 „Musk slíbil, že až to přijde, bude to zpočátku jako grafika Atari.“
 - *(Ukaž dolní řádek.)* „A podívejte se, jak to má fungovat. Kamera, nebo rovnou obrazovka, udělá obrázek. Ten se převede na impulsy pro elektrody ve zrakový kůře. Takže i člověk s Neuralinkem v hlavě se bude dívat na pixely. Na naše divy.“ *(Pauza.)* „Frontend s Neuralinkem nezmizí. Jen se vrátí do roku 1977.“
 
-**15:57 · Oko.** Přibude řádek Oko, 10 000 000 bit/s. Osa se plynule rozšíří z 12 na 10 000 000 bit/s a každý snímek animace zůstává v měřítku. Pruh Neuralinku se scvrkne pod jeden pixel, závorka myši zmizí a zelený pruh oka vyplní celou šířku.
+**14:47 · Oko.** Přibude řádek Oko, 10 000 000 bit/s. Osa se plynule rozšíří z 12 na 10 000 000 bit/s a každý snímek animace zůstává v měřítku. Pruh Neuralinku se scvrkne pod jeden pixel, závorka myši zmizí a zelený pruh oka vyplní celou šířku.
 
 - „A tohle je oko. Asi milion vláken zrakovýho nervu, zhruba deset milionů bitů za vteřinu. Je to nakreslený v měřítku.“ *(Počkej, až Neuralink zmizí.)* „Neuralink tam pořád je. Jen je menší než jeden pixel. I ten průhlednej GIF jeden krát jeden by byl moc velkej.“
 - „Nejširší kabel do mozku už máte. Je předinstalovanej, nabíjí se sám a dostali jste ho zadarmo.“
 - Volitelně: „Dva neurovědci z Caltechu spočítali, že navenek se člověk projevuje rychlostí asi deset bitů za sekundu, ať mluví, píše, nebo hraje. A v časopise Neuron napsali: Místo svazku elektrod Neuralinku by Musk mohl prostě použít telefon.“
 
-**16:22 · Pixely do očí.** Vlevo zkrácený Zuckerbergův citát v anglickém originále a tvůj tip „5–10 let“. Vpravo brýle na stole. Na vnitřní straně pravého skla svítí „Přes dvůr. Zvonek SÁL.“
+**15:12 · Pixely do očí.** Vlevo zkrácený Zuckerbergův citát v anglickém originále a tvůj tip „5–10 let“. Vpravo brýle na stole. Na vnitřní straně pravého skla svítí „Přes dvůr. Zvonek SÁL.“
 
 - „Zuckerberg si vsadil jinak. Ne do lebky, ale před oči.“ *(Ukaž citát.)* „V létě 2025 napsal, že brýle, které vidí, co vidíme my, a slyší, co slyšíme my, se stanou našimi hlavními počítači. Brýle s displejem už prodává. A ovládají se náramkem, kterej čte svaly v zápěstí. Bez vrtačky.“
 - *(Ukaž na sklo.)* „A podívejte, co v nich svítí. Přes dvůr, zvonek SÁL. Agent to zjistil přes MCP, člověk to uvidí očima.“
 - „Myslím, že má pravdu. Příštích pět až deset let budeme s AI mluvit přes cokoliv, co nám svítí do očí. Brýle, headset, obyčejnej telefon. I kdyby zítra přišla superinteligence, širší dálnici do mozku než oko jen tak nepostaví. Evoluce na ní pracovala pár set milionů let. A ty pixely bude muset někdo navrhnout.“ *(Podívej se do sálu.)*
-
-#### 9 · 17:00–17:40 · Oprava hlášení
-
-**Scéna.** Tma a znělka podruhé. Rozsvítí se parte ze začátku s červeným razítkem Oprava. Rok 2026 je přeškrtnutý a pod jménem stojí „Nezemřel. Stěhuje se.“ Pod tím dvě kolonky, pro agenty MCP server a pro lidi 2 cm před očima, a úplně dole „Místo bylo upřesněno.“ Ty zase hlasem z obecního úřadu.
-
-- „Vážení spoluobčané, opravujeme hlášení ze začátku večera. Frontend nezemřel. Pouze se stěhuje. Pro agenty na MCP server. Pro lidi dva centimetry před oči.“
-- „Rekvalifikační kurz pro pozůstalé začíná v pondělí. Místo bylo upřesněno.“ *(Pauza.)* „Kar se přesto koná, hned teď u baru. Konec hlášení.“
 
 Poslední obraz nech svítit i po konci.
 
@@ -295,21 +278,15 @@ Poslední obraz nech svítit i po konci.
 
 | Motiv | Poprvé | Znovu |
 |---|---|---|
-| Místo bude upřesněno | úřední fráze v hlášení (kap. 1) | „Místo bylo upřesněno.“ v opravě (kap. 9) |
-| Znělka a hlas z obecního úřadu | otevírá večer (kap. 1) | otevírá opravu (kap. 9) |
-| Parte | Frontend, 1991–2026 (kap. 1) | stejné parte s razítkem a přeškrtnutým rokem (kap. 9) |
+| Místo bude upřesněno | rekvalifikační kurz v pondělí, úřední fráze v hlášení (kap. 1) | rozvrh na pondělí (kap. 7) |
 | Pořad rozloučení | program před začátkem (kap. 1) | stejná karta otevírá druhou a třetí část (kap. 5 a 8) |
 | Průhledný GIF 1 × 1 | prázdné plátno, pak z něj staví tabulky (kap. 2) | Neuralink je v měřítku oka menší než ten pixel (kap. 8) |
-| Pivo | po pohřbu IE6 šli řemeslníci na pivo (kap. 2) | kar se koná u baru (kap. 9) |
-| Cvak | vynechání frontendu ze štafety (kap. 4) | spoušť u fotek (kap. 5) |
 | Závislosti | „obklopen svými závislostmi“ na parte (kap. 1), `node_modules` v životopisu (kap. 2) | preambule závěti a `node_modules` odkázané obci (kap. 6) |
 | Technický dluh | jediná položka pozůstalosti (kap. 2) | první bod závěti, dědí ho sál (kap. 6) |
-| Obec | hlášení místního rozhlasu (kap. 1) | dědí `node_modules` (kap. 6), oprava hlášení (kap. 9) |
+| Obec | hlášení místního rozhlasu (kap. 1) | dědí `node_modules` (kap. 6) |
 | Layout, typografie, animace | dědice na návštěvě nezajímaly (kap. 6) | čemu musel lahodit harness pro člověka (kap. 6) |
 | 412 divů | co agent našel místo vchodu (kap. 6) | stejná pozvánka v Markdownu, bez nich (kap. 6) |
 | Kůň | z koně se stal koníček (kap. 5) | postroj, anglicky harness (kap. 6) |
-| Kam mám v pondělí přijít? | traktor dojede přesně na otázku (kap. 5) | rozvrh Pondělí (kap. 7) a „Místo bylo upřesněno.“ (kap. 9) |
-| Webinář | co jsi dostal místo adresy (kap. 5) | na koho nesázíš (kap. 7) |
 | Přes dvůr | Janina věta na pozvánce (kap. 6) | „Přes dvůr. Zvonek SÁL.“ na skle brýlí (kap. 8) |
 | Nula | stránka bez diváka (kap. 6) a 0 v analytice (kap. 7) | 40 000 lidí se přišlo podívat očima (kap. 8) |
 
@@ -368,23 +345,23 @@ Koníček a postroj se neškrtají. Koníček říká, že řemeslo nezmizí, je
 
 ## Na 15 minut
 
-Volitelné repliky (Zetor a Indie, nádraží, fotka od AI, telefon místo elektrod) v plánu nejsou. Při kratší verzi je prostě neříkej. Pak škrtej v tomhle pořadí:
+Volitelné repliky (Zetor a Indie, nádraží, telefon místo elektrod) v plánu nejsou. Při kratší verzi je prostě neříkej. Pak škrtej v tomhle pořadí:
 
 | Škrt | Ušetří |
 |---|---|
 | Věnec po IE6 (kap. 2) | 0:20 |
 | Z kondolencí přečti jen Stack Overflow (kap. 3) | 0:15 |
-| První dva obrazy s PostHogem zkrať na „Jeden řádek SDK a agent musí napsat, proč volá. Hledal vchod. Dostal adresu. Tu už Tomáš měl.“ (kap. 7) | 0:30 |
+| První dva obrazy s PostHogem zkrať na „Jeden řádek SDK a agent musí napsat, proč volá. Hledal vchod. Dostal adresu. Tu už měl.“ (kap. 7) | 0:30 |
 | U MCP Analytics přečti jen Sessions a Missing capabilities (kap. 7) | 0:10 |
 | U isitagentready.com vynech výčet kontrol, nech číslo a žebříček (kap. 7) | 0:10 |
 | 40 000 (kap. 8), z pořadu rozloučení rovnou na Neuralink | 0:20 |
 | Šetření o dědici zkrať na „Podle Dead Internet Theory to člověk nebude. Loni už boti udělali víc než půlku provozu webu.“ a jméno v poli nekomentuj (kap. 6) | 0:30 |
 | Komu má lahodit přeskoč a řekni to jednou větou už u tabulky harnessu: „Lidem musel lahodit oku. Agent chce čistej Markdown, dobrý interfacy a explicitní chyby.“ (kap. 6) | 0:15 |
-| **Celkem** | **2:30, plán kolem 15:10** |
+| **Celkem** | **2:30, plán kolem 13:20** |
 
-Na tvrdých patnáct minut vynech ještě výčet hypoték pod štafetou (0:25) a kartu Před a Po (0:25), protože tabulka harnessu říká totéž. Plán pak vyjde kolem 14:20. Ke čtrnácté minutě se dostaneš, když u Blindsightu vynecháš rok 1977 a řekneš jen „I s Neuralinkem budou lidi koukat na divy.“
+Na tvrdých patnáct minut vynech ještě výčet hypoték pod štafetou (0:25) a kartu Před a Po (0:25), protože tabulka harnessu říká totéž. Plán pak vyjde kolem 12:30. Ještě kratší to bude, když u Blindsightu vynecháš rok 1977 a řekneš jen „I s Neuralinkem budou lidi koukat na divy.“
 
-Neškrtej tři karty pořadu rozloučení, tabulku harnessu, MCP Analytics, graf s okem, brýle a opravu hlášení. Nesou strukturu i pointu.
+Neškrtej tři karty pořadu rozloučení, tabulku harnessu, MCP Analytics, graf s okem a brýle. Nesou strukturu i pointu.
 
 ## Zdroje
 

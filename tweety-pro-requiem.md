@@ -33,13 +33,13 @@ Michael Bromley vzpomíná, jak se vývojáři dokázali pohádat kvůli `map` v
 
 ## Další hlasy v oblaku kondolencí
 
-Všechny jsou na slidu Kondolence jako oblak. Z oblaku pak vyletí jen tři: Bromley (1), Arcanist (2) a Tornhill (6).
+Všechny jsou na slidu Kondolence jako oblak. Z oblaku pak vyletí jen tři: Bromley (1), Arcanist (2) a Creemers (25).
 
 21. **Archie Sengupta (@archiexzzz)** ztratil smysl. Nic už není těžké. Dřív ho bavilo psát kód ručně a ponocovat kvůli jedné hloupé chybě. [Tweet na X](https://x.com/archiexzzz/status/2026714729381757019)
 22. **Andrej Karpathy (@karpathy)** píše, že se programování za poslední dva měsíce změnilo skokem, ne postupně. Agenti podle něj před prosincem v podstatě nefungovali. [Tweet na X](https://x.com/karpathy/status/2026731645169185220)
 23. **Mischa van den Burg (@mischavdburg)**: Kódování je mrtvé, softwarové inženýrství žije. Když Karpathy přejde za dva týdny na 80 % agentů, není cesty zpět. RIP coding. [Tweet na X](https://x.com/mischavdburg/status/2016040188405842141)
 24. **skcd (@skcd42)** připomíná, že jsme se hádali o taby a mezery a o pořadí importů. Teď, když kód píše model, musí péče o práci najít jiné místo. [Tweet na X](https://x.com/skcd42/status/2065296769072976321)
-25. **Lou Creemers (@lovelacecoding)** jednou viděla seniorního frontendistu postavit moderní stránku ve vanilla CSS za pět minut, aniž by otevřel prohlížeč. Pořád na to myslí. [Tweet na X](https://x.com/lovelacecoding/status/2006129888541946237)
+25. **Lou Creemers (@lovelacecoding)** pořád myslí na seniorního frontendistu, který za pět minut postavil moderní stránku ve vanilla CSS, aniž by otevřel prohlížeč. [Tweet na X](https://x.com/lovelacecoding/status/2006129888541946237)
 26. **Kieran Klaassen (@kieranklaassen)** letos nenapsal ani řádek kódu, přestože programuje skoro třicet let. A dodává víc než dřív. [Tweet na X](https://x.com/kieranklaassen/status/2063044924199846012)
 27. **Daniel Lockyer (@DanielLockyer)**: Stack Overflow spadl z 207 tisíc otázek v březnu 2014 na 1,4 tisíce v červenci 2026. Konec jedné éry. [Tweet na X](https://x.com/DanielLockyer/status/2085713493047525579)
 28. **Rajith Attapattu (@rajith_a)** je Stack Overflow vděčný za pár dobře napsaných otázek a odpovědí. Návrat už podle něj nečeká. [Tweet na X](https://x.com/rajith_a/status/2086092189021409575)

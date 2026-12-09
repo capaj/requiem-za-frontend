@@ -1,6 +1,6 @@
 # Requiem za frontend
 
-Česká přednáška pro brněnský sraz frontendistů. Plán devíti kapitol ve třech částech je 17:40, se smíchem a pauzami přibližně 19 minut.
+Česká přednáška pro brněnský sraz frontendistů. Plán osmi kapitol ve třech částech je 15:50, se smíchem a pauzami přibližně 17 minut.
 
 Večer je pořad rozloučení o třech částech:
 
@@ -35,5 +35,3 @@ Repliky, orientační časy a poznámky k osobním příkladům jsou uložené j
 Při úpravách spusť `npm run dev`. Vite otevře přehrávač přímo ze `src/` a v okně řečníka (`N`) můžeš poznámky přímo upravovat a ukládat (`Uložit` nebo `Ctrl+S` / `Cmd+S`) rovnou zpět do odpovídajícího souboru `notes/*.md`. Úpravy souborů v `notes/` z editoru se do okna řečníka promítnou živě bez zavření okna. Pro promítání spusť `npm ci` a `npm run build` — skript všechny soubory z `notes/` zabalí do jediného offline `index.html`.
 
 Při změně modelů nebo kamery obnov záložní fotografie příkazem `npm run build:stills`. Skript používá místní Chrome se softwarovým WebGL. Cestu k jinému Chromiu lze předat přes `CHROME_BIN`. Jen vybrané záběry obnovíš, když jejich jména předáš přímo skriptu, například `npm run build && node scripts/render-stills.mjs glasses field-0.5 && npm run build`. Softwarové WebGL po několika scénách ztrácí kontext. Skript pak stránku znovu načte a pokračuje od aktuálního záběru.
-
-Dvojice portrétů v `src/photos/` vznikla v ImageGen pro tuto přednášku. Zadáním byla poválečná skupinová fotografie kurzu traktoristů na Moravě, deset lidí vsedě a deset vestoje. Druhá expozice vychází z první a ponechává oba krajní stojící absolventy a pátého sedícího zleva na jejich místech.

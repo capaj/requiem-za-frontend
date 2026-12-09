@@ -103,8 +103,7 @@ function go(next, options = {}) {
     clip.play().catch(() => { /* The browser may require starting playback from the video controls. */ });
   }
   fade?.cancel();
-  const sameExposure = old?.kind.startsWith('portrait') && beat.kind.startsWith('portrait');
-  if (old && beat.kind !== old.kind && !reduced.matches && !sameExposure && !['black','film','gif'].includes(beat.kind)) {
+  if (old && beat.kind !== old.kind && !reduced.matches && !['black','film','gif'].includes(beat.kind)) {
     fade = copy.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
   }
   $('chapter-number').textContent = partOf(beat).numeral;

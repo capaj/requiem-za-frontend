@@ -1,4 +1,4 @@
-9:14. K závěti přibyl úřední záznam. „Notář má na hledání dědiců jednu teorii. Dead Internet Theory. Že internet je po smrti už dávno a za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
+8:04. K závěti přibyl úřední záznam. „Notář má na hledání dědiců jednu teorii. Dead Internet Theory. Že internet je po smrti už dávno a za tím ruchem na webu jsou hlavně boti, co si píšou mezi sebou.“
 
 Ukaž na pruh. „Bývala to konspirace. Loni už boti udělali třiapadesát procent provozu na webu. Lidi jsou v menšině.“ Pauza. „A hlavní uživatelé našich webů a API už nebudou lidi. Budou to agenti.“ Klikni.
 

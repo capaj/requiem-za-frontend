@@ -1,1 +1,1 @@
-Podívejme se, jak to dopadlo v minulosti.
+Tady mě napadla taková paralela.

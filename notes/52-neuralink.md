@@ -1,4 +1,4 @@
-15:04. Přečti titulek s despektem. „Jenže na Twitteru se každej tejden někdo dočte, že s Neuralinkem ani ty oči potřebovat nebudeme. Prostě nám to nahrajou rovnou do hlavy. Tak si to spočítejme.“
+13:54. Přečti titulek s despektem. „Jenže na Twitteru se každej tejden rozvášní s tím , že s Neuralinkem ani ty oči potřebovat nebudeme. Tak si to zkusme porovnat.
 
 Horní řádek. „Z mozku ven má Neuralink skutečný výsledky. Ochrnutí lidi ovládají počítač myšlenkou a rekord je jedenáct bitů za vteřinu. Pro člověka, kterej nemůže hýbat rukama, je to zázrak. Pro vás je to myš. Zdravej člověk s myší dá osm až deset.“
 

@@ -1,4 +1,4 @@
-15:57. Teprve teď ukaž spodní řádek. „A tohle je oko. Asi milion vláken zrakovýho nervu, zhruba deset milionů bitů za vteřinu. Je to nakreslený v měřítku.“ Počkej, až Neuralink zmizí. „Neuralink tam pořád je. Jen je menší než jeden pixel. I ten průhlednej GIF jeden krát jeden by byl moc velkej.“
+14:47. Teprve teď ukaž spodní řádek. „A tohle je oko. Asi milion vláken zrakovýho nervu, zhruba deset milionů bitů za vteřinu. Je to nakreslený v měřítku.“ Počkej, až Neuralink zmizí. „Neuralink tam pořád je. Jen je menší než jeden pixel. I ten průhlednej GIF jeden krát jeden by byl moc velkej.“
 
 „Nejširší kabel do mozku už máte. Je předinstalovanej, nabíjí se sám a dostali jste ho zadarmo.“
 

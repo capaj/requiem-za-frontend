@@ -335,42 +335,202 @@ export function createObjects(T, kind) {
   }
 
   function horse() {
-    // A small carved rocking horse, with turned legs and a chestnut mane.
-    const wood='#a7714c', mane='#574733', hoof='#615440';
-    const carved=(p,s,x,y,z,color)=>{
-      const o=mesh(p,new T.SphereGeometry(1,12,8),color,x,y,z);
-      o.scale.set(...s);return o;
-    };
-    const limb=(p,from,to,r1,r2,color)=>{
-      const a=new T.Vector3(...from), b=new T.Vector3(...to), axis=b.clone().sub(a);
-      const o=mesh(p,new T.CylinderGeometry(r2,r1,axis.length(),10),color);
-      o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis.normalize());return o;
-    };
-    const pivot=new T.Group();root.add(pivot);
-    pivot.position.y=-1.26; pivot.rotation.y=-.50;
-    const h=new T.Group();pivot.add(h);h.position.y=1.26;
+    // A carved wooden rocking horse. The body is one profile cut from a board
+    // and rounded at every edge, the legs are carved into its flanks and splay
+    // out to two bow rockers. A dark mane, a tail of loose strands, a red
+    // saddle and bridle, and a handle peg through the head.
+    const grain = texture(512, 512, (c, w, h) => {
+      c.fillStyle = '#c38d5d'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 34; i++) {
+        const y0 = (i * 151) % h, wave = 3 + (i % 5);
+        c.strokeStyle = i % 3 ? 'rgba(112, 64, 30, .17)' : 'rgba(246, 206, 156, .16)';
+        c.lineWidth = 1.5 + (i % 4) * 1.2;
+        c.beginPath();
+        for (let x = 0; x <= w; x += 8) c.lineTo(x, y0 + wave * Math.sin(x / w * Math.PI * 4 + i));
+        c.stroke();
+      }
+    });
+    grain.wrapS = grain.wrapT = T.RepeatWrapping;
+    grain.repeat.set(1.3, 1.3);
+    const wood = new T.MeshStandardMaterial({color: '#ffffff', map: grain, roughness: .55});
+    const rockerWood = new T.MeshStandardMaterial({color: '#a87c5c', map: grain, roughness: .6});
+    const hair = mat('#3a2a1f', {roughness: .85});
+    const leather = mat('#ba472c', {roughness: .5});
+    const brass = mat('#c9a24f', {roughness: .35, metalness: .45});
+
+    const pivot = new T.Group(); root.add(pivot);
+    pivot.position.y = -1.26; pivot.rotation.y = .05;
+    const toy = new T.Group(); pivot.add(toy); toy.position.y = 1.26;
     root.userData.pose = t => {
-      pivot.rotation.z = t>=3.8 ? 0 : .165*Math.exp(-1.12*t)*Math.cos(5.5*t);
+      pivot.rotation.z = t >= 3.8 ? 0 : .12 * Math.exp(-1.12 * t) * Math.cos(5.5 * t);
     };
-    carved(h,[.88,.47,.34],-.13,.03,0,wood);
-    limb(h,[.40,.13,0],[.65,.86,0],.36,.20,wood);
-    const head=carved(h,[.45,.23,.23],.80,.88,0,wood);head.rotation.z=-.27;
-    carved(h,[.21,.17,.205],1.10,.75,0,'#c39b73');
-    for(const z of [-.13,.13]){
-      limb(h,[.60,1.02,z],[.55,1.36,z],.089,.015,wood);
-      carved(h,[.052,.056,.025],.82,.98,z*1.64,'#243327');
+
+    const carve = (shape, depth, material, bevel, x = 0, y = 0, z = 0) => {
+      const g = new T.ExtrudeGeometry(shape, {depth, curveSegments: 20, bevelEnabled: true,
+        bevelThickness: bevel, bevelSize: bevel, bevelSegments: 5});
+      g.translate(0, 0, -depth / 2);
+      return mesh(toy, g, material, x, y, z);
+    };
+    const tube = (points, radius, material, closed = false) => mesh(toy, new T.TubeGeometry(
+      new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)), closed), 48, radius, 8, closed), material);
+
+    // Body, neck and head in one profile, x towards the muzzle. The neck and
+    // head are then pressed thinner than the barrel, as a carver would shape them.
+    const body = new T.Shape();
+    body.moveTo(-0.94, 0.16);
+    body.bezierCurveTo(-0.86, 0.36, -0.58, 0.38, -0.40, 0.31);
+    body.quadraticCurveTo(-0.08, 0.20, 0.24, 0.31);
+    body.bezierCurveTo(0.42, 0.38, 0.48, 0.86, 0.66, 1.10);
+    body.bezierCurveTo(0.74, 1.21, 0.84, 1.29, 0.94, 1.29);
+    body.bezierCurveTo(1.12, 1.27, 1.32, 1.08, 1.44, 0.92);
+    body.bezierCurveTo(1.52, 0.82, 1.48, 0.70, 1.38, 0.69);
+    body.bezierCurveTo(1.26, 0.68, 1.14, 0.74, 1.04, 0.78);
+    body.bezierCurveTo(0.90, 0.66, 0.78, 0.34, 0.72, 0.06);
+    body.bezierCurveTo(0.70, -0.14, 0.58, -0.27, 0.40, -0.28);
+    body.quadraticCurveTo(-0.12, -0.37, -0.62, -0.26);
+    body.bezierCurveTo(-0.88, -0.20, -1.02, 0.00, -0.94, 0.16);
+    const half = .21, edge = .07;
+    const taper = (x, y) => {
+      const k = Math.min(1, Math.max(0, (x * .6 + y * .8 - .55) / .6));
+      return 1 - .3 * k * k * (3 - 2 * k);
+    };
+    const halfAt = (x, y) => half * taper(x, y);
+    const carvedBody = carve(body, 2 * (half - edge), wood, edge).geometry;
+    const position = carvedBody.attributes.position, normal = carvedBody.attributes.normal;
+    for (let i = 0; i < position.count; i++) {
+      const f = taper(position.getX(i), position.getY(i));
+      position.setZ(i, position.getZ(i) * f);
+      const n = new T.Vector3(normal.getX(i), normal.getY(i), normal.getZ(i) / f).normalize();
+      normal.setXYZ(i, n.x, n.y, n.z);
     }
-    for(let i=0;i<7;i++)carved(h,[.112,.142,.21],.22+i*.044,.31+i*.101,-.005,mane);
-    carved(h,[.49,.12,.34],-.16,.40,0,'#576f60');
-    for(const x of [-.65,.40])for(const z of [-.21,.21]){
-      const foot=x+Math.sign(x)*.17;
-      limb(h,[x,-.24,z],[foot,-.99,z],.122,.088,wood);
-      carved(h,[.14,.11,.11],foot+.02,-1.035,z,hoof);
+    const outline = body.getPoints(40);
+    const span = x => {
+      const ys = [];
+      outline.forEach((a, i) => {
+        const b = outline[(i + 1) % outline.length];
+        if ((a.x - x) * (b.x - x) <= 0 && a.x !== b.x) ys.push(a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x));
+      });
+      return [Math.min(...ys) - edge, Math.max(...ys) + edge];
+    };
+
+    // Rockers: two bows of one circle, rounded at the tips, with a slat at each end.
+    const R = 3.6, band = .12, cy = -1.26 + R, phi = Math.asin(1.45 / R);
+    const onRocker = (x, r) => cy - Math.sqrt(r * r - x * x);
+    const bow = new T.Shape();
+    const tip = a => [Math.cos(a) * (R - band / 2), cy + Math.sin(a) * (R - band / 2)];
+    const right = -Math.PI / 2 + phi, left = -Math.PI / 2 - phi;
+    bow.absarc(0, cy, R, left, right, false);
+    bow.absarc(...tip(right), band / 2, right, right + Math.PI, false);
+    bow.absarc(0, cy, R - band, right, left, true);
+    bow.absarc(...tip(left), band / 2, left + Math.PI, left + 2 * Math.PI, false);
+    for (const side of [-1, 1]) carve(bow, .06, rockerWood, .03, 0, 0, side * .27);
+    for (const x of [-1.24, 1.24]) {
+      const slat = box(toy, .16, .05, .66, rockerWood, x, onRocker(x, R - band) + .02, 0);
+      slat.rotation.z = Math.atan(x / Math.sqrt((R - band) ** 2 - x * x));
     }
-    const tail=carved(h,[.36,.13,.135],-1.12,-.02,0,mane);tail.rotation.z=.68;
-    for(const z of [-.26,.26]){
-      const path=new T.CatmullRomCurve3([[-1.38,-.93,z],[-.95,-1.14,z],[0,-1.22,z],[.96,-1.14,z],[1.38,-.93,z]].map(a=>new T.Vector3(...a)));
-      mesh(h,new T.TubeGeometry(path,24,.075,8,false),'#9e7753');
+
+    // Legs start deep in the body, stand proud of the flanks like carved
+    // thighs and end in dark hooves on the rockers.
+    const legShape = length => {
+      const s = new T.Shape();
+      s.moveTo(-0.15, 0.16);
+      s.bezierCurveTo(-0.16, -0.25 * length, -0.06, -0.5 * length, -0.058, -length);
+      s.lineTo(0.058, -length);
+      s.bezierCurveTo(0.06, -0.55 * length, 0.14, -0.3 * length, 0.14, 0.16);
+      s.closePath();
+      return s;
+    };
+    const down = new T.Vector3(0, -1, 0);
+    for (const [ax, ay, bx] of [[0.40, -0.04, 0.98], [-0.60, -0.02, -1.02]]) for (const side of [-1, 1]) {
+      const a = new T.Vector3(ax, ay, side * .16);
+      const b = new T.Vector3(bx, onRocker(bx, R - band) + .1, side * .27);
+      const dir = b.clone().sub(a), length = dir.length();
+      dir.normalize();
+      const leg = carve(legShape(length), .07, wood, .035);
+      leg.position.copy(a);
+      leg.quaternion.setFromUnitVectors(down, dir);
+      const hoof = mesh(toy, new T.CylinderGeometry(.07, .085, .11, 20), mat('#2e2924', {roughness: .5}));
+      hoof.position.copy(b).addScaledVector(dir, .045);
+      hoof.quaternion.setFromUnitVectors(down, dir);
+    }
+
+    // Mane along the crest, scalloped, with a forelock between the ears.
+    const crest = new T.CurvePath();
+    crest.add(new T.CubicBezierCurve(new T.Vector2(0.24, 0.31), new T.Vector2(0.42, 0.38), new T.Vector2(0.48, 0.86), new T.Vector2(0.66, 1.10)));
+    crest.add(new T.CubicBezierCurve(new T.Vector2(0.66, 1.10), new T.Vector2(0.74, 1.21), new T.Vector2(0.84, 1.29), new T.Vector2(0.94, 1.29)));
+    const outer = [], inner = [];
+    for (let i = 0; i <= 48; i++) {
+      const t = .14 + i / 48 * .8, p = crest.getPointAt(t), d = crest.getTangentAt(t);
+      const n = new T.Vector2(-d.y, d.x), taper = Math.sin(Math.PI * i / 48) ** .6;
+      const reach = edge + (.06 + .07 * Math.abs(Math.sin(i / 48 * Math.PI * 6))) * taper;
+      outer.push(p.clone().addScaledVector(n, reach));
+      inner.unshift(p.clone().addScaledVector(n, -.06));
+    }
+    carve(new T.Shape([...outer, ...inner]), .2, hair, .03);
+    const forelock = new T.Shape();
+    forelock.moveTo(0, 0);
+    forelock.bezierCurveTo(0.08, 0.08, 0.20, 0.02, 0.24, -0.14);
+    forelock.bezierCurveTo(0.16, -0.08, 0.06, -0.10, -0.02, -0.08);
+    forelock.closePath();
+    carve(forelock, .1, hair, .03, 0.94, 1.36, 0);
+
+    // Ears and eyes.
+    const ear = new T.Shape();
+    ear.moveTo(-0.055, 0);
+    ear.quadraticCurveTo(-0.075, 0.14, 0, 0.25);
+    ear.quadraticCurveTo(0.075, 0.14, 0.055, 0);
+    ear.closePath();
+    for (const side of [-1, 1]) {
+      const e = carve(ear, .03, wood, .02, 0.90, 1.25, side * .08);
+      e.rotation.set(side * .22, 0, -.3);
+      const eye = mesh(toy, new T.SphereGeometry(.055, 20, 14), mat('#1d1914', {roughness: .2}), 1.12, 1.09, side * (halfAt(1.12, 1.09) - .008));
+      eye.scale.set(1, 1.15, .55);
+      mesh(toy, new T.SphereGeometry(.014, 10, 8), mat('#fbf6ea', {roughness: .3}), 1.135, 1.115, side * (halfAt(1.12, 1.09) + .018));
+      const nostril = mesh(toy, new T.SphereGeometry(.028, 14, 10), mat('#4a3426', {roughness: .6}), 1.44, 0.83, side * (halfAt(1.44, 0.83) - .004));
+      nostril.scale.set(.7, 1, .35);
+      nostril.rotation.z = -.5;
+    }
+
+    // Bridle: a noseband around the muzzle, cheek straps to the poll, a brass
+    // ring at the mouth and reins that sag back to the saddle.
+    const nx = 1.3, [low, high] = span(nx), mid = (low + high) / 2, nz = halfAt(nx, mid) + .014;
+    const ring = [];
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      ring.push([nx, mid + (high - mid + .014) * Math.sign(s) * Math.abs(s) ** .35, nz * Math.sign(c) * Math.abs(c) ** .35]);
+    }
+    tube(ring, .022, leather, true);
+    // The headstall runs from the noseband up the cheek and over the poll.
+    const px = 0.86, [, poll] = span(px), pz = halfAt(px, poll) + .014;
+    for (const side of [-1, 1]) {
+      tube([[nx, mid, side * nz], [(nx + px) / 2 + .02, (mid + poll) / 2, side * (nz + pz) / 2],
+        [px + .015, poll - .1, side * pz], [px, poll - .01, side * pz * .55], [px, poll + .015, 0]], .02, leather);
+      mesh(toy, new T.TorusGeometry(.045, .012, 10, 24), brass, nx + .03, low + .1, side * (nz + .008));
+      tube([[nx + .03, low + .1, side * (nz + .02)], [0.86, 0.46, side * .25], [0.46, 0.48, side * .24], [0.32, 0.53, side * .23]], .015, leather);
+    }
+
+    // Saddle on a green cloth with a cream edge, and a stirrup on each side.
+    const seat = new T.Shape();
+    seat.moveTo(-0.50, 0.26);
+    seat.bezierCurveTo(-0.54, 0.44, -0.48, 0.54, -0.40, 0.53);
+    seat.bezierCurveTo(-0.28, 0.44, 0.04, 0.41, 0.18, 0.45);
+    seat.bezierCurveTo(0.26, 0.48, 0.30, 0.58, 0.36, 0.55);
+    seat.bezierCurveTo(0.40, 0.48, 0.36, 0.34, 0.30, 0.26);
+    seat.closePath();
+    carve(seat, .36, leather, .035);
+    const cloth = (w, h, r) => new T.Shape(roundPoints(w, h, r).map(([x, y]) => new T.Vector2(x, y)));
+    for (const side of [-1, 1]) {
+      carve(cloth(.80, .36, .12), .008, mat(cream), .008, -0.08, 0.12, side * (half + .01));
+      carve(cloth(.72, .29, .09), .008, mat('#1c3d35', {roughness: .7}), .008, -0.08, 0.13, side * (half + .022));
+      box(toy, .04, .30, .012, leather, -0.04, 0.11, side * (half + .04));
+      mesh(toy, new T.TorusGeometry(.06, .014, 10, 28), brass, -0.04, -0.09, side * (half + .045));
+    }
+
+    // Tail of loose strands from the rump.
+    for (let i = 0; i < 9; i++) {
+      const z = (i - 4) * .022, fall = i * .03;
+      tube([[-0.88, 0.17 - (i % 3) * .02, z * .5], [-1.10, 0.20 - fall * .4, z],
+        [-1.25, -0.10 - fall, z * 1.4], [-1.22 + (i % 4) * .025, -0.50 - fall, z * 1.7]], .028, hair);
     }
   }
 

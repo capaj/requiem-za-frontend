@@ -42,11 +42,11 @@ export function createSound() {
     }
   }
 
-  // The jingle opens both announcements: the obituary and its correction.
+  // The jingle opens the obituary announcement.
   function cue({kind, phase, jingle}) {
     stop();
     if (!enabled || !context) return;
-    const shutter = (kind === 'pipeline' && phase === 'bypass') || ['portrait20', 'portrait3'].includes(kind);
+    const shutter = kind === 'pipeline' && phase === 'bypass';
     if (!jingle && !shutter) return;
 
     const output = context.createGain();
@@ -80,7 +80,7 @@ export function createSound() {
       schedule(oscillator, start, start + length + .004);
     }
 
-    // Deterministic noise keeps both shutter exposures acoustically identical.
+    // Deterministic noise makes the shutter sound the same every time.
     function noise(start, length, level, destination, crackle = false) {
       const buffer = context.createBuffer(1, Math.ceil(length * context.sampleRate), context.sampleRate);
       const channel = buffer.getChannelData(0);

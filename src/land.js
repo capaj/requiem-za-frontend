@@ -10,26 +10,27 @@ function factoryAddress() {
   </section>`;
 }
 
-// MCP names the agent's side. The other column is the trade this room knows,
-// shown with an early VR rig: a person strapped into a harness of their own.
+// The people column is the trade this room knows, shown with an early VR rig:
+// a person strapped into a harness of their own. MCP names the agent's side,
+// which joins on the next slide.
 const harnessRows = [
-  ['Co uvidí', ['kontext', 'tools/list', 'description'], ['obrazovka', '<label>', 'placeholder']],
-  ['Co může udělat', ['tools/call', 'inputSchema'], ['<button>', '<form>', 'disabled']],
-  ['Kam se vrátí výsledek', ['tool result', 'structuredContent'], ['toast', 'chybová hláška', 'empty state']],
+  ['Co uvidí', ['obrazovka', '<label>', 'placeholder'], ['context', 'tools/list', 'description']],
+  ['Co může udělat', ['<button>', '<form>', 'disabled'], ['tools/call', 'inputSchema']],
+  ['Kam se vrátí výsledek', ['toast', 'chybová hláška', 'empty state'], ['tool result', 'structuredContent']],
 ];
 const terms = list => list.map(term => `<code>${term.replace('<', '&lt;').replace('>', '&gt;')}</code>`).join('');
 
-function harness(people) {
-  return `<section class="harness${people ? ' harness--people' : ''}" aria-label="Harness pro agenta a pro člověka">
+function harness(agent) {
+  return `<section class="harness${agent ? ' harness--agent' : ''}" aria-label="Harness pro člověka a pro agenta">
     <header><p>Harness engineering · harness = postroj</p><h2>Všechno kolem <em>inteligence</em></h2></header>
-    <figure class="harness-photo harness-people" aria-hidden="${!people}">
+    <figure class="harness-photo">
       <img src="${stengerPhoto}" alt="Žena s brýlemi pro virtuální realitu na hlavě a datovou rukavicí na ruce, od obou vedou kabely">
       <figcaption>Nicole Stenger · CC BY-SA 3.0</figcaption>
     </figure>
     <table>
-      <thead><tr><td></td><th scope="col">Agent</th><th scope="col" class="harness-people">Člověk</th></tr></thead>
-      <tbody>${harnessRows.map(([question, agent, person]) =>
-        `<tr><th scope="row">${question}</th><td>${terms(agent)}</td><td class="harness-people">${terms(person)}</td></tr>`).join('')}</tbody>
+      <thead><tr><td></td><th scope="col">Člověk</th><th scope="col" class="harness-agent">Agent</th></tr></thead>
+      <tbody>${harnessRows.map(([question, person, agent]) =>
+        `<tr><th scope="row">${question}</th><td>${terms(person)}</td><td class="harness-agent">${terms(agent)}</td></tr>`).join('')}</tbody>
     </table>
   </section>`;
 }
@@ -41,7 +42,7 @@ const invitation = [
   ['# ', 'Sraz frontendistů'],
   [],
   ['- **', 'Kdy:', '** ', 'dnes v 18:00'],
-  ['- **', 'Kde:', '** ', 'Dvorní 3, Brno'],
+  ['- **', 'Kde:', '** ', 'Boldhalle, Zábrdovická 25/2, Brno-Židenice'],
   [],
   ['[', 'Chci přijít', '](/sraz/rsvp)'],
 ];
@@ -53,7 +54,7 @@ const invitePoster = `<div class="invite-poster" aria-hidden="true">
   <span class="poster-sun"></span>
   <small>Dnes · 18:00</small>
   <strong>Sraz <em>frontendistů</em></strong>
-  <span>Dvorní 3, Brno</span>
+  <span>Boldhalle · Zábrdovická 25/2, Brno</span>
   <b>Chci přijít</b>
 </div>`;
 
@@ -88,15 +89,9 @@ export function landSlide(beat) {
         ? '<h2 class="land-opening">Pole<br><em>za Brnem</em></h2>'
         : factoryAddress();
     case 'harness':
-      return harness(beat.phase === 'people');
+      return harness(beat.phase === 'agent');
     case 'demands':
       return demands();
-    case 'portrait20':
-      return '<p class="land-reader">Na skupinovém portrétu pózuje ve dvou řadách dvacet absolventů s řidičákem.</p>';
-    case 'portrait3':
-      return '<p class="land-reader">Na stejném portrétu zůstali tři absolventi. Každý má v rukou řidičák.</p>';
-    case 'monday':
-      return '<h2 class="land-question">Kam mám<br><em>v&nbsp;pondělí</em> přijít?</h2>';
     case 'horse':
       return '<p class="land-reader">Dřevěný houpací kůň.</p>';
     case 'visitor':
@@ -108,7 +103,7 @@ export function landSlide(beat) {
         <div class="visitor-pair">
           <article class="visitor-page">
             <p class="visitor-tag">Naše pozvánka · web</p>
-            <div class="visitor-browser" role="img" aria-label="Pozvánka v prohlížeči na adrese sraz.brno/pozvanka: dnes v 18:00, Dvorní 3, Brno. Jana: Hlavní vchod je zamčený, zezadu přes dvůr. Počítadlo ukazuje 0 návštěv.">
+            <div class="visitor-browser" role="img" aria-label="Pozvánka v prohlížeči na adrese sraz.brno/pozvanka: dnes v 18:00, Boldhalle, Zábrdovická 25/2, Brno-Židenice. Jana: Hlavní vchod je zamčený, zezadu přes dvůr. Počítadlo ukazuje 0 návštěv.">
               <div class="visitor-bar" aria-hidden="true">
                 <span class="visitor-dots"><i></i><i></i><i></i></span>
                 <code>sraz.brno/pozvanka</code>
@@ -124,14 +119,14 @@ export function landSlide(beat) {
             <footer>Layout · animace · typografie · <b>nikdo neotevřel</b></footer>
           </article>
           <article class="visitor-agent">
-            <p class="visitor-tag">Tomášův agent · 17:58 ze šaliny</p>
+            <p class="visitor-tag">Claude bot · 17:58</p>
             <p class="visitor-prompt"><span aria-hidden="true">›</span>„Kde je dneska sraz a kudy dovnitř?“</p>
             <ul class="visitor-log">
               <li><code>GET sraz.brno/pozvanka</code></li>
               <li class="visitor-fail"><code>&lt;div class="cookie-wall"&gt;Souhlasíte s cookies?&lt;/div&gt;</code></li>
               <li class="visitor-fail"><code>412 × &lt;div&gt; · žádný MCP server</code></li>
             </ul>
-            <p class="visitor-reply">„Adresa je Dvorní 3. Kudy dovnitř jsem nenašel.“</p>
+            <p class="visitor-reply">„Je to Boldhalle, Zábrdovická 25/2. Kudy dovnitř jsem nenašel.“</p>
           </article>
         </div>
       </section>`;

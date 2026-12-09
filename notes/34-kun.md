@@ -1,8 +1,8 @@
-8:17–8:52. „A ještě jeden účastník, na kterého se zapomíná. Kůň.“ 😂 „Kůň po příjezdu traktoru nevymřel.“ Pauza.
+7:07–7:42. „ůčastník, na kterého se zapomíná. Kůň.“ 😂 „Kůň po příjezdu traktoru nevymřel.“ 
 
 „Statistici to spočítali. V roce 1995 zbyla v Česku čtyři procenta koní z roku 1946. Čtyři ze sta.“ Vydrž ticho.
 
-„Dneska jich je zase přes sto tisíc. Ministerstvo zemědělství u nich jako využití uvádí rekreační ježdění a hobby. Z koně se stal koníček.“ 😂
+„Ministerstvo zemědělství u nich jako využití uvádí rekreační ježdění a hobby. Z koně se stal koníček.“ 😂
 
 [TVOJE A PRAVDIVÉ. Něco, co jsi nedávno napsal ručně jen pro radost. Pracovní verze: „V sobotu jsem si ručně napsal animaci v CSS. Čtyři hodiny, bez agenta, nejhezčí odpoledne za půl roku. Vyfakturovat by to nešlo.“] „Mám koníčka.“ Nevysvětluj, kdo je v tom příběhu kůň.
 

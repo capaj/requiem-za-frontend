@@ -115,22 +115,6 @@ function parte() {
   </article>`;
 }
 
-// The correction keeps the opening notice and changes only what was wrong.
-function correction() {
-  return `<article class="obit rite-correction">
-    <span class="rite-stamp">Oprava</span>
-    <span class="cross" aria-hidden="true">${html5Cross}</span>
-    <h2>Frontend</h2>
-    <div class="micro">1991 — <del>2026</del></div>
-    <p>Nezemřel. Stěhuje se.</p>
-    <dl>
-      <div><dt>Pro agenty</dt><dd>MCP server</dd></div>
-      <div><dt>Pro lidi</dt><dd>2 cm před očima</dd></div>
-    </dl>
-    <p class="rite-place">Místo bylo upřesněno.</p>
-  </article>`;
-}
-
 // The will is the document part two is named after. Two bequests are settled
 // on the spot. The third names the heir only by what they will do, and the
 // field for the name was left empty. The second click files the notary's
@@ -138,7 +122,7 @@ function correction() {
 const bequests = [
   ['Technický dluh', 'pozůstalým, rovným dílem'],
   ['Složku <code>node_modules</code>', 'obci'],
-  ['Všechny své usecasy', 'tomu, kdo se o&nbsp;ně postará'],
+  ['Všechny své usecasy', 'tomu, kdo přijde'],
 ];
 // Share of all web traffic in 2025, Imperva Bad Bot Report 2026. Imperva
 // counts every kind of automated traffic, not only AI agents.
@@ -192,7 +176,6 @@ export function riteSlide(beat) {
     case 'soChart': return soChart(beat.revealed);
     case 'condolences': return cloud(beat.step);
     case 'will': return will(beat.step);
-    case 'correction': return correction();
     default: return null;
   }
 }

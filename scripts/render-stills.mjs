@@ -25,7 +25,7 @@ try {
     await page.evaluate(n => {location.hash = n;}, index+1);
     await page.waitForFunction(n => parseInt(document.querySelector('#count').textContent) === n, index+1);
     const key = await page.locator('#visual').getAttribute('data-subject');
-    if (!key || key.startsWith('portrait')) continue;
+    if (!key) continue;
     const name = key === 'field' ? 'field-' + beat.progress : key;
     if (done.has(name) || (only.size && !only.has(name))) continue;
     done.add(name);
